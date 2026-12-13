@@ -3,8 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>郵資不足！</title>
+<title>郵資不足！｜胡鬧郵局窗口小遊戲</title>
+<meta name="description" content="扮演胡鬧郵局 3 號窗口的櫃員，從 08:30 撐到 17:00：秤重、算郵資、補郵票、擋插隊、安撫奧客。手機、電腦都能玩的 3D 惡搞小遊戲。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="郵資不足！">
+<meta property="og:title" content="郵資不足！｜你能在胡鬧郵局撐到下班嗎？">
+<meta property="og:description" content="扮演胡鬧郵局 3 號窗口的櫃員，從 08:30 撐到 17:00：秤重、算郵資、補郵票、擋插隊、安撫奧客。手機、電腦都能玩的 3D 惡搞小遊戲。">
+<meta property="og:url" content="https://postalpanic.jcn-mlm.workers.dev/">
+<meta property="og:image" content="https://postalpanic.jcn-mlm.workers.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1f6f54">
 <meta name="claude:search" content="郵資不足！是一款3D郵局窗口小遊戲，郵票按鈕是像素風水果與蘭花郵票。玩家一關一天、每天七分鐘，替排隊客人秤重、選寄法、補貼郵票、賣郵票和信封，擋下插隊的人，安撫生氣的客人並推銷商品。有關卡、職級、成就與可分享的結算圖，類似限時服務類的模擬經營遊戲。">
+<script>window.__cmiss=0;window.__cerr='';addEventListener('error',function(e){if(e.filename&&e.filename.indexOf('content.js')>=0)window.__cerr='第 '+e.lineno+' 行附近（'+e.message+'）'},true);</script>
+<script src="content.js" onerror="window.__cmiss=1"></script>
 <style>
 :root{--ink:#2b2233;--paper:#fff6dc;--green:#1f6f54;--red:#d6453d;--yellow:#ffcc4d;--wood:#a9713f}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -155,6 +169,7 @@ td,th{border:2px solid var(--ink);padding:3px;text-align:center}
 <div id="sheet" class="box"><h2 id="sheetT"></h2><div id="opts"></div></div>
 <div class="ov" id="ovIntro"><div class="box card" id="introCard"></div></div>
 <style>
+.cwarn{background:#fff3b0;border:2px solid #c99a00;border-radius:6px;padding:6px 10px;margin-bottom:8px;font-size:12.5px;font-weight:500}.cwarn ul{margin:4px 0 0;padding-left:18px}
 #introCard h3{margin:10px 0 4px;font-size:15px}
 .ii{display:flex;gap:8px;align-items:center;border-top:2px dashed #d8c9a0;padding:6px 0}
 .ii .ill{flex:0 0 46%;display:flex;flex-wrap:wrap;gap:4px;align-items:center;justify-content:center}
@@ -313,6 +328,7 @@ const GOODS=[
  {n:'文具組',p:180,fit:[.05,.05,0,-.05],sp:{student:.4,kid:.3}},
  {n:'手機掛飾',p:99,fit:[.1,.1,.05,0],sp:{live:.4,deliver:.2,office:.1,thug:.15}}];
 
+GOODS[0].key='album';GOODS[1].key='ins';
 const CUT_SAY=['我只是問一下啦！','我很快，一下下就好！','我趕時間，讓我先啦！','我只是拿個東西而已！'];
 const CUT_OPT=[
  {t:'「先生，請抽號碼牌排隊，謝謝。」',r:'good'},
@@ -325,6 +341,18 @@ const BORED=['好慢喔…','怎麼只開一個窗口？','我車停紅線欸','
 const OS=['前面那個是在寄傳家寶嗎','等等要去接小孩','停車費又多一小時了','櫃員看起來好累喔','我號碼牌放哪了','冷氣好涼喔，不錯','回家要煮什麼…','早知道下班再來','這隊伍好像沒在動','好想喝珍奶','手機剩 5% 電','應該帶張椅子來'];
 const OS_T={preg:['寶寶今天踢好多下','腰好痠…'],wheel:['這邊走道很寬，讚','斜坡做得不錯'],thug:['是在排什麼啦','誰在看我？'],boss:['等等還要去喝茶','小弟車停哪了'],ama:['阮孫仔欲考試矣','這个冷氣真涼'],agong:['以前寄信哪要排這麼久','腳有點痠…'],kid:['媽媽說不能亂跑…','我想要那個娃娃！','好無聊喔'],office:['老闆在 LINE 我了…','午休只剩二十分鐘'],student:['截止是今天吧…','准考證有帶嗎'],collector:['那本郵票冊好想要','今天有新郵票嗎'],fire:['再慢我就要罵人了','嘖嘖嘖'],rich:['司機在外面等了','這裡沒有 VIP 窗口嗎'],nurse:['等一下要回去補眠…','大夜班好累'],worker:['工地午休只有一小時欸','便當要冷了'],live:['家人們看一下這個隊伍','記得按讚分享喔'],deliver:['單要超時了啦…','評價要掉了']};
 const RAGE=['到底要多久！','我要客訴！','叫你們主管出來！','誇張耶！','我要打 0800！'];
+let OFFICE='胡鬧';
+const MAIL_CHAT={preg:['不好意思，麻煩你了'],wheel:['謝謝你等我一下'],thug:['喂！快一點！'],boss:['少年仔，好好做'],ama:['少年仔，慢慢來'],agong:['少年欸，麻煩你'],student:['這是報名表！'],kid:['媽媽叫我來寄信的'],nurse:['我等下要去補眠…'],worker:['工地午休啦'],office:['我午休溜出來的']};
+const SHOP_CHAT={collector:['要漂亮一點的喔！'],rich:['快點，我司機在等。'],kid:['這是媽媽給的錢！'],ama:['阮孫仔欲用的。']};
+const SHOP_OPEN=['我要買','給我','麻煩一下，','欸幫我拿'];
+const CASH_T=['裡面放了 {金額} 元現金要給孫子。','裡面放了 {金額} 元現金，是會錢。','裡面放了 {金額} 元現金要還朋友。','裡面放了 {金額} 元現金，要退人家的錢。','裡面是 {金額} 元，給長輩的零用現金。'];
+const DOCS=['證書','股票','投標文件','契約'],VAL_T=['裡面是{文件}，價值 {金額} 元。'];
+const SELL_OK=['好啊，{商品}來一份！'],SELL_NO={mail:['不用！','我只是來寄信！','下次啦','你們業績壓力很大喔？'],shop:['不用！','我買完就要走了','下次啦','你們業績壓力很大喔？']};
+const BAG_OK=['袋子好可愛！','謝啦，郵紙袋耶','收到～'],CATCH=['接到了！耶！','好球！','我反應超快的吧'];
+const CHASE={mail:['欸欸欸！我的信！','丟那麼遠喔！','等一下啦！'],shop:['欸欸欸！我的東西！','丟那麼遠喔！','等一下啦！']};
+const BACK={亂處理:['你幹嘛亂處理我的信？！'],寫反還收:['為什麼我收到我自己寄的信？！'],區號錯還收:['我的信跑去別的縣市繞了一圈！'],收了禁寄品:['你們的分信機冒煙了耶！'],寄太慢:['不是說很急嗎？怎麼還沒到！'],寄法選錯:['我又沒有要寄那個！'],郵資不足:['信被退回來了，上面寫「郵資不足」！'],多收郵資:['我回家算了一下，你多收我錢！'],報值不足:['信掉了，結果只賠一部分！報值根本不夠！'],多收報值:['我回家看收據，怎麼多收了報值費？'],少給東西:['你少給我東西啦！'],給錯東西:['你給錯了啦！我要的不是這個！']};
+const fillT=(t,o)=>String(t).replace(/\{(.+?)\}/g,(m,k)=>o[k]!=null?o[k]:m);
+const bk=k=>pick(BACK[k]);
 const ACH=[
  ['first','報到成功','完成任何一天',(S,e)=>e],
  ['zero','一元不差','收件 10 件以上，帳差 0 下班',(S,e)=>e&&S.served>=10&&S.diff===0],
@@ -442,7 +470,7 @@ function drawPostmark(g,cx,cy,r,hour){
   const y1=-r*.28,y2=r*.28,half=Math.sqrt(r*r-y1*y1);
   g.beginPath();g.moveTo(-half,y1);g.lineTo(half,y1);g.moveTo(-half,y2);g.lineTo(half,y2);g.stroke();
   g.textAlign='center';g.textBaseline='middle';
-  g.font=`900 ${r*.46}px "Noto Sans TC",sans-serif`;g.fillText('胡 鬧',0,-r*.62);
+  g.font=`900 ${r*.46}px "Noto Sans TC",sans-serif`;g.fillText(OFFICE.split('').join(' '),0,-r*.62);
   g.font=`800 ${r*.27}px ui-monospace,monospace`;g.fillText(rocDate(),0,-r*.02);
   g.font=`800 ${r*.22}px ui-monospace,monospace`;g.fillText(`-${hour}`,0,r*.2);
   g.font=`800 ${r*.3}px ui-monospace,monospace`;g.fillText('888',0,r*.6);
@@ -477,7 +505,7 @@ function init3D(){
   sign('郵務業務 Postal Services　・　儲匯業務 Banking Services',8,.4,'#1f8a4c','#ffffff',0,3.0,-9.79);
   [-1,1].forEach(sx=>{const m=new THREE.Mesh(new THREE.BoxGeometry(1.15,2.3,.05),new THREE.MeshLambertMaterial({color:'#bfe3f2',transparent:true,opacity:.75}));m.position.set(sx*.6,1.15,-9.85);scene.add(m)});
   box(2.6,.12,.14,'#9aa3ad',0,2.36,-9.84);[-1.3,0,1.3].forEach(x=>box(.08,2.36,.14,'#9aa3ad',x,1.18,-9.84));
-  sign('胡鬧郵局',2.4,.5,'#1f6f54','#ffffff',0,2.65,-9.78);
+  sign(OFFICE+'郵局',2.4,.5,'#1f6f54','#ffffff',0,2.65,-9.78);
   // 左牆：商品展示櫃
   for(const bx of [-5.4,-3.6]){box(1.6,2.2,.5,'#ffffff',bx,1.1,-9.6);
     for(let r=0;r<4;r++){box(1.5,.04,.45,'#d9d2c3',bx,.35+r*.5,-9.45);for(let k=0;k<5;k++)box(.22,.3,.06,pick(['#d6453d','#3d6fd6','#f2c935','#8a55c2','#2fa38a','#ff8a5c','#f29bb7']),bx-.56+k*.28,.53+r*.5,-9.3)}}
@@ -664,7 +692,7 @@ function attachBag(c){const m=c.bagMesh;if(!m||c.bagOn)return;c.bagOn=true;tw=tw
 function giveBag(c){
   if(!R)return;const m=makeBag();c.bagMesh=m;m.position.set(.35,1.18,.32);scene.add(m);paper();
   tween(m,m.position,V3(0,1.18,-.22),.45,()=>{setTimeout(()=>{if(c.bagOn)return;
-    attachBag(c);if(c.body&&S.cur===c){bubble(c,pick(['袋子好可愛！','謝啦，郵紙袋耶','收到～']),'good',1.4);beep(1046,.08,'sine',.06)}},350)});
+    attachBag(c);if(c.body&&S.cur===c){bubble(c,pick(BAG_OK),'good',1.4);beep(1046,.08,'sine',.06)}},350)});
 }
 let heartTex;
 function heartFx(c,n=4){if(!R||!c.body)return;if(!heartTex){[heartTex]=textTex(64,64,(g)=>{g.fillStyle='#ff5a7a';g.font='56px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('❤',32,36)})}
@@ -682,7 +710,7 @@ function animate(dt,t){
   const all=everyone();
   for(const c of all){
     const b=c.body;if(!b)continue;const p=b.g.position;let gx=c.tx,gz=c.tz,sp=c.type.id==='cut'?5:c.type.id==='wheel'?2.6:3.6;
-    if(c.phase==='wait'){gx=0;gz=-.95;c.pw-=dt;if(c.happyIn!=null){c.happyIn-=dt;if(c.happyIn<=0){c.happyIn=null;happy(c,c.happyTxt)}}if(c.pw<=0){if(c.after==='chase'){c.phase='chase';bubble(c,pick(c.mode==='mail'?['欸欸欸！我的信！','丟那麼遠喔！','等一下啦！']:['欸欸欸！我的東西！','丟那麼遠喔！','等一下啦！']),'mad',1.4)}else c.phase=null}}
+    if(c.phase==='wait'){gx=0;gz=-.95;c.pw-=dt;if(c.happyIn!=null){c.happyIn-=dt;if(c.happyIn<=0){c.happyIn=null;happy(c,c.happyTxt)}}if(c.pw<=0){if(c.after==='chase'){c.phase='chase';bubble(c,pick(c.mode==='mail'?CHASE.mail:CHASE.shop),'mad',1.4)}else c.phase=null}}
     else if(c.phase==='chase'){gx=c.L.x;gz=c.L.z+.3;sp=Math.abs(c.L.x)>5?7.5:6.5}else if(c.phase==='pick'){gx=p.x;gz=p.z}
     const dx=gx-p.x,dz=gz-p.z,d=Math.hypot(dx,dz),ratio=c.anger/c.type.tol;
     const turn=a=>{let df=a-b.g.rotation.y;df=Math.atan2(Math.sin(df),Math.cos(df));b.g.rotation.y+=df*Math.min(1,dt*12)};
@@ -737,7 +765,7 @@ function makeCustomer(cut){
     if(c.mode!=='env'){const k=Math.random()<.35?2:1;for(let i=0;i<k;i++){const v=pick(availStamps().filter(x=>x>1));o.s[v]=(o.s[v]||0)+1+rnd(type.id==='collector'?8:5)}}
     if(c.mode!=='stamp'){o.e[rnd(3)]=1+rnd(4)}
     c.order=o;c.cart={s:{},e:{}};c.total=total(o);
-    c.say=pick(['我要買','給我','麻煩一下，','欸幫我拿'])+descOrder(o)+'。';c.chat={collector:'要漂亮一點的喔！',rich:'快點，我司機在等。',kid:'這是媽媽給的錢！',ama:'阮孫仔欲用的。'}[type.id]||'';
+    c.say=pick(SHOP_OPEN)+descOrder(o)+'。';c.chat=SHOP_CHAT[type.id]&&SHOP_CHAT[type.id].length?pick(SHOP_CHAT[type.id]):'';
     c.extra='';return c;
   }
   let svc=type.id==='student'?d.svc-1:rnd(n<2?Math.min(2,d.svc):d.svc);
@@ -749,9 +777,9 @@ function makeCustomer(cut){
   const x=Math.random();c.paid=x<.4?0:x<.85?(wb>0?RATE[svc][0]:pick([8,15,28].filter(v=>v<c.fee).concat(0))):c.fee;
   c.other=NAMES.pick();c.addr=pick(zipPool());c.city=c.addr.city+c.addr.dist;
   c.zipShown=c.addr.zip;if(c.kind==='zip'){const o=pick(zipPool().filter(a=>a.zip!==c.addr.zip));c.zipShown=Math.random()<.5?o.zip:+String(c.addr.zip).split('').reverse().join('');if(c.zipShown===c.addr.zip)c.zipShown=o.zip}
-  c.chat={preg:'不好意思，麻煩你了',wheel:'謝謝你等我一下',thug:'喂！快一點！',boss:'少年仔，好好做',ama:'少年仔，慢慢來',agong:'少年欸，麻煩你',student:'這是報名表！',kid:'媽媽叫我來寄信的',nurse:'我等下要去補眠…',worker:'工地午休啦',office:'我午休溜出來的'}[type.id]||'';
+  c.chat=MAIL_CHAT[type.id]&&MAIL_CHAT[type.id].length?pick(MAIL_CHAT[type.id]):'';
   c.say=pick(SAY[svc]);
-  c.extra=c.kind==='cash'?pick([a=>`裡面放了 ${a} 元現金要給孫子。`,a=>`裡面放了 ${a} 元現金，是會錢。`,a=>`裡面放了 ${a} 元現金要還朋友。`,a=>`裡面放了 ${a} 元現金，要退人家的錢。`,a=>`裡面是 ${a} 元，給長輩的零用現金。`])(c.amt.toLocaleString()):c.kind==='val'?`裡面是${pick(['證書','股票','投標文件','契約'])}，價值 ${c.amt.toLocaleString()} 元。`:c.kind==='bad'?(c.badI=rnd(CONTENT.bad.say.length),CONTENT.bad.say[c.badI]):CONTENT[c.kind]?pick(CONTENT[c.kind].say):'';
+  c.extra=c.kind==='cash'?fillT(pick(CASH_T),{金額:c.amt.toLocaleString()}):c.kind==='val'?fillT(pick(VAL_T),{文件:pick(DOCS),金額:c.amt.toLocaleString()}):c.kind==='bad'?(c.badI=rnd(CONTENT.bad.say.length),CONTENT.bad.say[c.badI]):CONTENT[c.kind]?pick(CONTENT[c.kind].say):'';
   c.vN=0;
   return c;
 }
@@ -803,7 +831,7 @@ function finish(action){
     ok=sameCart(c.order,c.cart);
     if(!ok){const why=`要「${descOrder(c.order)}」，你給了「${descOrder(c.cart)}」`;
       if(got>want)fail(c,why+'（客人笑笑地拿走了多的）','',want-got,false);
-      else fail(c,why,got<want?'你少給我東西啦！':'你給錯了啦！我要的不是這個！',want-got)}
+      else fail(c,why,got<want?bk('少給東西'):bk('給錯東西'),want-got)}
   }else{
     if(action==='go'&&c.sel===null){$('note').textContent='（還沒選寄法啦！）';beep(120,.15);return}
     const need=c.kind==='bad'?'no':(c.kind==='swap'||c.kind==='zip')?'back':'go';
@@ -811,17 +839,17 @@ function finish(action){
     ok=action===need;
     if(!ok){
       if(action==='no')S.st.wrongNo++;
-      if(action!=='go')fail(c,`應該「${label[need]}」，你按了「${label[action]}」`,'你幹嘛亂處理我的信？！',0);
-      else if(c.kind==='swap'){S.st.swapMiss++;fail(c,'寄收件人寫反還收件','為什麼我收到我自己寄的信？！',0)}
-      else if(c.kind==='zip'){S.st.zipMiss++;fail(c,`郵遞區號寫錯還收件（寫 ${c.zipShown}，${c.city}應為 ${c.addr.zip}）`,'我的信跑去別的縣市繞了一圈！',0)}
-      else{S.st.bad++;fail(c,'收了禁寄物品','你們的分信機冒煙了耶！',0)}
+      if(action!=='go')fail(c,`應該「${label[need]}」，你按了「${label[action]}」`,bk('亂處理'),0);
+      else if(c.kind==='swap'){S.st.swapMiss++;fail(c,'寄收件人寫反還收件',bk('寫反還收'),0)}
+      else if(c.kind==='zip'){S.st.zipMiss++;fail(c,`郵遞區號寫錯還收件（寫 ${c.zipShown}，${c.city}應為 ${c.addr.zip}）`,bk('區號錯還收'),0)}
+      else{S.st.bad++;fail(c,'收了禁寄物品',bk('收了禁寄品'),0)}
     }else if(action==='go'){
       const paid=c.paid+c.add;
-      if(c.sel!==c.svc){ok=false;fail(c,`要寄${SVC[c.svc]}，你選了${SVC[c.sel]}`,c.svc%2?'不是說很急嗎？怎麼還沒到！':'我又沒有要寄那個！',paid-RATE[c.sel][c.wb])}
-      else if(paid<c.fee){ok=false;S.st.short++;S.st.postErr++;fail(c,`郵資不足，${c.weight}g ${SVC[c.svc]}要 ${c.fee} 元，信上只有 ${paid} 元`,'信被退回來了，上面寫「郵資不足」！',paid-c.fee)}
-      else if(paid>c.fee){ok=false;S.st.over++;S.st.postErr++;fail(c,`郵票貼太多，應收 ${c.fee} 元，貼了 ${paid}`,'我回家算了一下，你多收我錢！',paid-c.fee)}
+      if(c.sel!==c.svc){ok=false;fail(c,`要寄${SVC[c.svc]}，你選了${SVC[c.sel]}`,c.svc%2?bk('寄太慢'):bk('寄法選錯'),paid-RATE[c.sel][c.wb])}
+      else if(paid<c.fee){ok=false;S.st.short++;S.st.postErr++;fail(c,`郵資不足，${c.weight}g ${SVC[c.svc]}要 ${c.fee} 元，信上只有 ${paid} 元`,bk('郵資不足'),paid-c.fee)}
+      else if(paid>c.fee){ok=false;S.st.over++;S.st.postErr++;fail(c,`郵票貼太多，應收 ${c.fee} 元，貼了 ${paid}`,bk('多收郵資'),paid-c.fee)}
       else{const want=c.vTier||0,kind=c.kind==='val'?'val':'cash';if(c.vN!==want){ok=false;if(c.vN<want)S.st.valLow++;const got=VFEE(kind,c.vN),should=VFEE(kind,want);
-        fail(c,want?`報值 ${c.amt} 元應加計 ${want} 級（${should} 元），你按了 ${c.vN} 級（${got} 元）`:`不需報值卻加計了 ${c.vN} 級（${got} 元）`,want&&c.vN<want?'信掉了，結果只賠一部分！報值根本不夠！':'我回家看收據，怎麼多收了報值費？',got-should)}}
+        fail(c,want?`報值 ${c.amt} 元應加計 ${want} 級（${should} 元），你按了 ${c.vN} 級（${got} 元）`:`不需報值卻加計了 ${c.vN} 級（${got} 元）`,want&&c.vN<want?bk('報值不足'):bk('多收報值'),got-should)}}
     }
   }
   if(ok){S.combo++;S.right++;S.score+=100+Math.min(S.combo,10)*10+Math.max(0,Math.round((1-c.anger/c.type.tol)*40));
@@ -833,7 +861,7 @@ function finish(action){
       const its=cartItems(c.cart);
       if(R&&c.body){const hand=c.body.g.localToWorld(V3(.44,.7,.12));its.slice(0,6).forEach((it,i)=>{const m=itemMesh(it);m.position.copy(slotPos(i));m.position.y+=.02;scene.add(m);setTimeout(()=>tween(m,m.position,hand,.35,()=>{scene.remove(m);m.traverse(o=>o.geometry&&o.geometry.dispose())},true),i*130)})}
       clearCart3D();const t=Math.min(6,its.length)*.13+.45;c.happyIn=t;c.happyTxt=ok?'幫我裝袋子裡，好貼心 ♥':'嗯？好像少了什麼';c.pw=t+1.9}
-    else if(c.body&&Math.random()<.35){c.phase='wait';c.after='leave';const k=throwCart(c,null,true);const t=k*.055+.65;c.happyIn=t;c.happyTxt=pick(['接到了！耶！','好球！','我反應超快的吧']);c.pw=t+1.9}
+    else if(c.body&&Math.random()<.35){c.phase='wait';c.after='leave';const k=throwCart(c,null,true);const t=k*.055+.65;c.happyIn=t;c.happyTxt=pick(CATCH);c.pw=t+1.9}
     else if(c.body){c.L={x:clamp(c.body.g.position.x+(Math.random()-.5)*3.2,-3,3),z:-3.3-Math.random()*.7};c.phase='wait';c.pw=.55;c.after='chase';throwCart(c,c.L);bubble(c,ok?'哇，用丟的喔！':'嗯？好像不對？',ok?'':'mad',1.2)}clearCart3D();$('note').textContent='結帳完成。叫下一號吧。';$('env').className='empty'}
   else if(action==='back'){S.st.flown++;if(c.kind==='zip')S.st.zipOk++;throwLetter(c,1);beep(300,.25,'sawtooth');setTimeout(()=>beep(900,.2,'triangle'),120);bubble(c,'我的信飛走啦！','mad')}
   else if(action==='go'){S.letterOwner=c;S.lockT=S.t+1.5;$('markImg').src=postmarkURL(clockStr().slice(0,2));$('mark').style.display='block';bubble(c,'謝啦','good',1.4);
@@ -848,7 +876,7 @@ function finish(action){
   if(c.bagMesh)attachBag(c);
   if(scaleLetter&&action!=='go'){tw=tw.filter(t=>t.o!==scaleLetter);scaleLetter.visible=false}
   leave(c);S.cur=null;$('say').textContent='（窗口空著）';
-  closeSheet();$('who').textContent='胡鬧郵局 3 號窗口';render();checkAch();
+  closeSheet();$('who').textContent=OFFICE+'郵局 3 號窗口';render();checkAch();
 }
 function openSheet(title,items,cls=''){
   $('sheet').className='box '+cls;$('sheetT').textContent=title;$('opts').innerHTML='';
@@ -879,8 +907,8 @@ function sell(){
     if(!live()||S.cur!==c)return closeSheet();
     c.pitched=true;S.st.pitch++;closeSheet();
     const chance=clamp(c.type.buy+g.fit[c.type.base]+((g.sp||{})[c.type.id]||0)+.2*(1-c.anger/c.type.tol)-.1,.03,.9);
-    if(Math.random()<chance){c.bagged=true;giveBag(c);kaching();S.sales+=g.p;S.sold++;if(g.n==='郵票冊')S.st.album++;if(g.n==='簡易壽險'&&c.type.id==='boss')S.st.bossIns++;S.score+=Math.round(g.p/2);c.anger=Math.max(0,c.anger-6);bubble(c,`好啊，${g.n}來一份！`,'good');$('note').textContent=`成交！${g.n} $${g.p}`;beep(988,.1);setTimeout(()=>beep(1319,.18),90);puff({x:0,y:2,z:-.9},'#ffcc4d',14,4)}
-    else{S.st.sellFail++;c.anger+=14;bubble(c,pick(c.mode==='mail'?['不用！','我只是來寄信！','下次啦','你們業績壓力很大喔？']:['不用！','我買完就要走了','下次啦','你們業績壓力很大喔？']),'mad');$('note').textContent='客人不買單。';beep(150,.2)}
+    if(Math.random()<chance){c.bagged=true;giveBag(c);kaching();S.sales+=g.p;S.sold++;if(g.key==='album')S.st.album++;if(g.key==='ins'&&c.type.id==='boss')S.st.bossIns++;S.score+=Math.round(g.p/2);c.anger=Math.max(0,c.anger-6);bubble(c,fillT(pick(SELL_OK),{商品:g.n}),'good');$('note').textContent=`成交！${g.n} $${g.p}`;beep(988,.1);setTimeout(()=>beep(1319,.18),90);puff({x:0,y:2,z:-.9},'#ffcc4d',14,4)}
+    else{S.st.sellFail++;c.anger+=14;bubble(c,pick(c.mode==='mail'?SELL_NO.mail:SELL_NO.shop),'mad');$('note').textContent='客人不買單。';beep(150,.2)}
     render();checkAch();
   }})));
 }
@@ -1133,7 +1161,7 @@ function start(day){
   S={day,learn:P.mode==='learn',idle:0,hintEl:null,run:true,t:0,q:[],cur:null,cutter:null,leaving:[],made:0,num:0,served:0,right:0,score:0,combo:0,complaints:0,came:0,diff:0,sales:0,sold:0,log:[],returns:[],spawn:6,crowd:5,chat:2,ev:0,calmAt:0,cutNext:40+rnd(30),newAch:[],newNeg:[],
     st:{fast:0,tear:0,postErr:0,cities:new Set(),heavy:0,fireman:0,bossIns:0,valSum:0,prioN:0,prioBad:0,early:0,short:0,over:0,zipMiss:0,swapMiss:0,sorry:0,pitch:0,wrongNo:0,valLow:0,bossCmp:0,valOk:0,zipOk:0,flown:0,sellFail:0,calmOk:0,calmBad:0,cutBlock:0,cutLet:0,liveCmp:0,bad:0,album:0,amaHappy:0,shopOk:0}};
   ['ovStart','ovIntro','ovEnd','ovBack','ovTable','ovZip','ovPause','ovShare','ovAch'].forEach(i=>$(i).classList.remove('show'));closeSheet();clearHint();
-  if(scaleLetter)scaleLetter.visible=false;$('mark').style.display='none';$('env').className='empty';$('say').textContent='（窗口空著）';$('note').textContent='鐵門拉開了，按「叫下一號」。';$('who').textContent='胡鬧郵局 3 號窗口';
+  if(scaleLetter)scaleLetter.visible=false;$('mark').style.display='none';$('env').className='empty';$('say').textContent='（窗口空著）';$('note').textContent='鐵門拉開了，按「叫下一號」。';$('who').textContent=OFFICE+'郵局 3 號窗口';
   const g=S.learn?null:D().goal;flash(D().n+(S.learn?'｜📖 學習模式：慢慢來，做錯會馬上告訴你':g?`｜目標：正確 ${g.right} 件、客訴 ≤ ${g.cmp}${g.diff===0?'、帳差 0':''}`:'｜衝高分！'),4);
   refreshDay();for(let i=0;i<3;i++)arrive();render();hud();BGM.start();
 }
@@ -1151,6 +1179,55 @@ const OUTCOMES=[
  [S=>S.complaints>=8,'靈魂出竅的窗口','身體還在說「下一號」，靈魂已經下班了。'],
  [S=>S.diff>0,'被投訴多收的人','你要寫一份報告。'],
  [()=>true,'平安下班的櫃員','今天也是準時打卡的一天。']];
+
+/* ---------- 讀取 content.js ---------- */
+const CWARN=[];
+function applyContent(){
+  const C=window['遊戲內容'];
+  if(!C){if(!window.__cmiss)CWARN.push('content.js 格式有誤，整個檔案讀不進來'+(window.__cerr?'，問題在'+window.__cerr:'')+'。常見原因：少了逗號、引號沒成對、句子裡用了 " 符號。先改用內建內容。');return}
+  const isS=x=>typeof x==='string';
+  const put=(dst,src,label,opt)=>{if(src===undefined)return;if(!Array.isArray(src)||!src.every(isS)||(!opt&&!src.filter(x=>x.trim()).length)){CWARN.push(`「${label}」要是 [ "文字", "文字" ] 的格式${opt?'':'，且至少一句'}，先用內建的`);return}dst.splice(0,dst.length,...src.filter(x=>x.trim()))};
+  try{
+    if(isS(C.局名)&&C.局名.trim())OFFICE=C.局名.trim();else if(C.局名!==undefined)CWARN.push('「局名」要是一段文字');
+    if(C.寄法台詞){SVC.forEach((k,i)=>put(SAY[i],C.寄法台詞[k],'寄法台詞 › '+k))}
+    put(CASH_T,C.現金台詞,'現金台詞');put(DOCS,C.文件種類,'文件種類');put(VAL_T,C.文件台詞,'文件台詞');
+    if(isS(C.現金線索))CONTENT.cash.clue=C.現金線索;if(isS(C.文件線索))CONTENT.val.clue=C.文件線索;
+    if(C.危險物品!==undefined){const a=Array.isArray(C.危險物品)?C.危險物品.filter(x=>x&&isS(x.台詞)&&isS(x.線索)):[];
+      if(a.length){CONTENT.bad.say=a.map(x=>x.台詞);CONTENT.bad.clues=a.map(x=>x.線索)}else CWARN.push('「危險物品」每項要有 台詞 和 線索，先用內建的');
+      if(a.length&&a.length<C.危險物品.length)CWARN.push(`「危險物品」有 ${C.危險物品.length-a.length} 項缺台詞或線索，已略過`)}
+    if(C.客人&&typeof C.客人==='object'){for(const id in C.客人){const t=TYPES.find(x=>x.id===id),v=C.客人[id];
+      if(!t){CWARN.push(`「客人」裡的代號 ${id} 不存在（代號不要改）`);continue}if(!v||typeof v!=='object')continue;
+      if(isS(v.名稱)&&v.名稱.trim())t.n=v.名稱.trim();if(isS(v.外觀))t.look=v.外觀;
+      if(v.開場白!==undefined){MAIL_CHAT[id]=MAIL_CHAT[id]||[];put(MAIL_CHAT[id],v.開場白,`客人 › ${t.n} › 開場白`,1)}
+      if(v.買東西開場白!==undefined){SHOP_CHAT[id]=SHOP_CHAT[id]||[];put(SHOP_CHAT[id],v.買東西開場白,`客人 › ${t.n} › 買東西開場白`,1)}
+      if(v.心裡話!==undefined){OS_T[id]=OS_T[id]||[];put(OS_T[id],v.心裡話,`客人 › ${t.n} › 心裡話`,1);if(!OS_T[id].length)delete OS_T[id]}}}
+    if(C.插隊仔){const v=C.插隊仔;if(isS(v.名稱)&&v.名稱.trim())CUTTER.n=v.名稱.trim();if(isS(v.外觀))CUTTER.look=v.外觀;put(CUT_SAY,v.台詞,'插隊仔 › 台詞')}
+    if(C.插隊回應!==undefined){const M={正確:'good',讓他先:'let',不理:'ignore',兇他:'harsh'};const a=Array.isArray(C.插隊回應)?C.插隊回應.filter(x=>x&&isS(x.說)&&M[x.結果]).map(x=>({t:x.說,r:M[x.結果]})):[];
+      if(Array.isArray(C.插隊回應)&&a.length<C.插隊回應.length)CWARN.push(`「插隊回應」有 ${C.插隊回應.length-a.length} 句的結果不是 正確／讓他先／不理／兇他，已略過`);
+      if(a.filter(x=>x.r==='good').length>=1&&a.filter(x=>x.r!=='good').length>=2)CUT_OPT.splice(0,CUT_OPT.length,...a);else CWARN.push('「插隊回應」至少要 1 句「正確」和 2 句其他結果，結果只能填 正確／讓他先／不理／兇他，先用內建的')}
+    if(C.安撫!==undefined){const a=Array.isArray(C.安撫)?C.安撫:[];const out=[];
+      a.forEach((x,i)=>{if(!x||!isS(x.說))return;const base=CALM[i];const e=Array.isArray(x.效果)&&x.效果.length===4&&x.效果.every(n=>typeof n==='number')?x.效果:base?base.e:null;
+        if(!e){CWARN.push(`「安撫」第 ${i+1} 句缺少 效果（4 個數字），已略過`);return}
+        out.push({t:x.說,e,no:isS(x.踩雷回嘴)&&x.踩雷回嘴?x.踩雷回嘴:undefined,promise:x.承諾===true||(!('承諾' in x)&&base&&base.promise)})});
+      if(out.length>=3)CALM.splice(0,CALM.length,...out);else CWARN.push('「安撫」至少要 3 句，先用內建的')}
+    if(C.推銷商品!==undefined){const a=Array.isArray(C.推銷商品)?C.推銷商品.filter(x=>x&&isS(x.名稱)&&typeof x.價格==='number'&&x.價格>0):[];
+      if(a.length>=3){const old=GOODS.slice();GOODS.splice(0,GOODS.length,...a.map(x=>{const o=old.find(g=>g.n===x.名稱);return o?{...o,p:x.價格}:{n:x.名稱,p:x.價格,fit:[.08,.06,0,0],sp:{}}}))}
+      else CWARN.push('「推銷商品」至少要 3 項，每項要有 名稱 和 數字的 價格，先用內建的')}
+    put(SELL_OK,C.推銷成功,'推銷成功');put(SELL_NO.mail,C.推銷被拒_寄信客人,'推銷被拒_寄信客人');put(SELL_NO.shop,C.推銷被拒_買東西客人,'推銷被拒_買東西客人');
+    put(BAG_OK,C.收到袋子,'收到袋子');put(SHOP_OPEN,C.買東西開口,'買東西開口');
+    put(CHASE.mail,C.追東西_寄信,'追東西_寄信');put(CHASE.shop,C.追東西_買東西,'追東西_買東西');put(CATCH,C.接住了,'接住了');
+    put(BORED,C.排隊碎念,'排隊碎念');put(OS,C.排隊心裡話,'排隊心裡話');put(RAGE,C.生氣台詞,'生氣台詞');
+    if(C.回來算帳)for(const k in BACK)put(BACK[k],C.回來算帳[k],'回來算帳 › '+k);
+    put(SUR,C.姓氏,'姓氏');put(FN,C.女生名字,'女生名字');put(MN,C.男生名字,'男生名字');put(KN,C.小朋友名字,'小朋友名字');
+    if(C.職級!==undefined){if(Array.isArray(C.職級)&&C.職級.length===RANKS.length&&C.職級.every(isS))C.職級.forEach((n,i)=>RANKS[i][1]=n);else CWARN.push(`「職級」要剛好 ${RANKS.length} 個名稱，先用內建的`)}
+    if(C.時段廣播!==undefined){if(Array.isArray(C.時段廣播)&&C.時段廣播.length===EVENTS.length&&C.時段廣播.every(isS))C.時段廣播.forEach((n,i)=>EVENTS[i][1]=n);else CWARN.push(`「時段廣播」要剛好 ${EVENTS.length} 則，先用內建的`)}
+    if(C.結局!==undefined){if(Array.isArray(C.結局)&&C.結局.length===OUTCOMES.length&&C.結局.every(x=>x&&isS(x.稱號)&&isS(x.說明)))C.結局.forEach((x,i)=>{OUTCOMES[i][1]=x.稱號;OUTCOMES[i][2]=x.說明});else CWARN.push(`「結局」要剛好 ${OUTCOMES.length} 則，每則有 稱號 和 說明，先用內建的`)}
+  }catch(e){CWARN.push('讀取 content.js 時出錯：'+e.message)}
+  const b=ACH.find(a=>a[0]==='boss');if(b)b[1]=RANKS[RANKS.length-1][1];
+}
+applyContent();
+try{$('who').textContent=OFFICE+'郵局 3 號窗口'}catch(e){}
+
 function end(){
   S.snap=null;try{if(R){R.render(scene,cam);S.snap=R.domElement.toDataURL('image/jpeg',.85)}}catch(e){}
   S.run=false;if(!BGM.victory())[0,4,7,12].forEach((m,i)=>setTimeout(()=>beep(523*2**(m/12),.3,'square',.06),i*130));closeSheet();['ovBack','ovTable','ovPause'].forEach(i=>$(i).classList.remove('show'));$('banner').style.display='none';
@@ -1190,7 +1267,7 @@ function menu(){
   if(S&&S.run){S.run=false;everyone().forEach(drop);S.q=[];S.cur=null;S.leaving=[];closeSheet()}
   ['ovEnd','ovPause','ovAch','ovShare','ovBack','ovIntro'].forEach(i=>$(i).classList.remove('show'));clearHint();
   const r=rankOf(P.xp),nx=RANKS[r+1];
-  $('startCard').innerHTML=`<h1>郵資不足！</h1><p style="text-align:center">胡鬧郵局 3 號窗口・08:30 開門，17:00 下班（一天 7 分鐘）</p>
+  $('startCard').innerHTML=`${CWARN.length?`<div class="cwarn"><b>⚠️ content.js 有 ${CWARN.length} 個地方要檢查</b><ul>${CWARN.slice(0,6).map(w=>`<li>${w}</li>`).join('')}</ul></div>`:''}<h1>郵資不足！</h1><p style="text-align:center">${OFFICE}郵局 3 號窗口・08:30 開門，17:00 下班（一天 7 分鐘）</p>
   <div class="rank"><b>職級：${RANKS[r][1]}</b><span>${P.xp} XP</span></div>
   <div class="xp"><i style="width:${nx?clamp((P.xp-RANKS[r][0])/(nx[0]-RANKS[r][0])*100,0,100):100}%"></i></div>
   <p class="note">${nx?`再 ${nx[0]-P.xp} XP 升為「${nx[1]}」`:'你已經是局長了'}</p>
@@ -1244,7 +1321,7 @@ function shareCanvas(img){
   if(S.newAch.length){const a='🏆 '+S.newAch.slice(0,3).join('、')+(S.newAch.length>3?'…':'');txt(a,944,24,'#7a3b00',700)}
   if(S.newNeg.length){const a='💀 今日黑歷史：'+S.newNeg.slice(0,3).join('、')+(S.newNeg.length>3?'…':'');txt(a,S.newAch.length?986:944,24,'#7a1f2a',700)}
   g.restore();
-  txt('胡鬧郵局 3 號窗口・非官方惡搞小遊戲',H-58,20,'#888',500);
+  txt(OFFICE+'郵局 3 號窗口・非官方惡搞小遊戲',H-58,20,'#888',500);
   return c;
 }
 let shareC;
@@ -1320,7 +1397,7 @@ addEventListener('keydown',e=>{
 try{init3D()}catch(e){R=null;$('note').textContent='這台裝置無法顯示 3D，仍可用下方按鈕遊玩。'}
 new ResizeObserver(resize).observe($('view'));
 render();menu();
-window.G={BGM,intro,hintTarget,happy:(c,t)=>happy(c,t),get scene(){return scene},get cam(){return cam},get S(){return S},P,tick,finish,callNext,start,calm,sell,resolveCut,end,share,get R(){return R}};
+window.G={BGM,intro,hintTarget,CWARN,CUT_SAY,happy:(c,t)=>happy(c,t),get scene(){return scene},get cam(){return cam},get S(){return S},P,tick,finish,callNext,start,calm,sell,resolveCut,end,share,get R(){return R}};
 requestAnimationFrame(frame);
 </script>
 </body>
