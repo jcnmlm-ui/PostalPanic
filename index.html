@@ -19,6 +19,7 @@
 <meta name="claude:search" content="郵資不足！是一款3D郵局窗口小遊戲，郵票按鈕是像素風水果與蘭花郵票。玩家一關一天、每天七分鐘，替排隊客人秤重、選寄法、補貼郵票、賣郵票和信封，擋下插隊的人，安撫生氣的客人並推銷商品。有關卡、職級、成就與可分享的結算圖，類似限時服務類的模擬經營遊戲。">
 <script>window.__cmiss=0;window.__cerr='';addEventListener('error',function(e){if(e.filename&&e.filename.indexOf('content.js')>=0)window.__cerr='第 '+e.lineno+' 行附近（'+e.message+'）'},true);</script>
 <script src="content.js" onerror="window.__cmiss=1"></script>
+<script src="changelog.js"></script>
 <style>
 :root{--ink:#2b2233;--paper:#fff6dc;--green:#1f6f54;--red:#d6453d;--yellow:#ffcc4d;--wood:#a9713f}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -167,8 +168,39 @@ td,th{border:2px solid var(--ink);padding:3px;text-align:center}
 #opts button{display:block;width:100%;margin-top:7px;text-align:left;padding:8px 10px}
 </style>
 <div id="sheet" class="box"><h2 id="sheetT"></h2><div id="opts"></div></div>
+<div id="ovTitle" class="show" role="button" aria-label="開始遊戲" tabindex="0">
+  <div class="tt-sub" id="ttSub">胡鬧郵局 3 號窗口</div>
+  <div class="tt-logo">郵資不足！</div>
+  <div class="tt-tag">你能撐到 17:00 下班嗎？</div>
+  <div class="tt-go">▶ 點一下開始上班</div>
+  <div class="tt-key">電腦版也可以按 Enter</div>
+  <div id="ttStamps"></div>
+  <div class="tt-foot"><span>非官方惡搞小遊戲・人物情節純屬虛構</span><button class="tt-ver" id="ttVer"></button></div>
+</div>
+<div class="ov" id="ovLog"><div class="box card" id="logCard"></div></div>
 <div class="ov" id="ovIntro"><div class="box card" id="introCard"></div></div>
 <style>
+#ovTitle{position:fixed;inset:0;z-index:40;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;cursor:pointer;text-align:center;overflow:hidden;
+ background:radial-gradient(ellipse 70% 60% at 50% 45%,#fff6dce0 0%,#fff6dca6 50%,#1b2a2ac4 100%)}
+#ovTitle.show{display:flex}
+#ovTitle .tt-sub{background:var(--green);color:#fff;border:3px solid var(--ink);border-radius:999px;padding:4px 16px;font-size:clamp(14px,3.6vw,19px);box-shadow:0 4px 0 var(--ink)}
+#ovTitle .tt-logo{position:relative;font:900 clamp(58px,15vw,138px)/1 "Noto Sans TC",system-ui,sans-serif;color:var(--red);-webkit-text-stroke:clamp(6px,1.6vw,12px) #fff;paint-order:stroke fill;
+ filter:drop-shadow(0 clamp(4px,1vw,8px) 0 var(--ink));letter-spacing:.02em;animation:ttIn .7s cubic-bezier(.2,1.6,.4,1) both}
+#ovTitle .tt-tag{font-size:clamp(14px,3.4vw,20px);color:var(--ink);background:#fffc;border:2px solid var(--ink);padding:3px 12px;border-radius:4px}
+#ovTitle .tt-go{margin-top:clamp(10px,4vh,36px);font-size:clamp(18px,4.6vw,26px);color:var(--ink);background:var(--yellow);border:3px solid var(--ink);border-radius:6px;padding:8px 22px;box-shadow:0 5px 0 var(--ink);animation:ttBlink 1.1s ease-in-out infinite}
+#ovTitle .tt-key{font-size:12px;color:#5a5060;font-weight:500;margin-top:-4px}
+#ovTitle .tt-st{position:absolute;width:clamp(48px,9vw,86px);image-rendering:pixelated;filter:drop-shadow(0 4px 0 #2b223366);animation:ttFloat 3.2s ease-in-out infinite}
+#ovTitle .tt-foot{position:absolute;bottom:10px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:flex-end;gap:8px;font-size:12px;color:#fff;font-weight:500;text-shadow:0 1px 2px #000}
+#ovTitle .tt-ver{background:#2b2233cc;color:#fff;border:2px solid #fff8;border-radius:999px;padding:3px 12px;font-size:12.5px;font-weight:700;text-shadow:none;cursor:pointer}
+#ovTitle .tt-ver:hover{background:#2b2233}
+.verTag{display:block;text-align:center;font-size:11.5px;color:#7a6d80;font-weight:500;margin-top:8px;background:none;border:0;width:100%;padding:2px;cursor:pointer;text-decoration:underline dotted}
+#ovLog{z-index:50}
+#logCard h3{margin:10px 0 2px;font-size:15px}#logCard h3 small{font-weight:500;color:#7a6d80;margin-left:6px}
+#logCard .new{display:inline-block;background:var(--red);color:#fff;font-size:11px;border-radius:3px;padding:0 5px;margin-left:6px;vertical-align:2px}
+@keyframes ttIn{from{transform:scale(.4) rotate(-6deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes ttBlink{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px);filter:brightness(1.08)}}
+@keyframes ttFloat{0%,100%{transform:translateY(0) rotate(var(--r))}50%{transform:translateY(-10px) rotate(var(--r))}}
+
 .cwarn{background:#fff3b0;border:2px solid #c99a00;border-radius:6px;padding:6px 10px;margin-bottom:8px;font-size:12.5px;font-weight:500}.cwarn ul{margin:4px 0 0;padding-left:18px}
 #introCard h3{margin:10px 0 4px;font-size:15px}
 .ii{display:flex;gap:8px;align-items:center;border-top:2px dashed #d8c9a0;padding:6px 0}
@@ -974,7 +1006,7 @@ function hud(){
   if(c){$('madMark').style.left=c.type.tol/max*100+'%';$('madTxt').textContent=c.level?'已客訴！':c.anger>c.type.tol*.7?'快爆了':c.anger>c.type.tol*.4?'不耐煩':'還好'}
   else $('madTxt').textContent='';
 }
-const overlay=()=>['ovBack','ovPause','ovStart','ovIntro','ovEnd','ovAch'].some(i=>$(i).classList.contains('show'));
+const overlay=()=>['ovTitle','ovLog','ovBack','ovPause','ovStart','ovIntro','ovEnd','ovAch'].some(i=>$(i).classList.contains('show'));
 const live=()=>S&&S.run&&!overlay();
 
 const EVENTS=[[120,'12:00 午休人潮湧入！'],[247,'13:30 回籠客上門'],[346,'15:30 截止時間潮！']];
@@ -1160,7 +1192,7 @@ function start(day){
   if(S)everyone().forEach(drop);
   S={day,learn:P.mode==='learn',idle:0,hintEl:null,run:true,t:0,q:[],cur:null,cutter:null,leaving:[],made:0,num:0,served:0,right:0,score:0,combo:0,complaints:0,came:0,diff:0,sales:0,sold:0,log:[],returns:[],spawn:6,crowd:5,chat:2,ev:0,calmAt:0,cutNext:40+rnd(30),newAch:[],newNeg:[],
     st:{fast:0,tear:0,postErr:0,cities:new Set(),heavy:0,fireman:0,bossIns:0,valSum:0,prioN:0,prioBad:0,early:0,short:0,over:0,zipMiss:0,swapMiss:0,sorry:0,pitch:0,wrongNo:0,valLow:0,bossCmp:0,valOk:0,zipOk:0,flown:0,sellFail:0,calmOk:0,calmBad:0,cutBlock:0,cutLet:0,liveCmp:0,bad:0,album:0,amaHappy:0,shopOk:0}};
-  ['ovStart','ovIntro','ovEnd','ovBack','ovTable','ovZip','ovPause','ovShare','ovAch'].forEach(i=>$(i).classList.remove('show'));closeSheet();clearHint();
+  ['ovTitle','ovLog','ovStart','ovIntro','ovEnd','ovBack','ovTable','ovZip','ovPause','ovShare','ovAch'].forEach(i=>$(i).classList.remove('show'));closeSheet();clearHint();
   if(scaleLetter)scaleLetter.visible=false;$('mark').style.display='none';$('env').className='empty';$('say').textContent='（窗口空著）';$('note').textContent='鐵門拉開了，按「叫下一號」。';$('who').textContent=OFFICE+'郵局 3 號窗口';
   const g=S.learn?null:D().goal;flash(D().n+(S.learn?'｜📖 學習模式：慢慢來，做錯會馬上告訴你':g?`｜目標：正確 ${g.right} 件、客訴 ≤ ${g.cmp}${g.diff===0?'、帳差 0':''}`:'｜衝高分！'),4);
   refreshDay();for(let i=0;i<3;i++)arrive();render();hud();BGM.start();
@@ -1262,12 +1294,37 @@ function end(){
 }
 
 /* ---------- 主選單、成就、分享 ---------- */
+
+/* ---------- 版本與起始頁 ---------- */
+let CHANGELOG=[['1.5.0','2026-12-13',['新增起始頁','分享連結時會出現遊戲預覽圖']]];
+(()=>{const L=window['更新紀錄'];if(L===undefined)return;
+  const ok=Array.isArray(L)&&L.length&&L.every(x=>x&&typeof x.版本==='string'&&x.版本.trim()&&Array.isArray(x.內容)&&x.內容.every(t=>typeof t==='string'));
+  if(ok)CHANGELOG=L.map(x=>[x.版本.trim().replace(/^v/i,''),typeof x.日期==='string'?x.日期:'',x.內容.filter(t=>t.trim())]);
+  else CWARN.push('changelog.js 格式有誤：每筆要有 版本 和 內容 [ ]，先用內建的版本號');})();
+const VERSION=CHANGELOG[0][0];
+function showLog(){
+  $('logCard').innerHTML=`<button class="xbtn" aria-label="關閉" data-x="ovLog">✕</button><h2>📋 更新紀錄</h2>`+
+   CHANGELOG.map(([v,d,items],i)=>`<h3>v${v}${i===0?'<span class="new">最新</span>':''}${d?`<small>${d}</small>`:''}</h3><ul>${items.map(x=>`<li>${x}</li>`).join('')}</ul>`).join('');
+  $('ovLog').classList.add('show');$('logCard').scrollTop=0;
+}
+function initTitle(){
+  $('ttSub').textContent=OFFICE+'郵局 3 號窗口';
+  $('ttVer').textContent=`v${VERSION}　更新紀錄 ▸`;
+  const pos=[[6,14,-12,15],[84,10,10,43],[4,64,8,8],[86,60,-9,100],[16,82,14,28],[74,84,-14,50]];
+  try{$('ttStamps').innerHTML=pos.map(([x,y,r,v],i)=>`<img class="tt-st" src="${stampURL(v,3,true)}" alt="" style="left:${x}%;top:${y}%;--r:${r}deg;animation-delay:${i*.35}s">`).join('')}catch(e){}
+  $('ttVer').onclick=e=>{e.stopPropagation();showLog()};
+  if($('ovTitle').classList.contains('show'))$('ovStart').classList.remove('show');
+  const go=()=>{if(!$('ovTitle').classList.contains('show'))return;$('ovTitle').classList.remove('show');$('ovStart').classList.add('show');try{AC=AC||new AudioContext();AC.resume()}catch(e){}beep(880,.08,'square',.05);setTimeout(()=>beep(1320,.12,'square',.05),80);BGM.start()};
+  $('ovTitle').onclick=go;
+  addEventListener('keydown',e=>{if($('ovTitle').classList.contains('show')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.stopImmediatePropagation();go()}},true);
+}
+
 function menu(){
   BGM.stop();
   if(S&&S.run){S.run=false;everyone().forEach(drop);S.q=[];S.cur=null;S.leaving=[];closeSheet()}
   ['ovEnd','ovPause','ovAch','ovShare','ovBack','ovIntro'].forEach(i=>$(i).classList.remove('show'));clearHint();
   const r=rankOf(P.xp),nx=RANKS[r+1];
-  $('startCard').innerHTML=`${CWARN.length?`<div class="cwarn"><b>⚠️ content.js 有 ${CWARN.length} 個地方要檢查</b><ul>${CWARN.slice(0,6).map(w=>`<li>${w}</li>`).join('')}</ul></div>`:''}<h1>郵資不足！</h1><p style="text-align:center">${OFFICE}郵局 3 號窗口・08:30 開門，17:00 下班（一天 7 分鐘）</p>
+  $('startCard').innerHTML=`${CWARN.length?`<div class="cwarn"><b>⚠️ 設定檔有 ${CWARN.length} 個地方要檢查</b><ul>${CWARN.slice(0,6).map(w=>`<li>${w}</li>`).join('')}</ul></div>`:''}<h1>郵資不足！</h1><p style="text-align:center">${OFFICE}郵局 3 號窗口・08:30 開門，17:00 下班（一天 7 分鐘）</p>
   <div class="rank"><b>職級：${RANKS[r][1]}</b><span>${P.xp} XP</span></div>
   <div class="xp"><i style="width:${nx?clamp((P.xp-RANKS[r][0])/(nx[0]-RANKS[r][0])*100,0,100):100}%"></i></div>
   <p class="note">${nx?`再 ${nx[0]-P.xp} XP 升為「${nx[1]}」`:'你已經是局長了'}</p>
@@ -1285,8 +1342,9 @@ function menu(){
     <li><b>學習模式</b>：客人不生氣、不客訴，做錯當場告訴你；不計星星與經驗值</li>
     <li>卡住 10 秒沒動作，<b>黃色框</b>會標出下一步該按的按鈕</li>
     <li>電腦快捷鍵：1-4 寄法／信封、A～L 與 ; 郵票、W 秤、R 退回、V 加計報值、X 拒收、Q 安撫、E 推銷、T 資費表、Z 區號、Enter 叫號與蓋章</li>
-  </ul></div>`;
+  </ul></div><button class="verTag" id="verTag">v${VERSION}・更新紀錄</button>`;
   $('days').querySelectorAll('button').forEach(b=>b.onclick=()=>{beep(1,.01);intro(+b.dataset.d)});
+  $('verTag').onclick=showLog;
   document.querySelectorAll('.modes button').forEach(b=>b.onclick=()=>{P.mode=b.dataset.m;save();menu()});
   $('btnAch').onclick=showAch;$('btnHow').onclick=()=>$('how').hidden=!$('how').hidden;
   $('ovStart').classList.add('show');
@@ -1396,8 +1454,8 @@ addEventListener('keydown',e=>{
 });
 try{init3D()}catch(e){R=null;$('note').textContent='這台裝置無法顯示 3D，仍可用下方按鈕遊玩。'}
 new ResizeObserver(resize).observe($('view'));
-render();menu();
-window.G={BGM,intro,hintTarget,CWARN,CUT_SAY,happy:(c,t)=>happy(c,t),get scene(){return scene},get cam(){return cam},get S(){return S},P,tick,finish,callNext,start,calm,sell,resolveCut,end,share,get R(){return R}};
+render();menu();initTitle();
+window.G={BGM,VERSION,showLog,intro,hintTarget,CWARN,CUT_SAY,happy:(c,t)=>happy(c,t),get scene(){return scene},get cam(){return cam},get S(){return S},P,tick,finish,callNext,start,calm,sell,resolveCut,end,share,get R(){return R}};
 requestAnimationFrame(frame);
 </script>
 </body>
