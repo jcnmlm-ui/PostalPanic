@@ -112,19 +112,25 @@ button.on{background:var(--yellow)}
 .r{display:flex;gap:5px;margin-top:6px}
 .r>button{flex:1;min-width:0}
 #svc>button{height:46px;font-size:13px}
-#coins{gap:3px;flex-wrap:wrap}
-#coins>button{flex:0 0 calc((100% - 15px)/6)!important}
-#coins>button{padding:0;height:52px;position:relative;background:var(--paper) center/auto 96% no-repeat;image-rendering:pixelated;border-width:2px;overflow:hidden}
+#coins{display:block;position:relative;height:150px}
+#coins>button{position:absolute;padding:0;background:none;border:0;box-shadow:none;border-radius:0;transition:rotate .1s}
+#coins>button:active{transform:none;box-shadow:none}
+#coins>button img{display:block;width:100%;height:100%;image-rendering:pixelated;pointer-events:none;filter:drop-shadow(0 3px 0 rgba(43,34,51,.55));transition:transform .08s}
+#coins>button:not(:disabled):hover img{transform:translateY(-2px) scale(1.05)}
+#coins>button:not(:disabled):active img{transform:translateY(2px) scale(.93);filter:drop-shadow(0 1px 0 rgba(43,34,51,.55))}
+#coins>button:disabled img{filter:grayscale(.5)}
 #coins>button b{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-#coins>button b{position:absolute;left:0;right:0;bottom:1px;font-size:19px;font-weight:900;line-height:1;color:var(--ink);-webkit-text-stroke:3px #fff;paint-order:stroke fill;letter-spacing:-.5px}
-#coins>button .k{position:absolute;left:2px;top:1px;opacity:.8;-webkit-text-stroke:2px #fff;paint-order:stroke fill}
-#coins>button.tear{background:var(--paper);font-size:13px}
+#coins>button .k{position:absolute;right:-4px;bottom:-2px;opacity:1;background:var(--ink);color:var(--paper);font-size:10px;line-height:1;padding:2px 3px;border-radius:3px}
+#coins>button.tear{background:var(--paper);border:2px solid var(--ink);box-shadow:0 3px 0 var(--ink);border-radius:4px;font-size:13px;line-height:1.1}
+#coins>button.tear .k{position:static;background:none;color:inherit;padding:0;opacity:.5}
+#coins>button.tear:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+#coins>button.hintHL{position:absolute}
 
 #btnTable,#btnZip{flex:.85!important;font-size:13px}
 #lcd{flex:.9;background:#1d3b2a;color:#8dff9a;border:3px solid var(--ink);display:grid;place-items:center;font:700 18px ui-monospace,monospace}
 #go{flex:1.6!important;background:var(--red);color:#fff;font-size:17px}
 #go.call{background:var(--green)}
-@media (max-height:760px) and (max-width:899px){.k{display:none}button{padding:4px 2px}#svc>button{height:40px;font-size:12px}#svc .ic{height:16px}.ic{height:18px}#coins>button{height:38px}#coins>button b{font-size:16px}#envInfo{font-size:11px}#envInfo b{font-size:13px}#to{font-size:13px}.r{margin-top:4px}#say{min-height:1.4em;font-size:13px}#note{font-size:11px}}
+@media (max-height:760px) and (max-width:899px){.k{display:none}button{padding:4px 2px}#svc>button{height:40px;font-size:12px}#svc .ic{height:16px}.ic{height:18px}#envInfo{font-size:11px}#envInfo b{font-size:13px}#to{font-size:13px}.r{margin-top:4px}#say{min-height:1.4em;font-size:13px}#note{font-size:11px}}
 </style>
 <div id="panel">
   <div id="envRow"><div id="env" class="empty"><div id="from"></div><div id="to"></div><div id="stamps"></div><div id="clue"></div><div id="mark"><img id="markImg" alt="郵戳"></div></div><div id="envInfo"></div></div>
@@ -501,7 +507,7 @@ const ART={
  43:{bg:'#fbf1f5',d:(p,disc)=>{p(4,20,16,2,'#7fb06a');p(6,22,3,5,'#5f9a3c');[[8,12],[16,14]].forEach(([x,y])=>{disc(x,y,5,'#f7d6e4');disc(x,y,3,'#f3eef2');p(x-1,y-1,3,3,'#e06a9a');p(x-5,y,2,2,'#e06a9a');p(x+4,y-1,2,2,'#e06a9a')})}}};
 const artCache={};
 function stampArt(v,sc=3,num=false){
-  return CH.stampArt3(v,sc/2,num);
+  return CH.stampArt4(v,sc/2,num);
   const key=v+'_'+sc+num;if(artCache[key])return artCache[key];
   const a=document.createElement('canvas');a.width=24;a.height=30;const g=a.getContext('2d');
   g.fillStyle='#ffffff';g.fillRect(0,0,24,30);
@@ -1342,7 +1348,76 @@ function stampArt3(v,sc=6,num=true){
   return c;
 }
 
-return {build,pose,idle,stampArt3};
+// ===== 橫式郵票（64×48），照原郵票方向 =====
+const ART4={
+ 1:{pos:'tr',col:'#2f9a5a',name:'鳳梨釋迦',bg:'#e6f0d8',d:(P)=>{
+   P.line([[4,8],[20,11],[40,7]],2,'#6b4a24');P.leaf(12,6,14,4,-.2,'#2f7a3a','#5fae55');P.leaf(30,14,14,4,.45,'#2f7a3a','#5fae55');P.leaf(4,16,10,3,.9,'#2f7a3a','#5fae55');
+   const fruit=(cx,cy,r)=>{P.disc(cx,cy,r+1,'#3f7a2a');P.disc(cx,cy,r,'#8cc65a');
+     for(let y=-r+2;y<=r-1;y+=4)for(let x=-r+2+((Math.round(y/4))%2?2:0);x<=r-1;x+=4)if(x*x+y*y<=(r-1)*(r-1)){P.disc(cx+x,cy+y,2,'#6fae45');P.px(cx+x-1,cy+y-1,2,1,'#c6ea8f');P.px(cx+x+1,cy+y+1,1,1,'#3f7a2a')}};
+   fruit(18,28,12);fruit(39,31,10);P.px(19,12,2,4,'#6b4a24');
+ }},
+ 5:{pos:'tr',col:'#b8405a',name:'荔枝',bg:'#fbeef0',d:(P)=>{
+   P.leaf(10,6,15,4,.25,'#2f7a3a','#5fae55');P.leaf(30,5,14,3,-.15,'#2f7a3a','#5fae55');P.leaf(42,9,10,3,.5,'#2f7a3a','#5fae55');
+   P.line([[22,4],[23,12],[20,18]],1,'#6b4a24');P.line([[23,12],[31,17]],1,'#6b4a24');
+   [[12,20,6],[24,19,6],[35,22,5],[17,30,6],[29,30,6],[40,32,5],[12,39,5],[23,39,5],[34,40,4]].forEach(([x,y,r])=>{P.disc(x,y,r+1,'#8f1f2a');P.disc(x,y,r,'#d8434b');P.dots(x,y,r,'#b22d3a',3);P.disc(x-2,y-2,2,'#f08a8a');P.px(x-3,y-3,1,1,'#ffd0d0')});
+ }},
+ 8:{pos:'tr',col:'#e8a020',name:'香蕉',bg:'#f6f3dc',d:(P)=>{
+   P.leaf(48,34,30,8,-1.15,'#3f8a3a','#7fcf60');P.leaf(56,22,18,5,-1.5,'#2f7a3a','#6fbf55');P.px(22,3,3,6,'#6b4a24');P.px(20,3,7,2,'#4a3218');
+   const ban=(x,y,c,hl)=>{for(let k=0;k<8;k++){const dx=Math.round((k/7)**2*2.5);P.px(x+dx,y+k,2,1,c);P.px(x+dx,y+k,1,1,k>1&&k<7?hl:c)}P.px(x+2,y+8,2,1,'#5a4a1a');P.px(x,y-1,2,1,'#6b5a2a')};
+   const hand=(y,n,c,hl,x0)=>{for(let i=0;i<n;i++)ban(x0+i*3,y+(i%2),c,hl)};
+   hand(8,8,'#f2c935','#fff0a0',11);hand(16,8,'#f0d040','#fff4b0',12);hand(24,7,'#d4d84a','#eef08a',13);hand(32,6,'#a8cc4a','#cce67a',15);
+ }},
+ 10:{pos:'tr',col:'#6b7a1f',bg:'#f2f3ea',d:(P)=>{
+   P.leaf(16,34,34,8,-.5,'#2f7a3a','#6fbf55');P.leaf(46,38,22,6,-.25,'#3f8a3a','#7fcf60');
+   P.line([[46,6],[40,10],[34,15]],1,'#6b5a2a');
+   for(let i=0;i<11;i++){const a=1.05+i*.16,cx=33,cy=16;
+     const x=cx+Math.round(Math.cos(a)*4),y=cy+Math.round(Math.sin(a)*3);
+     for(let k=0;k<16;k++)P.px(x+Math.cos(a)*k*.95,y+Math.sin(a)*k*.95,2,1,k<3?'#d8b030':k<11?'#f2c935':'#e0a020');
+     P.disc(x,y,2,'#7a1a2a');P.px(x-1,y-1,1,1,'#c84a5a')}
+ }},
+ 28:{pos:'tr',col:'#a8b83a',name:'柚',bg:'#eef4dc',d:(P)=>{
+   P.leaf(30,6,18,5,.15,'#2f7a3a','#5fae55');P.leaf(44,10,14,4,-.5,'#2f7a3a','#5fae55');P.leaf(14,5,12,3,-.3,'#2f7a3a','#5fae55');P.line([[22,4],[24,10]],1,'#6b4a24');
+   const pom=(cx,cy,s)=>{P.disc(cx,cy+3*s,Math.round(10*s)+1,'#a8b83a');P.disc(cx,cy-4*s,Math.round(7*s)+1,'#a8b83a');P.disc(cx,cy+3*s,Math.round(10*s),'#dce67a');P.disc(cx,cy-4*s,Math.round(7*s),'#dce67a');
+     P.disc(cx-3*s,cy-1*s,Math.round(4*s),'#eef4a8');P.disc(cx+5*s,cy+7*s,Math.round(4*s),'#c4d05a');P.px(cx,cy-Math.round(11*s),2,2,'#6b5a2a')};
+   pom(16,26,.95);pom(33,28,1.05);
+ }},
+ 35:{pos:'tl',col:'#d9772f',bg:'#f3f6ec',d:(P)=>{
+   P.leaf(22,32,36,9,-.45,'#2f7a3a','#7fcf60');P.leaf(46,28,26,7,-1.1,'#2f7a3a','#6fbf55');P.leaf(30,14,18,5,.35,'#3f8a3a','#7fcf60');
+   const fl=(x,y)=>{P.disc(x,y,4,'#d8e0d0');P.disc(x,y,3,'#ffffff');P.px(x-1,y-2,3,2,'#e8f0e0');
+     for(let i=0;i<7;i++){const a=.2+i*.32;P.line([[x+Math.round(Math.cos(a)*3),y+Math.round(Math.sin(a)*3)],[x+Math.round(Math.cos(a)*8),y+Math.round(Math.sin(a)*8)]],1,'#ffffff')}
+     P.px(x+2,y-1,2,1,'#c9d8a8')};
+   fl(38,14);fl(47,22);fl(30,24);fl(52,10);
+ }},
+ 43:{pos:'tl',col:'#8a6aa8',bg:'#fbf6f8',d:(P)=>{
+   P.line([[4,28],[18,24],[34,20],[60,14]],1,'#7fa86a');P.leaf(12,40,18,4,-.15,'#4f8a4a','#8fcf70');
+   const fl=(x,y,s=1)=>{[[-6,-2],[6,-3],[0,-7],[-4,5],[4,5]].forEach(([dx,dy])=>{P.disc(x+dx*s,y+dy*s,Math.round(4*s),'#e889b0');P.disc(x+dx*s,y+dy*s,Math.round(3*s),'#fde6ef');P.px(x+dx*s,y+dy*s,2,2,'#f7c6da')});
+     P.disc(x,y+1,3,'#c8306a');P.disc(x,y,2,'#fde6ef');P.px(x-1,y-1,2,2,'#f2c935')};
+   fl(24,28,.9);fl(38,22);fl(51,30,.9);
+ }},
+};
+function stampArt4(v,sc=6,num=true){
+  const A=ART4[v];if(!A)return stampArt3(v,sc,num);
+  const W=60,H=48,a=document.createElement('canvas');a.width=W;a.height=H;const g=a.getContext('2d');
+  const px=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),w,h)};
+  const disc=(cx,cy,r,c)=>{g.fillStyle=c;for(let y=-r;y<=r;y++)for(let x=-r;x<=r;x++)if(x*x+y*y<=r*r+r*.6)g.fillRect(Math.round(cx+x),Math.round(cy+y),1,1)};
+  const line=(pts,w,c)=>{for(let i=1;i<pts.length;i++){const [x0,y0]=pts[i-1],[x1,y1]=pts[i],n=Math.max(1,Math.abs(x1-x0),Math.abs(y1-y0));for(let k=0;k<=n;k++)px(x0+(x1-x0)*k/n,y0+(y1-y0)*k/n,w,w,c)}};
+  const leaf=(cx,cy,len,wd,ang,dark,light)=>{for(let t=-len/2;t<=len/2;t+=.5){const half=wd*Math.sqrt(Math.max(0,1-(2*t/len)**2));for(let s=-half;s<=half;s+=.5){const x=cx+Math.cos(ang)*t-Math.sin(ang)*s,y=cy+Math.sin(ang)*t+Math.cos(ang)*s;px(x,y,1,1,s<0?light:dark)}}
+    for(let t=-len/2+1;t<len/2-1;t+=.5)px(cx+Math.cos(ang)*t,cy+Math.sin(ang)*t,1,1,'#2f6a2a')};
+  const dots=(cx,cy,r,c,step)=>{for(let y=-r+1;y<r;y+=step)for(let x=-r+1+((y/step)%2?1:0);x<r;x+=step)if(x*x+y*y<(r-1)*(r-1))px(cx+x,cy+y,1,1,c)};
+  g.fillStyle='#fffdf7';g.fillRect(0,0,W,H);px(4,4,W-8,H-8,A.bg);
+  g.save();g.beginPath();g.rect(4,4,W-8,H-8);g.clip();const mx=x=>4+(x-4)*52/56;A.d({px:(x,y,w,h,c)=>px(mx(x),y,w,h,c),disc:(x,y,r,c)=>disc(mx(x),y,r,c),line:(pts,w,c)=>line(pts.map(([x,y])=>[mx(x),y]),w,c),leaf:(x,y,l,wd,an,d,lt)=>leaf(mx(x),y,l*.96,wd,an,d,lt),dots:(x,y,r,c,st)=>dots(mx(x),y,r,c,st)});g.restore();
+  g.fillStyle='rgba(255,253,247,.72)';g.fillRect(4,H-11,W-8,7);
+  const hole=(x,y)=>{for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++)if(dx*dx+dy*dy<=1)g.clearRect(x+dx,y+dy,1,1)};
+  for(let x=2;x<W;x+=4){hole(x,0);hole(x,H-1)}for(let y=2;y<H;y+=4){hole(0,y);hole(W-1,y)}
+  const c=document.createElement('canvas');c.width=W*sc;c.height=H*sc;const h=c.getContext('2d');h.imageSmoothingEnabled=false;h.drawImage(a,0,0,c.width,c.height);
+  h.fillStyle='#2b2233';h.textBaseline='middle';h.font=`700 ${3.6*sc}px "Noto Sans TC",sans-serif`;h.textAlign='right';h.fillText('胡鬧郵局',(W-6)*sc,(H-7.5)*sc);
+  if(A.name){h.textAlign='left';h.fillStyle=A.col;h.fillText(A.name,6*sc,(H-7.5)*sc)}
+  if(num){const t=String(v),big=v>=10?12:14;h.font=`900 ${big*sc}px system-ui,sans-serif`;h.lineJoin='round';h.lineWidth=sc*2;h.strokeStyle='#ffffff';h.fillStyle=A.col;h.textBaseline='top';
+    let x=A.pos==='tl'?5.5*sc:(W-5.5)*sc;h.textAlign=A.pos==='tl'?'left':'right';h.strokeText(t,x,5*sc);h.fillText(t,x,5*sc)}
+  return c;
+}
+
+return {build,pose,idle,stampArt3,stampArt4,ART4L:ART4};
 })();
 
 function person(type,gender){
@@ -1761,7 +1836,7 @@ function checkAch(end){
   if(any)save();
 }
 function refreshDay(){
-  const av=availStamps();STAMPS.forEach((v,i)=>{$('coins').children[i].style.display=av.includes(v)?'':'none'});
+  const av=availStamps();STAMPS.forEach((v,i)=>{$('coins').children[i].style.display=av.includes(v)?'':'none'});layoutCoins();
   const nb=D().bands;$('rates').innerHTML='<tr><th></th>'+BANDS.slice(0,nb).map(b=>`<th>${b[1]}</th>`).join('')+'</tr>'+SVC.slice(0,D().svc).map((s,i)=>`<tr><th>${s}</th>${RATE[i].slice(0,nb).map(v=>`<td>${v}</td>`).join('')}</tr>`).join('');
   $('stampLegend').innerHTML=av.map(v=>`<img src="${stampURL(v,2,true)}" style="width:40px;image-rendering:pixelated" alt="${v}元">`).join('');
   $('valRates').innerHTML='<tr><th>按幾下</th><th>報值金額</th><th>現金（法定紙幣）</th><th>重要文件</th></tr>'+Array.from({length:10},(_,i)=>`<tr><td>${i+1} 下</td><td>${i?(i*1000+1).toLocaleString()+'～':'1～'}${((i+1)*1000).toLocaleString()} 元</td><td>${VFEE('cash',i+1)}</td><td>${VFEE('val',i+1)}</td></tr>`).join('');
@@ -2117,9 +2192,19 @@ const btn=(parent,html,fn)=>{const b=document.createElement('button');b.innerHTM
 const act=fn=>()=>{if(live()&&S.cur){fn(S.cur);render()}};
 SVC.forEach((s,i)=>btn('svc','',act(c=>{
   if(c.mode!=='mail'){c.cart.e[i]=(c.cart.e[i]||0)+1;beep(600,.05)}else{c.sel=i;beep(500+i*80,.05)}})));
-STAMPS.forEach((v,i)=>{const b=btn('coins',`<b>${v}</b><span class="k">${SKEYS[i]}</span>`,act(c=>{
-  if(c.mode!=='mail')c.cart.s[v]=(c.cart.s[v]||0)+1;else{c.add+=v;c.added.push(v)}paper();beep(900,.03,'square',.03)}));b.style.backgroundImage=`url(${stampURL(v,3,true)})`;b.setAttribute('aria-label',v+'元郵票')});
+STAMPS.forEach((v,i)=>{const b=btn('coins',`<img src="${stampURL(v,3,true)}" alt=""><b>${v}</b><span class="k">${SKEYS[i]}</span>`,act(c=>{
+  if(c.mode!=='mail')c.cart.s[v]=(c.cart.s[v]||0)+1;else{c.add+=v;c.added.push(v)}paper();beep(900,.03,'square',.03)}));b.dataset.v=v;b.setAttribute('aria-label',v+'元郵票')});
 btn('coins','撕掉<span class="k">C</span>',act(c=>{if(c.mode!=='mail')c.cart={s:{},e:{}};else{if(c.added.length||c.vN)S.st.tear++;c.add=0;c.added=[];c.vN=0}})).className='tear';
+// 郵票按鈕：直式、橫式一樣大，兩排錯開擺（第二排往右半格），每張固定一點高低與角度
+const COINJ=[[-2,2,-3],[3,-3,2],[-1,4,-1.5],[2,-1,3],[-3,0,-2],[1,3,1.5],[2,-2,2.5],[-2,3,-2],[3,0,-1],[-1,-3,2]];
+function layoutCoins(){const el=$('coins'),W=el.clientWidth;if(!W)return;
+  const vis=[...el.children].filter(b=>b.style.display!=='none'),slot=W/6,u=Math.min(slot*.9/60,1.35),rowH=60*u+8,rows=vis.length>6?2:1;
+  el.style.height=(rows*rowH+4)+'px';
+  vis.forEach((b,i)=>{const r=i<6?0:1,c=r?i-6:i,cx=(c+.5+(r?.5:0))*slot,cy=r*rowH+rowH/2+2;
+    if(b.classList.contains('tear')){const w=slot*.8,h=Math.max(34,40*u);Object.assign(b.style,{left:cx-w/2+'px',top:cy-h/2+'px',width:w+'px',height:h+'px'});return}
+    const v=+b.dataset.v,land=!!(CH.ART4L&&CH.ART4L[v]),w=(land?60:48)*u,h=(land?48:60)*u,[jx,jy,rot]=COINJ[STAMPS.indexOf(v)]||[0,0,0];
+    Object.assign(b.style,{left:cx-w/2+jx+'px',top:cy-h/2+jy+'px',width:w+'px',height:h+'px',rotate:rot+'deg'})})}
+try{new ResizeObserver(layoutCoins).observe($('coins'))}catch(e){addEventListener('resize',layoutCoins)}
 $('rates').innerHTML='<tr><th></th>'+BANDS.map(b=>`<th>${b[1]}</th>`).join('')+'</tr>'+SVC.map((s,i)=>`<tr><th>${s}</th>${RATE[i].map(v=>`<td>${v}</td>`).join('')}</tr>`).join('');
 $('stampLegend').innerHTML=STAMPS.map(v=>`<img src="${stampURL(v,2,true)}" style="width:40px;image-rendering:pixelated" alt="${v}元">`).join('');
 $('envRates').innerHTML='<tr>'+ENVS.map(e=>`<th>${e[0]}</th>`).join('')+'</tr><tr>'+ENVS.map(e=>`<td>${e[1]}</td>`).join('')+'</tr>';
