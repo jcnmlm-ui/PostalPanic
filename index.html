@@ -78,7 +78,7 @@ button.on{background:var(--yellow)}
     <div class="box"><small>正確</small><span id="right">0</span></div>
     <div class="box"><small>業績</small><span id="sales">0</span></div>
     <div class="box"><small>分數</small><span id="score">0</span></div>
-    <button id="btnAchHud" aria-label="成就">🏆</button><button id="btnSound" aria-label="聲音">🔊</button><button id="btnPause" aria-label="暫停">⏸</button>
+    <button id="btnSound" aria-label="聲音">🔊</button><button id="btnPause" aria-label="暫停">⏸</button>
   </div>
   <div id="banner"></div>
   <div id="toast"></div>
@@ -2144,7 +2144,7 @@ $('btnResume').onclick=()=>{$('ovPause').classList.remove('show');BGM.resume()};
 $('btnQuit').onclick=menu;
 document.addEventListener('click',e=>{const b=e.target.closest('.xbtn');if(b)$(b.dataset.x).classList.remove('show')});
 document.querySelectorAll('.ov').forEach(o=>o.addEventListener('click',e=>{if(e.target===o&&['ovTable','ovZip','ovAch','ovShare'].includes(o.id))o.classList.remove('show')}));
-$('btnAchHud').onclick=()=>{if(S&&S.run&&!overlay())showAch();else if(!S||!S.run)showAch()};$('btnAchPause').onclick=showAch;
+$('btnAchPause').onclick=showAch;
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&S&&S.run&&!overlay())$('btnPause').click()});
 addEventListener('pointerdown',()=>{if(S&&S.run)clearHint()},true);
 addEventListener('keydown',e=>{
