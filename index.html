@@ -1192,6 +1192,20 @@ function mergeChar(root,skip){
   });
 }
 function pose(b,mode,t){if(b&&b.inner)animAll(b.design,b.inner,mode,t)}
+/* 間歇動作：平常站著，每隔 4～10 秒做 2～3 秒的小動作，前後淡入淡出 */
+function idle(b,md,t,c){if(!b||!b.inner)return;
+  const dt=Math.min(.1,Math.max(0,t-(c._lt==null?t:c._lt)));c._lt=t;
+  if(md!==c._md){c._md=md;c._end=0;c._next=t+1.5+Math.random()*3}
+  if(md&&t>=c._next&&t>=c._end){c._end=t+2+Math.random()*1.2;c._next=c._end+4+Math.random()*6;c._t0=t;c._am=md}
+  const on=!!md&&t<c._end;
+  c._w=Math.max(0,Math.min(1,(c._w||0)+(on?dt*4:-dt*3)));
+  const w=c._w,R=b.inner.userData.R,g=b.inner;
+  animAll(b.design,g,w>0?(c._am||md):null,t-(c._t0||0));
+  if(w>0&&w<1&&R){[R.headP,R.armLP,R.armRP].forEach(p=>p&&p.rotation.set(p.rotation.x*w,p.rotation.y*w,p.rotation.z*w));
+    g.position.multiplyScalar(w);g.rotation.set(g.rotation.x*w,g.rotation.y*w,g.rotation.z*w);
+    if(R.legLP)[R.legLP,R.legRP].forEach(l=>{l.position.y=.5+(l.position.y-.5)*w;l.scale.y=1+(l.scale.y-1)*w});
+    if(g.userData.book)g.userData.book.rotation.y*=w;if(g.userData.head)g.userData.head.rotation.x*=w}
+}
 const ART2={
  100:{bg:'#ecebf7',frame:'#8f86c8',band:'#4b3d94',dy:-6,d:(P)=>{
    const C='#4b3d94',L='#8f86c8',Lt='#c9c3ec';
@@ -1328,7 +1342,7 @@ function stampArt3(v,sc=6,num=true){
   return c;
 }
 
-return {build,pose,stampArt3};
+return {build,pose,idle,stampArt3};
 })();
 
 function person(type,gender){
@@ -1430,7 +1444,7 @@ function animate(dt,t){
       if(ratio>=1)p.x=c.tx+Math.sin(t*40+c.seed)*.035}
     const red=clamp((ratio-.35)/.65,0,1);b.face.color.copy(b.skin).lerp(new THREE.Color('#e8402c'),red*.8);
     b.brows[0].rotation.z=(b.brows[0].userData.r0||0)-red*.5;b.brows[1].rotation.z=(b.brows[1].userData.r0||0)+red*.5;
-    CH.pose(b,(d<=.04&&!c.phase)?(S.cur===c?'window':(S.cutter===c||S.q.includes(c))?'queue':null):null,t*.8+c.seed);
+    CH.idle(b,(d<=.04&&!c.phase)?(S.cur===c?'window':(S.cutter===c||S.q.includes(c))?'queue':null):null,t,c);
   }
   S.leaving=S.leaving.filter(c=>{
     if(c.body&&c.phase==='chase'&&Math.hypot(c.body.g.position.x-c.L.x,c.body.g.position.z-c.L.z-.3)<.12){c.phase='pick';fx.forEach(f=>{if(f.owner===c)f.life=Math.min(f.life,.25)});bubble(c,'撿到了！','good',1.1);paper();setTimeout(()=>{c.phase=null},650)}
