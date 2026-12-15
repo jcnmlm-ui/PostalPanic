@@ -16,7 +16,7 @@
 <meta property="og:locale" content="zh_TW">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#1f6f54">
-<meta name="claude:search" content="郵資不足！是一款3D郵局窗口小遊戲，郵票按鈕是像素風水果與蘭花郵票。玩家一關一天、每天七分鐘，替排隊客人秤重、選寄法、補貼郵票、賣郵票和信封，擋下插隊的人，安撫生氣的客人並推銷商品。有關卡、職級、成就與可分享的結算圖，類似限時服務類的模擬經營遊戲。">
+<meta name="claude:search" content="郵資不足！是一款3D郵局窗口小遊戲，郵票按鈕是像素風水果與蘭花郵票。玩家一關一天、每天三到七分鐘，替排隊客人秤重、選寄法、補貼郵票、賣郵票和信封，擋下插隊的人，安撫生氣的客人並推銷商品。有關卡、職級、成就與可分享的結算圖，類似限時服務類的模擬經營遊戲。">
 <script>window.__cmiss=0;window.__cerr='';addEventListener('error',function(e){if(e.filename&&e.filename.indexOf('content.js')>=0)window.__cerr='第 '+e.lineno+' 行附近（'+e.message+'）'},true);</script>
 <script src="content.js" onerror="window.__cmiss=1"></script>
 <script src="changelog.js"></script>
@@ -260,6 +260,7 @@ td,th{border:2px solid var(--ink);padding:3px;text-align:center}
   <button class="big" id="btnSorry">對不起（<span id="sorryN">5</span>）</button>
 </div></div>
 <div class="ov" id="ovPause"><div class="box card"><h2>暫停服務中</h2><p id="pauseGoal"></p><button class="big" id="btnResume">回到崗位</button><button class="big" id="btnAchPause" style="background:var(--paper)">🏆 查看成就</button><button class="big" id="btnQuit" style="background:var(--paper)">放棄今天，回主選單</button></div></div>
+<div class="ov" id="ovGiveup"><div class="box card"><h2>今天大概過不了了…</h2><p id="giveTxt"></p><p class="note">要直接重來，還是硬撐到下班？硬撐還是能拿經驗值和黑歷史成就。</p><button class="big" id="btnRetry">🔄 再來一次</button><button class="big" id="btnStay" style="background:var(--paper)">💪 硬撐到下班</button></div></div>
 <div class="ov" id="ovEnd"><div class="box card" id="endCard"></div></div>
 <div class="ov" id="ovAch"><div class="box card" id="achCard"></div></div>
 <div class="ov" id="ovShare"><div class="box card"><button class="xbtn" aria-label="關閉" data-x="ovShare">✕</button>
@@ -277,7 +278,8 @@ let THREE=null;
 try{THREE=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js')}catch(e){}
 
 /* ---------- 資料 ---------- */
-const DAY=420;
+const DAY=420;// 標準一天 7 分鐘；前三天較短（見 DAYS 的 len），事件與節奏依比例換算
+const dayLen=()=>S&&S.len||DAY,sc=x=>x*dayLen()/DAY;
 const SVC=['平信','限時','掛號','限時掛號'];
 const SVC_IC=["<svg class=\"ic\" viewBox=\"0 0 24 24\" style=\"width:22px\" aria-hidden=\"true\"><g transform=\"translate(0 0)\"><rect x=\"5\" y=\"2.5\" width=\"14\" height=\"13\" rx=\"3.5\" fill=\"#1f9a4c\" stroke=\"#2b2233\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><rect x=\"8\" y=\"5.5\" width=\"8\" height=\"2\" fill=\"#2b2233\"/><circle cx=\"12\" cy=\"11\" r=\"2\" fill=\"#fff\" stroke=\"#2b2233\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><rect x=\"10.3\" y=\"15.5\" width=\"3.4\" height=\"5\" fill=\"#1f9a4c\" stroke=\"#2b2233\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><rect x=\"7\" y=\"20.3\" width=\"10\" height=\"2\" rx=\"1\" fill=\"#2b2233\"/></g></svg>", "<svg class=\"ic\" viewBox=\"0 0 24 24\" style=\"width:22px\" aria-hidden=\"true\"><g transform=\"translate(0 0)\"><rect x=\"5\" y=\"2.5\" width=\"14\" height=\"13\" rx=\"3.5\" fill=\"#d6453d\" stroke=\"#2b2233\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><rect x=\"8\" y=\"5.5\" width=\"8\" height=\"2\" fill=\"#2b2233\"/><circle cx=\"12\" cy=\"11\" r=\"2\" fill=\"#fff\" stroke=\"#2b2233\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><rect x=\"10.3\" y=\"15.5\" width=\"3.4\" height=\"5\" fill=\"#d6453d\" stroke=\"#2b2233\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><rect x=\"7\" y=\"20.3\" width=\"10\" height=\"2\" rx=\"1\" fill=\"#2b2233\"/></g></svg>", "<svg class=\"ic\" viewBox=\"0 0 30 24\" style=\"width:27px\" aria-hidden=\"true\"><g transform=\"translate(0 0)\"><rect x=\"5\" y=\"2.5\" width=\"14\" height=\"13\" rx=\"3.5\" fill=\"#1f9a4c\" stroke=\"#2b2233\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><rect x=\"8\" y=\"5.5\" width=\"8\" height=\"2\" fill=\"#2b2233\"/><circle cx=\"12\" cy=\"11\" r=\"2\" fill=\"#fff\" stroke=\"#2b2233\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><rect x=\"10.3\" y=\"15.5\" width=\"3.4\" height=\"5\" fill=\"#1f9a4c\" stroke=\"#2b2233\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><rect x=\"7\" y=\"20.3\" width=\"10\" height=\"2\" rx=\"1\" fill=\"#2b2233\"/></g><g transform=\"translate(16 0)\"><path d=\"M1 21c2-3 3 1 5-2s2 1 4-1\" stroke=\"#2b2233\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M8 5l4 4-6.5 6.5-4.5 1 1-4.5z\" fill=\"#ffcc4d\" stroke=\"#2b2233\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/></g></svg>", "<svg class=\"ic\" viewBox=\"0 0 30 24\" style=\"width:27px\" aria-hidden=\"true\"><g transform=\"translate(0 0)\"><rect x=\"5\" y=\"2.5\" width=\"14\" height=\"13\" rx=\"3.5\" fill=\"#d6453d\" stroke=\"#2b2233\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><rect x=\"8\" y=\"5.5\" width=\"8\" height=\"2\" fill=\"#2b2233\"/><circle cx=\"12\" cy=\"11\" r=\"2\" fill=\"#fff\" stroke=\"#2b2233\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><rect x=\"10.3\" y=\"15.5\" width=\"3.4\" height=\"5\" fill=\"#d6453d\" stroke=\"#2b2233\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><rect x=\"7\" y=\"20.3\" width=\"10\" height=\"2\" rx=\"1\" fill=\"#2b2233\"/></g><g transform=\"translate(16 0)\"><path d=\"M1 21c2-3 3 1 5-2s2 1 4-1\" stroke=\"#2b2233\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M8 5l4 4-6.5 6.5-4.5 1 1-4.5z\" fill=\"#ffcc4d\" stroke=\"#2b2233\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/></g></svg>"];
 const BANDS=[[20,'≤20g'],[50,'21-50g'],[100,'51-100g'],[250,'101-250g'],[500,'251-500g'],[1000,'501-1000g'],[2000,'1001-2000g']];
@@ -289,12 +291,12 @@ const VFEE=(kind,n)=>!n?0:kind==='val'?4*n:14+9*(n-1);
 const ENVS=[['平信信封',9],['限時信封',16],['掛號信封',29]];
 const ALL_ERR=['swap','zip','cash','val','bad'],ALL_SHOP=['stamp','env','both'];
 const DAYS=[
- {n:'第 1 天｜菜鳥報到',svc:2,bands:2,err:[],shop:[],cut:false,rate:1.15,goal:{right:10,cmp:10},tip:'只有平信、限時；郵票 1～15 元；信件 50g 以下；區號只有高雄市區。'},
- {n:'第 2 天｜郵票人生',svc:3,bands:3,err:['swap','zip'],shop:['stamp'],cut:false,rate:1.05,goal:{right:14,cmp:10},tip:'開放掛號、28 元郵票、台北台中台南區號；有人只來買郵票；小心寫反與區號寫錯。'},
- {n:'第 3 天｜信封也要賣',svc:4,bands:4,err:['swap','zip','cash'],shop:['stamp','env','both'],cut:false,rate:1.2,goal:{right:16,cmp:10},tip:'開放限時掛號、35／43 元郵票、賣信封；信裡夾現金要加計報值。'},
- {n:'第 4 天｜插隊之亂',svc:4,bands:5,err:ALL_ERR,shop:ALL_SHOP,cut:true,rate:1.7,goal:{right:18,cmp:9},tip:'開放 50／100 元郵票與 500g 信件；重要文件也要報值；插隊仔與危險物品出現。'},
- {n:'第 5 天｜月底結帳日',svc:4,bands:6,err:ALL_ERR,shop:ALL_SHOP,cut:true,rate:1.5,goal:{right:20,cmp:8,diff:0},tip:'1000g 信件，全台區號；人更多，而且帳差必須是 0。'},
- {n:'第 6 天｜寄信狂歡節',svc:4,bands:7,err:ALL_ERR,shop:ALL_SHOP,cut:true,rate:1.15,goal:{right:22,cmp:8},tip:'2000g 大信件，客人源源不絕，插隊更頻繁。'},
+ {n:'第 1 天｜菜鳥報到',cap:4,svc:2,bands:2,err:[],shop:[],cut:false,rate:1.15,len:180,goal:{right:5,cmp:10},tip:'只有平信、限時；郵票 1～15 元；信件 50g 以下；區號只有高雄市區。'},
+ {n:'第 2 天｜郵票人生',cap:4,svc:3,bands:3,err:['swap','zip'],shop:['stamp'],cut:false,rate:1.05,len:240,goal:{right:7,cmp:10},tip:'開放掛號、28 元郵票、台北台中台南區號；有人只來買郵票；小心寫反與區號寫錯。'},
+ {n:'第 3 天｜信封也要賣',cap:6,svc:4,bands:4,err:['swap','zip','cash'],shop:['stamp','env','both'],cut:false,rate:1.2,len:300,goal:{right:10,cmp:10},tip:'開放限時掛號、35／43 元郵票、賣信封；信裡夾現金要加計報值。'},
+ {n:'第 4 天｜插隊之亂',cap:7,svc:4,bands:5,err:ALL_ERR,shop:ALL_SHOP,cut:true,rate:1.7,goal:{right:18,cmp:9},tip:'開放 50／100 元郵票與 500g 信件；重要文件也要報值；插隊仔與危險物品出現。'},
+ {n:'第 5 天｜月底結帳日',cap:8,svc:4,bands:6,err:ALL_ERR,shop:ALL_SHOP,cut:true,rate:1.5,goal:{right:18,cmp:9},tip:'1000g 信件，全台區號；人更多，月底帳要算清楚（帳差 0 多拿一顆星）。'},
+ {n:'第 6 天｜寄信狂歡節',cap:8,svc:4,bands:7,err:ALL_ERR,shop:ALL_SHOP,cut:true,rate:1.15,goal:{right:20,cmp:8},tip:'2000g 大信件，客人源源不絕，插隊更頻繁。'},
  {n:'加班日｜無盡挑戰',svc:4,bands:7,err:ALL_ERR,shop:ALL_SHOP,cut:true,rate:.85,goal:null,tip:'全部開放，沒有目標，衝最高分。'}];
 const RANKS=[[0,'實習窗口'],[3000,'菜鳥櫃員'],[10000,'正式櫃員'],[25000,'資深櫃員'],[50000,'窗口一把手'],[90000,'經理候選人'],[150000,'胡鬧郵局局長']];
 const starHtml=n=>[0,1,2].map(i=>`<i style="font-style:normal;color:${i<n?'#e0a100':'#cfc7b0'}">★</i>`).join('');
@@ -482,7 +484,7 @@ const SYN={timer:null,next:0,step:0,
   g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+att);g.gain.exponentialRampToValueAtTime(v*.5,t+d*.6);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d+.03)},
  hat(t,v){const s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();if(!NB){NB=AC.createBuffer(1,AC.sampleRate,AC.sampleRate);const a=NB.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1}
   s.buffer=NB;f.type='highpass';f.frequency.value=7000;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+.04);s.connect(f).connect(g).connect(AC.destination);s.start(t);s.stop(t+.05)},
- sched(){const busy=S&&S.run&&(S.q.length>=8||S.t>346),st=60/(busy?128:104)/2;
+ sched(){const busy=S&&S.run&&(S.q.length>=8||S.t>sc(346)),st=60/(busy?128:104)/2;
   while(this.next<AC.currentTime+.15){const i=this.step,t=this.next+(i%2?st*.12:0),bar=Math.floor(i/8)%8,m=this.MEL[i],ch=this.CH[bar];
    if(m){let len=1;while(i+len<64&&!this.MEL[i+len]&&len<3)len++;this.note(m,t,st*len*.95,.25,.03)}
    this.note(ch[i%3]+12,t,st*.8,.125,.009,.005);
@@ -1546,7 +1548,7 @@ function bubble(c,text,cls='',life=2.2){
 /* ---------- 遊戲 ---------- */
 let S=null;
 const D=()=>DAYS[S.day];
-const clockStr=()=>{const m=510+Math.floor(S.t/DAY*510);return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
+const clockStr=()=>{const m=510+Math.floor(S.t/dayLen()*510);return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
 const total=o=>Object.entries(o.s).reduce((a,[v,n])=>a+v*n,0)+Object.entries(o.e).reduce((a,[i,n])=>a+ENVS[i][1]*n,0);
 const descOrder=o=>[...Object.entries(o.s).filter(x=>x[1]).sort((a,b)=>a[0]-b[0]).map(([v,n])=>`${v}元郵票${n}張`),...Object.entries(o.e).filter(x=>x[1]).map(([i,n])=>`${ENVS[i][0]}${n}個`)].join('、');
 const sameCart=(a,b)=>descOrder(a)===descOrder(b);
@@ -1575,7 +1577,7 @@ function makeCustomer(cut){
 }
 function genMail(c,type,n,d,cut){
   let svc=type.id==='student'?d.svc-1:rnd(n<2?Math.min(2,d.svc):d.svc);
-  const mb=S.t<60?Math.min(2,d.bands):d.bands,wb=Math.random()<.45?0:1+rnd(Math.max(1,mb-1)),lo=wb?BANDS[wb-1][0]+1:5;
+  const mb=S.t<sc(60)?Math.min(2,d.bands):d.bands,wb=Math.random()<.45?0:1+rnd(Math.max(1,mb-1)),lo=wb?BANDS[wb-1][0]+1:5;
   Object.assign(c,{svc,wb,weight:lo+rnd(BANDS[wb][0]-lo+1),fee:RATE[svc][wb]});
   if(n>=2&&!cut){const x=Math.random();
     if(x<.12&&d.err.includes('swap'))c.kind='swap';else if(x>=.12&&x<.22&&d.err.includes('zip'))c.kind='zip';else if(x>=.22&&x<.3&&d.err.includes('cash'))c.kind='cash';else if(x>=.3&&x<.38&&d.err.includes('bad'))c.kind='bad';else if(x>=.38&&x<.45&&d.err.includes('val'))c.kind='val'}
@@ -1589,7 +1591,7 @@ function genMail(c,type,n,d,cut){
   c.vN=0;
 }
 function arrive(){
-  if(S.q.length>=(S.learn?8:18))return;
+  if(S.q.length>=(S.learn?4:(DAYS[S.day].cap||18)))return;
   const c=makeCustomer();c.body=person(c.type,c.g);if(c.body)c.body.g.position.set(Math.random()<.5?-4.6:4.6,0,slot(S.q.length).z);
   if(c.type.prio&&S.q.length){S.q.unshift(c);flash(`優先服務：${c.type.n}請先`,2)}else S.q.push(c);
   if(c.body)c.body.g.position.z=slot(S.q.indexOf(c)).z;
@@ -1599,7 +1601,7 @@ function place(){S.q.forEach((c,i)=>{const s=slot(i);c.tx=s.x;c.tz=s.z})}
 function leave(c){c.tx=c.exitDir?c.exitDir*7.2:(c.seed>4.5?5:-5);c.tz=-1.6;S.leaving.push(c)}
 function complain(c,why){
   if(S.learn)return;
-  const w=c.type.cw||(c.type.id==='live'?2:1);S.complaints+=w;if(c.type.id==='boss')S.st.bossCmp++;if(S.t<74.2)S.st.early=S.complaints;S.score-=80*w;S.combo=0;
+  const w=c.type.cw||(c.type.id==='live'?2:1);S.complaints+=w;if(c.type.id==='boss')S.st.bossCmp++;if(S.t<sc(74.2))S.st.early=S.complaints;S.score-=80*w;S.combo=0;
   if(c.type.id==='boss')bubble(c,'我會再來「關心」你喔','mad',3);else if(w>1){S.st.liveCmp++;bubble(c,'📱 直播中：這間郵局超誇張！','mad',3)}else bubble(c,'📞 '+pick(RAGE),'mad',2.6);
   S.log.push(`${c.name}（${c.type.n}）：${why}${w>1?(c.type.id==='boss'?'（老大客訴，分量 ×2）':'（開直播放送，客訴 ×2）'):''}`);beep(150,.35,'sawtooth');flash(`客訴 +${w}（${c.name}）`);checkAch();
 }
@@ -1739,8 +1741,9 @@ function resolveCut(r){
   if(r==='good'){S.st.cutBlock++;P.tot.cutBlock=(P.tot.cutBlock||0)+1;save();S.score+=80;
     if(c){c.anger=Math.max(0,c.anger-25);bubble(c,'說得好！','good')}
     S.q.forEach(x=>x.anger=Math.max(0,x.anger-8));
-    setTimeout(()=>bubble(k,'嘖，排就排…','',2),300);k.anger=20;S.q.push(k);place();drawNum();
-    $('note').textContent='插隊的人摸摸鼻子去排隊了，大家氣消了一點。';beep(700,.1,'sine');setTimeout(()=>beep(1050,.15,'sine'),100)}
+    if(S.q.length>=(S.learn?4:(D().cap||18))){bubble(k,'人這麼多，不寄了啦！','',2);leave(k);$('note').textContent='插隊的人看隊伍這麼長，摸摸鼻子走了，大家氣消了一點。'}
+    else{setTimeout(()=>bubble(k,'嘖，排就排…','',2),300);k.anger=20;S.q.push(k);place();drawNum();
+    $('note').textContent='插隊的人摸摸鼻子去排隊了，大家氣消了一點。'}beep(700,.1,'sine');setTimeout(()=>beep(1050,.15,'sine'),100)}
   else if(r==='let'){S.st.cutLet++;
     if(c){c.anger+=30;bubble(c,'憑什麼他可以先？！','mad')}
     S.q.forEach(x=>x.anger+=12);bubble(k,'謝啦～','good');leave(k);$('note').textContent='你先幫插隊的人看了…全場的眼神都變了。';beep(140,.3,'sawtooth')}
@@ -1787,15 +1790,16 @@ function hud(){
   if(c){$('madMark').style.left=c.type.tol/max*100+'%';$('madTxt').textContent=c.level?'已客訴！':c.anger>c.type.tol*.7?'快爆了':c.anger>c.type.tol*.4?'不耐煩':'還好'}
   else $('madTxt').textContent='';
 }
-const overlay=()=>['ovTitle','ovLog','ovBack','ovPause','ovStart','ovIntro','ovEnd','ovAch'].some(i=>$(i).classList.contains('show'));
+const overlay=()=>['ovTitle','ovLog','ovBack','ovPause','ovGiveup','ovStart','ovIntro','ovEnd','ovAch'].some(i=>$(i).classList.contains('show'));
 const live=()=>S&&S.run&&!overlay();
 
 const EVENTS=[[120,'12:00 午休人潮湧入！'],[247,'13:30 回籠客上門'],[346,'15:30 截止時間潮！']];
-function interval(){const t=S.t;return (t<60?15:t<120?13:t<190?9:t<345?12:8.5)*D().rate}
+function interval(){const t=S.t*DAY/dayLen();return (t<60?15:t<120?13:t<190?9:t<345?12:8.5)*D().rate}
 function step(dt){
   S.t+=dt;
-  if(S.t>=DAY){S.t=DAY;return end()}
-  if(S.ev<EVENTS.length&&S.t>=EVENTS[S.ev][0]){flash(EVENTS[S.ev][1],3);for(let i=0;i<(S.ev===1?1:2);i++)arrive();S.ev++}
+  if(S.t>=dayLen()){S.t=dayLen();return end()}
+  {const g=S.learn?null:D().goal;if(g&&!S.giveAsk&&S.complaints>g.cmp){S.giveAsk=true;$('giveTxt').textContent=`客訴已經 ${S.complaints} 件，超過今天的上限 ${g.cmp} 件。`;$('ovGiveup').classList.add('show');BGM.pause();return}}
+  if(S.ev<EVENTS.length&&S.t>=sc(EVENTS[S.ev][0])){flash(EVENTS[S.ev][1],3);for(let i=0;i<(S.ev===1?1:2);i++)arrive();S.ev++}
   S.spawn-=dt;if(S.spawn<=0){arrive();S.spawn=interval()*(.75+Math.random()*.5)}
   if(D().cut&&S.t>=S.cutNext)S.cutNext=S.t+(spawnCutter()?(S.day>=5?30:42)+rnd(35):5);
   if(S.cutter){S.cutter.anger+=dt*2;S.cutT-=dt;$('sheetT').textContent=`⚠️ 插隊仔衝到窗口前面了！（${Math.ceil(S.cutT)} 秒內回應）`;if(S.cutT<=0)resolveCut('ignore')}
@@ -1817,7 +1821,7 @@ function step(dt){
     if(hot)bubble(c,pick(RAGE),'mad');else if(Math.random()<.6){const own=OS_T[c.type.id];bubble(c,'💭 '+(own&&Math.random()<.6?pick(own):pick(OS)),'think',2.6)}else bubble(c,pick(BORED))}}
   if(n>=15)checkAch();
   const i=S.returns.findIndex(r=>r.at<=S.t);
-  if(i>=0){const r=S.returns.splice(i,1)[0];$('angry').textContent=r.line;S.sorry=5;$('sorryN').textContent=5;S.came++;S.complaints++;S.score-=80;if(S.t<74.2)S.st.early=S.complaints;checkAch();if(!S.cutter)closeSheet();$('ovBack').classList.add('show');beep(160,.4,'sawtooth')}
+  if(i>=0){const r=S.returns.splice(i,1)[0];$('angry').textContent=r.line;S.sorry=5;$('sorryN').textContent=5;S.came++;S.complaints++;S.score-=80;if(S.t<sc(74.2))S.st.early=S.complaints;checkAch();if(!S.cutter)closeSheet();$('ovBack').classList.add('show');beep(160,.4,'sawtooth')}
 }
 let last=performance.now();
 function frame(now){requestAnimationFrame(frame);const dt=Math.min(.1,(now-last)/1000);last=now;tick(dt,now/1000)}
@@ -1848,7 +1852,7 @@ const BGM={vol:.42,FADE:2.5,el:{},cur:null,key:null,on:false,paused:false,bad:fa
  mk(k){const a=new Audio('audio/'+k+'.mp3');a.preload='auto';a.volume=0;a._v=0;a._t=0;a.loop=!this.canFade;
   a.addEventListener('error',()=>{if(k!=='victory'&&!this.bad){this.bad=true;this.kill();if(this.on&&!this.paused&&!P.sound)SYN.start()}});return a},
  pair(k){return this.el[k]||(this.el[k]=[this.mk(k),this.mk(k)])},
- want(){return S&&S.run&&S.t>346?'rush':'cozy'},
+ want(){return S&&S.run&&S.t>sc(346)?'rush':'cozy'},
  play(a,from){try{if(from!=null)a.currentTime=from}catch(e){}const p=a.play();if(p&&p.catch)p.catch(()=>{})},
  start(){if(P.sound)return;this.on=true;this.paused=false;if(this.bad){SYN.start();return}
   if(this.vic){this.vic.pause()}this.kill();this.key=this.want();this.cur=this.pair(this.key)[0];this.cur._t=1;this.play(this.cur,0);this.loop()},
@@ -1950,7 +1954,7 @@ function introData(day){
    {n:[
      ['1000g 大信件','<span class="big-emo">📦⚖️</span>','重量級距多一格，郵資更高。'],
      ['全台區號','<span class="big-emo">🗺️</span>','基隆、宜蘭、新竹、嘉義、台東、澎湖、金門都會出現，不熟就查「區號」。'],
-     ['帳差必須是 0','<span class="big-emo">🧾</span>','多收、少收都算帳差，今天過關一定要 0 元。']],
+     ['月底對帳','<span class="big-emo">🧾</span>','多收、少收都算帳差；帳差 0 元可以多拿一顆星。']],
     ch:['郵票不要貼太多，報值不要多按','人潮比前幾天更多']},
    {n:[
      ['2000g 超重信','<span class="big-emo">📚⚖️</span>','最高到 2000g，一封平信就要 160 元。'],
@@ -1968,7 +1972,7 @@ function intro(day){
   $('introCard').innerHTML=`<p class="note">${learn?'📖 學習模式':'🏆 挑戰模式'}</p><h2>${d.n}</h2>
   <h3>${day?'今天新增':'第一天要學的'}</h3>${x.n.concat(NEWC[day]||[]).map(([t,ill,txt])=>`<div class="ii"><div class="ill">${ill}</div><div><b>${t}</b><p>${txt}</p></div></div>`).join('')}
   <h3>可能遇到的挑戰</h3><ul>${x.ch.map(c=>`<li>${c}</li>`).join('')}</ul>
-  <p class="goalp">${learn?'學習模式：客人不會生氣，做錯會當場告訴你。':g?`過關目標：正確 ${g.right} 件、客訴 ≤ ${g.cmp}${g.diff===0?'、帳差 0':''}`:'沒有目標，衝最高分！'}</p>
+  <p class="goalp">${learn?'學習模式：客人不會生氣，做錯會當場告訴你。':g?`過關目標：正確 ${g.right} 件、客訴 ≤ ${g.cmp}${g.diff===0?'、帳差 0':''}`:'沒有目標，衝最高分！'}${DAYS[day].len?`<br><small>⏱ 今天比較短：約 ${DAYS[day].len/60} 分鐘就下班</small>`:''}</p>
   <p class="note">💡 卡住 10 秒沒動作，黃色框會標出下一步要按哪裡。</p>
   <div class="r"><button id="btnGoDay" style="background:var(--yellow)">開始上班</button><button id="btnIntroBack">回主選單</button></div>`;
   ['ovTitle','ovStart','ovEnd'].forEach(i=>$(i).classList.remove('show'));
@@ -1979,9 +1983,9 @@ function intro(day){
 function start(day){
   if(typeof clearCart3D==='function'&&R)clearCart3D();
   if(S)everyone().forEach(drop);
-  S={day,learn:P.mode==='learn',idle:0,hintEl:null,run:true,t:0,q:[],cur:null,cutter:null,leaving:[],made:0,num:0,served:0,right:0,score:0,combo:0,complaints:0,came:0,diff:0,sales:0,sold:0,log:[],returns:[],spawn:6,crowd:5,chat:2,ev:0,calmAt:0,cutNext:40+rnd(30),newAch:[],newNeg:[],
+  S={day,len:DAYS[day].len||DAY,giveAsk:false,learn:P.mode==='learn',idle:0,hintEl:null,run:true,t:0,q:[],cur:null,cutter:null,leaving:[],made:0,num:0,served:0,right:0,score:0,combo:0,complaints:0,came:0,diff:0,sales:0,sold:0,log:[],returns:[],spawn:6,crowd:5,chat:2,ev:0,calmAt:0,cutNext:40+rnd(30),newAch:[],newNeg:[],
     st:{fast:0,tear:0,postErr:0,cities:new Set(),heavy:0,fireman:0,bossIns:0,valSum:0,prioN:0,prioBad:0,early:0,short:0,over:0,zipMiss:0,swapMiss:0,sorry:0,pitch:0,wrongNo:0,valLow:0,bossCmp:0,valOk:0,zipOk:0,flown:0,sellFail:0,calmOk:0,calmBad:0,cutBlock:0,cutLet:0,liveCmp:0,bad:0,album:0,amaHappy:0,shopOk:0}};
-  ['ovTitle','ovLog','ovStart','ovIntro','ovEnd','ovBack','ovTable','ovZip','ovPause','ovShare','ovAch'].forEach(i=>$(i).classList.remove('show'));closeSheet();clearHint();
+  ['ovTitle','ovLog','ovStart','ovIntro','ovEnd','ovBack','ovTable','ovZip','ovPause','ovShare','ovAch','ovGiveup'].forEach(i=>$(i).classList.remove('show'));closeSheet();clearHint();
   if(scaleLetter)scaleLetter.visible=false;$('mark').style.display='none';$('env').className='empty';$('say').textContent='（窗口空著）';$('note').textContent='鐵門拉開了，按「叫下一號」。';$('who').textContent=OFFICE+'郵局 3 號窗口';
   const g=S.learn?null:D().goal;flash(D().n+(S.learn?'｜📖 學習模式：慢慢來，做錯會馬上告訴你':g?`｜目標：正確 ${g.right} 件、客訴 ≤ ${g.cmp}${g.diff===0?'、帳差 0':''}`:'｜衝高分！'),4);
   refreshDay();for(let i=0;i<3;i++)arrive();render();hud();BGM.start();
@@ -2062,7 +2066,7 @@ function end(){
   const oldR=rankOf(P.xp);
   if(S.pass){P.stars[S.day]=Math.max(P.stars[S.day]||0,S.stars);if(S.day+1<DAYS.length)P.unlocked=Math.max(P.unlocked,S.day+1)}
   P.best[S.day]=Math.max(P.best[S.day]||0,S.score);
-  S.xp=Math.max(0,S.score);P.xp+=S.xp;S.rank=rankOf(P.xp);S.rankUp=S.rank>oldR;
+  S.xp=Math.round(Math.max(0,S.score)*(S.day<3?1.5:1));P.xp+=S.xp;S.rank=rankOf(P.xp);S.rankUp=S.rank>oldR;
   checkAch(true);save();
   const dd=S.diff,pending=S.returns.length,nextOk=S.pass&&S.day+1<DAYS.length;
   $('endCard').innerHTML=`<p class="note">${d.n}</p>
@@ -2226,6 +2230,8 @@ const SND=['🔊','🎵✕','🔇'],SNDT=['音樂＋音效','只有音效','全�
 $('btnSound').textContent=SND[P.sound];
 $('btnSound').onclick=()=>{P.sound=(P.sound+1)%3;save();$('btnSound').textContent=SND[P.sound];flash(SNDT[P.sound],1.2);if(P.sound){BGM.pause();if(P.sound==2&&BGM.vic)BGM.vic.pause()}else if(S&&S.run)BGM.resume()};
 $('btnResume').onclick=()=>{$('ovPause').classList.remove('show');BGM.resume()};
+$('btnStay').onclick=()=>{$('ovGiveup').classList.remove('show');BGM.resume()};
+$('btnRetry').onclick=()=>{$('ovGiveup').classList.remove('show');start(S.day)};
 $('btnQuit').onclick=menu;
 document.addEventListener('click',e=>{const b=e.target.closest('.xbtn');if(b)$(b.dataset.x).classList.remove('show')});
 document.querySelectorAll('.ov').forEach(o=>o.addEventListener('click',e=>{if(e.target===o&&['ovTable','ovZip','ovAch','ovShare'].includes(o.id))o.classList.remove('show')}));
