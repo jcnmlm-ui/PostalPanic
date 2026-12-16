@@ -321,7 +321,8 @@ const CONTENT={
  val:{say:[''],clue:'信封很厚，裝著重要文件'},
  cash:{say:['裡面塞了兩千塊給孫子啦。','順便包個紅包在裡面。'],clue:'信封鼓鼓的，隱約透出藍色大鈔'},
  bad:{say:['裡面是打火機，寄給他點菸。','放了幾顆鞭炮，給他驚喜。','裡面有酒精試用瓶啦。','隔壁校跟我借的化學粉末。','還沒檢驗合格的鋰電池。','死掉的壁虎。'],
-  clues:['搖一搖：喀啦喀啦','搖一搖：喀啦喀啦','聞起來有一股酒精味','信封角落漏出白色粉末','搖一搖：喀啦喀啦，摸起來硬硬的','信封有股怪味…']}};
+  clues:['搖一搖：喀啦喀啦','搖一搖：喀啦喀啦','聞起來有一股酒精味','信封角落漏出白色粉末','搖一搖：喀啦喀啦，摸起來硬硬的','信封有股怪味…'],
+  who:[{not:['kid','preg','mom']},{},{not:['kid','preg','mom']},{only:['student']},{},{}]}};
 // base：安撫反應用哪一欄；mod：特定安撫話術的加減
 const TYPES=[
  {id:'zen',n:'佛系路人',tol:100,buy:.55,base:0,from:0,look:'（笑咪咪）'},
@@ -393,16 +394,20 @@ const CUT_OPT=[
  {t:'「好啦，我先幫你看一下。」',r:'let'},
  {t:'（假裝沒看到，繼續做事）',r:'ignore'},
  {t:'「你再插隊我就叫保全喔！」',r:'harsh'}];
-const BORED=['好慢喔…','怎麼只開一個窗口？','我車停紅線欸','快一點啦','午休都要沒了','嘖','腳好痠','前面在寄什麼啊？','我只是要寄一封信'];
-const OS=['前面那個是在寄傳家寶嗎','等等要去接小孩','停車費又多一小時了','櫃員看起來好累喔','我號碼牌放哪了','冷氣好涼喔，不錯','回家要煮什麼…','早知道下班再來','這隊伍好像沒在動','好想喝珍奶','手機剩 5% 電','應該帶張椅子來'];
+const BORED=['好慢喔…','怎麼只開一個窗口？',{t:'我車停紅線欸',not:['kid','student']},'快一點啦',{t:'午休都要沒了',not:['kid','agong','ama','teacher']},'嘖','腳好痠','前面在寄什麼啊？','我只是要寄一封信'];
+const OS=['前面那個是在寄傳家寶嗎',{t:'等等要去接小孩',not:['kid','student']},{t:'停車費又多一小時了',not:['kid','student']},'櫃員看起來好累喔','我號碼牌放哪了','冷氣好涼喔，不錯','回家要煮什麼…',{t:'早知道下班再來',not:['kid','agong','ama','teacher']},'這隊伍好像沒在動','好想喝珍奶','手機剩 5% 電','應該帶張椅子來'];
 const OS_T={preg:['寶寶今天踢好多下','腰好痠…'],wheel:['這邊走道很寬，讚','斜坡做得不錯'],thug:['是在排什麼啦','誰在看我？'],boss:['等等還要去喝茶','小弟車停哪了'],ama:['阮孫仔欲考試矣','這个冷氣真涼'],agong:['以前寄信哪要排這麼久','腳有點痠…'],kid:['媽媽說不能亂跑…','我想要那個娃娃！','好無聊喔'],office:['老闆在 LINE 我了…','午休只剩二十分鐘'],student:['截止是今天吧…','准考證有帶嗎'],collector:['那本郵票冊好想要','今天有新郵票嗎'],fire:['再慢我就要罵人了','嘖嘖嘖'],rich:['司機在外面等了','這裡沒有 VIP 窗口嗎'],nurse:['等一下要回去補眠…','大夜班好累'],worker:['工地午休只有一小時欸','便當要冷了'],live:['家人們看一下這個隊伍','記得按讚分享喔'],deliver:['單要超時了啦…','評價要掉了']};
 const RAGE=['到底要多久！','我要客訴！','叫你們主管出來！','誇張耶！','我要打 0800！'];
 let OFFICE='胡鬧';
 const MAIL_CHAT={preg:['不好意思，麻煩你了'],wheel:['謝謝你等我一下'],thug:['喂！快一點！'],boss:['少年仔，好好做'],ama:['少年仔，慢慢來'],agong:['少年欸，麻煩你'],student:['這是報名表！'],kid:['媽媽叫我來寄信的'],nurse:['我等下要去補眠…'],worker:['工地午休啦'],office:['我午休溜出來的']};
 const SHOP_CHAT={collector:['要漂亮一點的喔！'],rich:['快點，我司機在等。'],kid:['這是媽媽給的錢！'],ama:['阮孫仔欲用的。']};
 const SHOP_OPEN=['我要買','給我','麻煩一下，','欸幫我拿'];
-const CASH_T=['裡面放了 {金額} 元現金要給孫子。','裡面放了 {金額} 元現金，是會錢。','裡面放了 {金額} 元現金要還朋友。','裡面放了 {金額} 元現金，要退人家的錢。','裡面是 {金額} 元，給長輩的零用現金。'];
-const DOCS=['證書','股票','投標文件','契約'],VAL_T=['裡面是{文件}，價值 {金額} 元。'];
+// 台詞可以是文字，或 {t:文字, only:[只給誰], not:[不給誰]}（用客人代號或畫面名稱）
+const CASH_T=[{t:'裡面放了 {金額} 元現金要給孫子。',only:['ama','agong','teacher']},{t:'裡面放了 {金額} 元現金，是會錢。',not:['kid','student','fan']},{t:'裡面放了 {金額} 元現金要還朋友。',not:['kid']},{t:'裡面放了 {金額} 元現金，要退人家的錢。',not:['kid']},{t:'裡面是 {金額} 元，給長輩的零用現金。',not:['ama','agong','teacher','kid']}];
+const LT=x=>typeof x==='string'?x:x.t;
+function okFor(x,t){if(!x||typeof x==='string'||!t)return true;const m=n=>n===t.id||n===t.n;if(x.only&&x.only.length&&!x.only.some(m))return false;if(x.not&&x.not.some(m))return false;return true}
+function pickFor(a,t){const ok=a.filter(x=>okFor(x,t));return LT(pick(ok.length?ok:a))}
+const DOCS=['證書',{t:'股票',not:['student','fan']},{t:'投標文件',not:['student','fan']},{t:'契約',not:['student','fan']}],VAL_T=['裡面是{文件}，價值 {金額} 元。'];
 const SELL_OK=['好啊，{商品}來一份！'],SELL_NO={mail:['不用！','我只是來寄信！','下次啦','你們業績壓力很大喔？'],shop:['不用！','我買完就要走了','下次啦','你們業績壓力很大喔？']};
 const BAG_OK=['袋子好可愛！','謝啦，郵紙袋耶','收到～'],CATCH=['接到了！耶！','好球！','我反應超快的吧'];
 const CHASE={mail:['欸欸欸！我的信！','丟那麼遠喔！','等一下啦！'],shop:['欸欸欸！我的東西！','丟那麼遠喔！','等一下啦！']};
@@ -1581,13 +1586,14 @@ function genMail(c,type,n,d,cut){
   Object.assign(c,{svc,wb,weight:lo+rnd(BANDS[wb][0]-lo+1),fee:RATE[svc][wb]});
   if(n>=2&&!cut){const x=Math.random();
     if(x<.12&&d.err.includes('swap'))c.kind='swap';else if(x>=.12&&x<.22&&d.err.includes('zip'))c.kind='zip';else if(x>=.22&&x<.3&&d.err.includes('cash'))c.kind='cash';else if(x>=.3&&x<.38&&d.err.includes('bad'))c.kind='bad';else if(x>=.38&&x<.45&&d.err.includes('val'))c.kind='val'}
+  if((type.id==='kid'&&['cash','val','bad'].includes(c.kind))||(type.id==='police'&&c.kind==='bad'))delete c.kind;
   if(c.kind==='cash'||c.kind==='val'){svc=d.svc>=4?2+rnd(2):2;c.svc=svc;c.fee=RATE[svc][wb];c.amt=c.kind==='cash'?500*(1+rnd(20)):1000*(1+rnd(10))+(Math.random()<.5?500:0);c.amt=Math.min(10000,c.amt);c.vTier=Math.ceil(c.amt/1000)}
   const x=Math.random();c.paid=x<.4?0:x<.85?(wb>0?RATE[svc][0]:pick([8,15,28].filter(v=>v<c.fee).concat(0))):c.fee;
   c.other=NAMES.pick();c.addr=pick(zipPool());c.city=c.addr.city+c.addr.dist;
   c.zipShown=c.addr.zip;if(c.kind==='zip'){const o=pick(zipPool().filter(a=>a.zip!==c.addr.zip));c.zipShown=Math.random()<.5?o.zip:+String(c.addr.zip).split('').reverse().join('');if(c.zipShown===c.addr.zip)c.zipShown=o.zip}
   c.chat=MAIL_CHAT[type.id]&&MAIL_CHAT[type.id].length?pick(MAIL_CHAT[type.id]):'';
-  c.say=pick(SAY[svc]);
-  c.extra=c.kind==='cash'?fillT(pick(CASH_T),{金額:c.amt.toLocaleString()}):c.kind==='val'?fillT(pick(VAL_T),{文件:pick(DOCS),金額:c.amt.toLocaleString()}):c.kind==='bad'?(c.badI=rnd(CONTENT.bad.say.length),CONTENT.bad.say[c.badI]):CONTENT[c.kind]?pick(CONTENT[c.kind].say):'';
+  c.say=pickFor(SAY[svc],type);
+  c.extra=c.kind==='cash'?fillT(pickFor(CASH_T,type),{金額:c.amt.toLocaleString()}):c.kind==='val'?fillT(pickFor(VAL_T,type),{文件:pickFor(DOCS,type),金額:c.amt.toLocaleString()}):c.kind==='bad'?(c.badI=(()=>{const ix=CONTENT.bad.say.map((_,i)=>i).filter(i=>okFor(CONTENT.bad.who&&CONTENT.bad.who[i],type));return ix.length?pick(ix):rnd(CONTENT.bad.say.length)})(),CONTENT.bad.say[c.badI]):CONTENT[c.kind]?pick(CONTENT[c.kind].say):'';
   c.vN=0;
 }
 function arrive(){
@@ -1617,7 +1623,7 @@ function presentCur(c){
   }else{$('clue').textContent='';$('env').className='shop'}
   clearCart3D();letterSig='';S.letterOwner=c;if(scaleLetter){tw=tw.filter(t=>t.o!==scaleLetter);scaleLetter.scale.setScalar(1);scaleLetter.position.set(-.15,1.04,.15);scaleLetter.visible=c.mode==='mail'}
   $('who').textContent=`${S.num} 號　${c.name}（${c.type.n}）${c.type.look}`;
-  $('say').textContent=c.say+(c.extra?' '+c.extra:'');if(c.chat)setTimeout(()=>{if(S.cur===c)bubble(c,c.chat,'',2.4)},500);$('note').textContent=`${c.type.look||'（等你回應）'}`;
+  $('say').textContent=c.say+(c.extra?' '+c.extra:'');if(c.chat)setTimeout(()=>{if(S.cur===c)bubble(c,c.chat,'',2.4)},500);$('note').textContent='（等你回應）';
   drawNum();render();
 }
 function callNext(){
@@ -1715,7 +1721,7 @@ function sell(){
   if(!live()||!S.cur)return;const c=S.cur;
   if(S.cutter){flash('先處理插隊的人！',1.2);return}
   if(c.pitched){flash('推過一次了，再推會翻臉',1.2);return}
-  openSheet('推銷什麼？（遊戲虛構價）',shuffle(GOODS).slice(0,3).map(g=>({label:`${g.n}　$${g.p}`,fn:()=>{
+  openSheet('推銷什麼？（遊戲虛構價）',shuffle(GOODS.filter(g=>!(g.key==='ins'&&c&&c.type&&c.type.id==='kid'))).slice(0,3).map(g=>({label:`${g.n}　$${g.p}`,fn:()=>{
     if(!live()||S.cur!==c)return closeSheet();
     c.pitched=true;S.st.pitch++;closeSheet();
     const chance=clamp(c.type.buy+g.fit[c.type.base]+((g.sp||{})[c.type.id]||0)+.2*(1-c.anger/c.type.tol)-.1,.03,.9);
@@ -1818,7 +1824,7 @@ function step(dt){
   }
   S.crowd-=dt;if(!S.learn&&n>=10&&S.crowd<=0){S.crowd=Math.max(14,34-n);complain(pick(S.q),`隊伍排到 ${n} 人`)}
   S.chat-=dt;if(S.chat<=0&&n){S.chat=clamp(2.6-n*.15,.6,2.4);const c=S.q[rnd(Math.min(n,12))];if(!c.bub){const hot=c.anger>c.type.tol*.75;
-    if(hot)bubble(c,pick(RAGE),'mad');else if(Math.random()<.6){const own=OS_T[c.type.id];bubble(c,'💭 '+(own&&Math.random()<.6?pick(own):pick(OS)),'think',2.6)}else bubble(c,pick(BORED))}}
+    if(hot)bubble(c,pick(RAGE),'mad');else if(Math.random()<.6){const own=OS_T[c.type.id];bubble(c,'💭 '+(own&&Math.random()<.6?pick(own):pickFor(OS,c.type)),'think',2.6)}else bubble(c,pickFor(BORED,c.type))}}
   if(n>=15)checkAch();
   const i=S.returns.findIndex(r=>r.at<=S.t);
   if(i>=0){const r=S.returns.splice(i,1)[0];$('angry').textContent=r.line;S.sorry=5;$('sorryN').textContent=5;S.came++;S.complaints++;S.score-=80;if(S.t<sc(74.2))S.st.early=S.complaints;checkAch();if(!S.cutter)closeSheet();$('ovBack').classList.add('show');beep(160,.4,'sawtooth')}
@@ -2011,14 +2017,16 @@ function applyContent(){
   const C=window['遊戲內容'];
   if(!C){if(!window.__cmiss)CWARN.push('content.js 格式有誤，整個檔案讀不進來'+(window.__cerr?'，問題在'+window.__cerr:'')+'。常見原因：少了逗號、引號沒成對、句子裡用了 " 符號。先改用內建內容。');return}
   const isS=x=>typeof x==='string';
-  const put=(dst,src,label,opt)=>{if(src===undefined)return;if(!Array.isArray(src)||!src.every(isS)||(!opt&&!src.filter(x=>x.trim()).length)){CWARN.push(`「${label}」要是 [ "文字", "文字" ] 的格式${opt?'':'，且至少一句'}，先用內建的`);return}dst.splice(0,dst.length,...src.filter(x=>x.trim()))};
+  const NMCHK=new Set(),NM=a=>Array.isArray(a)?a.filter(isS).map(n=>{n=n.trim();NMCHK.add(n);return n}):undefined;
+  const toL=x=>isS(x)?x.trim():(x&&typeof x==='object'&&isS(x.台詞||x.名稱))?{t:(x.台詞||x.名稱).trim(),only:NM(x.只給),not:NM(x.不給)}:null;
+  const put=(dst,src,label,opt)=>{if(src===undefined)return;if(Array.isArray(src))src=src.map(toL);if(!Array.isArray(src)||!src.every(x=>x!==null)||(!opt&&!src.filter(x=>LT(x)).length)){CWARN.push(`「${label}」要是 [ "文字", "文字" ] 的格式${opt?'':'，且至少一句'}，先用內建的`);return}dst.splice(0,dst.length,...src.filter(x=>LT(x)))};
   try{
     if(isS(C.局名)&&C.局名.trim())OFFICE=C.局名.trim();else if(C.局名!==undefined)CWARN.push('「局名」要是一段文字');
     if(C.寄法台詞){SVC.forEach((k,i)=>put(SAY[i],C.寄法台詞[k],'寄法台詞 › '+k))}
     put(CASH_T,C.現金台詞,'現金台詞');put(DOCS,C.文件種類,'文件種類');put(VAL_T,C.文件台詞,'文件台詞');
     if(isS(C.現金線索))CONTENT.cash.clue=C.現金線索;if(isS(C.文件線索))CONTENT.val.clue=C.文件線索;
     if(C.危險物品!==undefined){const a=Array.isArray(C.危險物品)?C.危險物品.filter(x=>x&&isS(x.台詞)&&isS(x.線索)):[];
-      if(a.length){CONTENT.bad.say=a.map(x=>x.台詞);CONTENT.bad.clues=a.map(x=>x.線索)}else CWARN.push('「危險物品」每項要有 台詞 和 線索，先用內建的');
+      if(a.length){CONTENT.bad.say=a.map(x=>x.台詞);CONTENT.bad.clues=a.map(x=>x.線索);CONTENT.bad.who=a.map(x=>({only:NM(x.只給),not:NM(x.不給)}))}else CWARN.push('「危險物品」每項要有 台詞 和 線索，先用內建的');
       if(a.length&&a.length<C.危險物品.length)CWARN.push(`「危險物品」有 ${C.危險物品.length-a.length} 項缺台詞或線索，已略過`)}
     if(C.客人&&typeof C.客人==='object'){for(const id in C.客人){const t=TYPES.find(x=>x.id===id),v=C.客人[id];
       if(!t){CWARN.push(`「客人」裡的代號 ${id} 不存在（代號不要改）`);continue}if(!v||typeof v!=='object')continue;
@@ -2026,6 +2034,7 @@ function applyContent(){
       if(v.開場白!==undefined){MAIL_CHAT[id]=MAIL_CHAT[id]||[];put(MAIL_CHAT[id],v.開場白,`客人 › ${t.n} › 開場白`,1)}
       if(v.買東西開場白!==undefined){SHOP_CHAT[id]=SHOP_CHAT[id]||[];put(SHOP_CHAT[id],v.買東西開場白,`客人 › ${t.n} › 買東西開場白`,1)}
       if(v.心裡話!==undefined){OS_T[id]=OS_T[id]||[];put(OS_T[id],v.心裡話,`客人 › ${t.n} › 心裡話`,1);if(!OS_T[id].length)delete OS_T[id]}}}
+    NMCHK.forEach(n=>{if(!TYPES.some(x=>x.n===n||x.id===n))CWARN.push(`只給／不給裡的「${n}」不是客人名稱，請用畫面上的客人名稱`)});
     if(C.插隊仔){const v=C.插隊仔;if(isS(v.名稱)&&v.名稱.trim())CUTTER.n=v.名稱.trim();if(isS(v.外觀))CUTTER.look=v.外觀;put(CUT_SAY,v.台詞,'插隊仔 › 台詞')}
     if(C.插隊回應!==undefined){const M={正確:'good',讓他先:'let',不理:'ignore',兇他:'harsh'};const a=Array.isArray(C.插隊回應)?C.插隊回應.filter(x=>x&&isS(x.說)&&M[x.結果]).map(x=>({t:x.說,r:M[x.結果]})):[];
       if(Array.isArray(C.插隊回應)&&a.length<C.插隊回應.length)CWARN.push(`「插隊回應」有 ${C.插隊回應.length-a.length} 句的結果不是 正確／讓他先／不理／兇他，已略過`);
