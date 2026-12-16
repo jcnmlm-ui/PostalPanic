@@ -2230,7 +2230,7 @@ $('btnCalm').onclick=calm;$('btnSell').onclick=sell;
 $('btnTable').onclick=()=>$('ovTable').classList.toggle('show');
 $('btnCloseTable').onclick=()=>$('ovTable').classList.remove('show');
 function zipList(){const q=$('zipQ').value.trim(),pool=zipPool(),by={};pool.forEach(a=>(by[a.city]=by[a.city]||[]).push(a));
-  $('zipList').innerHTML=Object.entries(by).map(([c,rows])=>{rows=rows.filter(a=>!q||(c+a.dist+a.zip).includes(q)).sort((a,b)=>a.zip-b.zip);return rows.length?`<h2>${c}</h2><div class="zl">${rows.map(a=>`<span><b>${a.zip}</b>${a.dist}</span>`).join('')}</div>`:''}).join('')||'<p>查無資料</p>';
+  $('zipList').innerHTML=Object.entries(by).sort((x,y)=>Math.min(...x[1].map(a=>a.zip))-Math.min(...y[1].map(a=>a.zip))).map(([c,rows])=>{rows=rows.filter(a=>!q||(c+a.dist+a.zip).includes(q)).sort((a,b)=>a.zip-b.zip);return rows.length?`<h2>${c}</h2><div class="zl">${rows.map(a=>`<span><b>${a.zip}</b>${a.dist}</span>`).join('')}</div>`:''}).join('')||'<p>查無資料</p>';
   $('zipNote').textContent=`目前收錄 ${pool.length} 區，之後的關卡會開放更多縣市與鄉鎮。`}
 $('zipQ').oninput=zipList;$('btnZip').onclick=()=>{zipList();$('ovZip').classList.toggle('show')};$('btnCloseZip').onclick=()=>$('ovZip').classList.remove('show');
 $('btnSorry').onclick=()=>{S.st.sorry++;$('sorryN').textContent=--S.sorry;beep(300,.05);if(S.sorry<=0)$('ovBack').classList.remove('show')};
