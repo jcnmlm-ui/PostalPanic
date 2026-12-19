@@ -33,7 +33,9 @@ button.on{background:var(--yellow)}
 button.act{display:flex;align-items:stretch;padding:0;overflow:hidden;text-align:center;min-height:40px}
 button.act .ib{flex:none;width:40px;display:grid;place-items:center;border-right:3px solid var(--ink)}
 button.act .ib .ic{width:28px!important;height:28px!important;margin:0;display:block}
-button.act .tx{flex:1;display:grid;place-content:center;padding:2px 3px;line-height:1.15}
+button.act .tx{flex:1;display:grid;place-content:center;padding:2px 3px;line-height:1.15;word-break:keep-all;text-wrap:balance}
+#say,#note,.bub,.note,.card p{text-wrap:pretty}
+@media (max-width:899px){button.act{min-height:50px}#svc>button.act{height:auto}button.act .ib{width:42px}#go{min-height:50px}}
 button.act.on .tx{background:var(--yellow)}
 .ic{height:21px;vertical-align:-6px;margin-right:2px;flex:none}
 #svc .ic{display:block;margin:0 auto 1px;height:19px}
@@ -129,7 +131,7 @@ button.act.on .tx{background:var(--yellow)}
 #coins>button:disabled img{filter:grayscale(.5)}
 #coins>button b{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 #coins>button .k{position:absolute;right:-4px;bottom:-2px;opacity:1;background:var(--ink);color:var(--paper);font-size:10px;line-height:1;padding:2px 3px;border-radius:3px}
-#coins>button.tear{background:#f08a3c;color:#fff;font-weight:900;border:2px solid var(--ink);box-shadow:0 3px 0 var(--ink);border-radius:4px;font-size:13px;line-height:1.1}
+#coins>button.tear{display:flex;align-items:center;justify-content:center;gap:2px;padding:0 6px;white-space:nowrap;background:#f08a3c;color:#fff;font-weight:900;border:2px solid var(--ink);box-shadow:0 3px 0 var(--ink);border-radius:4px;font-size:13px;line-height:1.1}
 #coins>button.tear .k{position:static;background:none;color:inherit;padding:0;opacity:.5}
 #coins>button.tear:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
 #coins>button.hintHL{position:absolute}
@@ -142,7 +144,7 @@ button.act.on .tx{background:var(--yellow)}
 </style>
 <div id="panel">
   <div id="envRow"><div id="env" class="empty"><div id="from"></div><div id="to"></div><div id="stamps"></div><div id="clue"></div><div id="mark"><img id="markImg" alt="郵戳"></div></div><div id="envInfo"></div></div>
-  <div class="r"><button id="btnWeigh"><svg class="ic" viewBox="0 0 24 24" style="width:22px" aria-hidden="true"><rect x="7" y="4" width="11" height="7" fill="#f3e3bd" stroke="#2b2233" stroke-width="1.5" stroke-linejoin="round"/><path d="M7 4l5.5 4 5.5-4" fill="none" stroke="#2b2233" stroke-width="1.5" stroke-linejoin="round"/><rect x="4" y="11.5" width="16" height="3" fill="#d7dde3" stroke="#2b2233" stroke-width="1.5" stroke-linejoin="round"/><rect x="2.5" y="14.5" width="19" height="7" rx="1.5" fill="#9aa3ad" stroke="#2b2233" stroke-width="1.5" stroke-linejoin="round"/><rect x="8" y="16.5" width="8" height="3" fill="#1d3b2a"/></svg>放上秤<span class="k">W</span></button><div id="lcd">--- g</div><button id="btnTable"><svg class="ic" viewBox="0 0 24 24" style="width:22px" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" fill="#fff" stroke="#2b2233" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="2.2 1.3"/><rect x="6.5" y="5" width="11" height="9" fill="#9fd45a"/><circle cx="12" cy="9.5" r="2.6" fill="#f2c935"/><text x="12" y="20" font-size="6" font-weight="900" text-anchor="middle" fill="#d6453d" font-family="sans-serif">43</text></svg>資費表<span class="k">T</span></button><button id="btnZip"><svg class="ic" viewBox="0 0 30 24" style="width:26px" aria-hidden="true"><rect x="1.5" y="6" width="8" height="11" fill="#fff" stroke="#d6453d" stroke-width="1.8"/><rect x="11" y="6" width="8" height="11" fill="#fff" stroke="#d6453d" stroke-width="1.8"/><rect x="20.5" y="6" width="8" height="11" fill="#fff" stroke="#d6453d" stroke-width="1.8"/><text x="5.5" y="15" font-size="8" font-weight="900" text-anchor="middle" fill="#2b2233" font-family="sans-serif">8</text><text x="15" y="15" font-size="8" font-weight="900" text-anchor="middle" fill="#2b2233" font-family="sans-serif">0</text><text x="24.5" y="15" font-size="8" font-weight="900" text-anchor="middle" fill="#2b2233" font-family="sans-serif">0</text></svg>區號<span class="k">Z</span></button></div>
+  <div class="r"><button id="btnWeigh"><svg class="ic" viewBox="0 0 24 24" style="width:22px" aria-hidden="true"><rect x="7" y="4" width="11" height="7" fill="#f3e3bd" stroke="#2b2233" stroke-width="1.5" stroke-linejoin="round"/><path d="M7 4l5.5 4 5.5-4" fill="none" stroke="#2b2233" stroke-width="1.5" stroke-linejoin="round"/><rect x="4" y="11.5" width="16" height="3" fill="#d7dde3" stroke="#2b2233" stroke-width="1.5" stroke-linejoin="round"/><rect x="2.5" y="14.5" width="19" height="7" rx="1.5" fill="#9aa3ad" stroke="#2b2233" stroke-width="1.5" stroke-linejoin="round"/><rect x="8" y="16.5" width="8" height="3" fill="#1d3b2a"/></svg>上秤<span class="k">W</span></button><div id="lcd">--- g</div><button id="btnTable"><svg class="ic" viewBox="0 0 24 24" style="width:22px" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" fill="#fff" stroke="#2b2233" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="2.2 1.3"/><rect x="6.5" y="5" width="11" height="9" fill="#9fd45a"/><circle cx="12" cy="9.5" r="2.6" fill="#f2c935"/><text x="12" y="20" font-size="6" font-weight="900" text-anchor="middle" fill="#d6453d" font-family="sans-serif">43</text></svg>資費<span class="k">T</span></button><button id="btnZip"><svg class="ic" viewBox="0 0 30 24" style="width:26px" aria-hidden="true"><rect x="1.5" y="6" width="8" height="11" fill="#fff" stroke="#d6453d" stroke-width="1.8"/><rect x="11" y="6" width="8" height="11" fill="#fff" stroke="#d6453d" stroke-width="1.8"/><rect x="20.5" y="6" width="8" height="11" fill="#fff" stroke="#d6453d" stroke-width="1.8"/><text x="5.5" y="15" font-size="8" font-weight="900" text-anchor="middle" fill="#2b2233" font-family="sans-serif">8</text><text x="15" y="15" font-size="8" font-weight="900" text-anchor="middle" fill="#2b2233" font-family="sans-serif">0</text><text x="24.5" y="15" font-size="8" font-weight="900" text-anchor="middle" fill="#2b2233" font-family="sans-serif">0</text></svg>郵遞區號<span class="k">Z</span></button></div>
   <div class="r" id="svc"></div>
   <div class="r" id="coins"></div>
   <div class="r"><button id="btnBack"><svg class="ic" viewBox="0 0 24 24" style="width:22px" aria-hidden="true"><rect x="1.5" y="13" width="11" height="8" fill="#f3e3bd" stroke="#2b2233" stroke-width="1.5" stroke-linejoin="round"/><path d="M1.5 13l5.5 4.5 5.5-4.5" fill="none" stroke="#2b2233" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 12C11 3 19 2 22 11" stroke="#d6453d" stroke-width="1.8" fill="none" stroke-dasharray="2.2 2"/><path d="M19.2 10.2l2.8 1.8.8-3.2" stroke="#d6453d" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>退回重寫<span class="k">R</span></button><button id="btnValue"><svg class="ic" viewBox="0 0 24 24" style="width:22px" aria-hidden="true"><circle cx="6.5" cy="16.5" r="5.5" fill="#ffcc4d" stroke="#2b2233" stroke-width="1.5" stroke-linejoin="round"/><text x="6.5" y="19.8" font-size="9" font-weight="900" text-anchor="middle" fill="#2b2233" font-family="sans-serif">$</text><path d="M9 12C11 3 19 2 22 11" stroke="#d6453d" stroke-width="1.8" fill="none" stroke-dasharray="2.2 2"/><path d="M19.2 10.2l2.8 1.8.8-3.2" stroke="#d6453d" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg><span id="vLbl">加計報值</span><span class="k">V</span></button><button id="btnNo"><svg class="ic" viewBox="0 0 24 24" style="width:22px" aria-hidden="true"><circle cx="9.5" cy="10.5" r="7.5" fill="#fff" stroke="#d6453d" stroke-width="2.6"/><path d="M4.3 5.3l10.4 10.4" stroke="#d6453d" stroke-width="2.6"/><path d="M18 11.5l5.3 10h-10.6z" fill="#ffcc4d" stroke="#2b2233" stroke-width="1.5" stroke-linejoin="round"/><path d="M18 15v3" stroke="#2b2233" stroke-width="1.7"/><circle cx="18" cy="19.8" r=".9" fill="#2b2233"/></svg>禁寄拒收<span class="k">X</span></button></div>
@@ -236,15 +238,21 @@ td,th{border:2px solid var(--ink);padding:3px;text-align:center}
 .madbar{position:relative;display:block;width:90%;height:12px;border:2px solid var(--ink);background:#fff}.madbar i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#ffcc4d,#d6453d)}.madbar b{position:absolute;top:-4px;bottom:-4px;width:3px;background:var(--ink)}
 .goalp{background:#fff;border:2px solid var(--ink);padding:5px 8px;font-weight:700;font-size:13px}
 .modes{display:flex;gap:6px;margin-top:8px}.modes button{flex:1;padding:6px 4px}.modes small{display:block;font-size:10.5px;font-weight:500;opacity:.8}
+.tutHL{position:relative;z-index:70!important;box-shadow:0 0 0 4px #ffd400,0 0 22px 8px #ffd400cc!important;animation:hintP .7s infinite alternate}
+#coins>button.tutHL{position:absolute}.ov .box.tutHL{position:relative}
+#tut{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;width:min(92vw,460px);z-index:90;display:none;background:#fff6dc;border:3px solid var(--ink);border-radius:8px;box-shadow:0 5px 0 var(--ink);padding:10px 12px;color:var(--ink)}
+#tut.top{bottom:auto;top:12px}#tutStep{font-size:12px;font-weight:800;color:var(--red)}#tutT{margin:4px 0 8px;font-size:15px;line-height:1.5;text-wrap:pretty}
+#tut .tb{display:flex;gap:8px;justify-content:flex-end}#tut .tb button{padding:6px 12px;font-size:14px}#tutNext{background:var(--yellow)}#tutSkip{background:#fff;opacity:.8}
 .hintHL{position:relative;z-index:6;box-shadow:0 0 0 4px #ffd400,0 0 18px 6px #ffd400cc!important;animation:hintP .7s infinite alternate}
 .hintHL::after{content:'';position:absolute;inset:0;background:#ffe14d88;pointer-events:none;border-radius:inherit}
 @keyframes hintP{from{box-shadow:0 0 0 3px #ffd400,0 0 8px 2px #ffd40099}to{box-shadow:0 0 0 6px #ffd400,0 0 22px 8px #ffd400}}
 </style>
 <div class="ov show" id="ovStart"><div class="box card" id="startCard"></div></div>
+<div id="tut"><div id="tutStep"></div><p id="tutT"></p><div class="tb"><button id="tutSkip">跳過教學</button><button id="tutNext">下一步 ▶</button></div></div>
 <div class="ov" id="ovZip"><div class="box card"><button class="xbtn" aria-label="關閉" data-x="ovZip">✕</button>
   <h2>郵遞區號查詢（前 3 碼）</h2>
   <div id="zipMap"></div><div id="zipList" style="max-height:52dvh;overflow:auto"></div>
-  <p class="note"><span id="zipNote"></span><br>可用滾輪或雙指放大地圖。查詢時時間照跑！</p>
+  <p class="note"><span id="zipNote"></span><br><span id="zipHint">北北基比較小，點一下會自動放大；也可用滾輪或雙指縮放。</span>查詢時時間照跑！</p>
   <button class="big" id="btnCloseZip">收起來</button>
 </div></div>
 <style>.zl{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:3px 8px;margin:2px 0 8px;font-weight:500}.zd{display:inline-grid;place-items:center;border-radius:4px;color:#fff;border:2px solid #2b2233;font-size:12px;font-weight:900;margin-right:6px;vertical-align:2px;flex:none}
@@ -275,7 +283,7 @@ td,th{border:2px solid var(--ink);padding:3px;text-align:center}
   <p id="angry"></p>
   <button class="big" id="btnSorry">對不起（<span id="sorryN">5</span>）</button>
 </div></div>
-<div class="ov" id="ovPause"><div class="box card"><h2>暫停服務中</h2><p id="pauseGoal"></p><button class="big" id="btnResume">回到崗位</button><button class="big" id="btnAchPause" style="background:var(--paper)">🏆 查看成就</button><button class="big" id="btnQuit" style="background:var(--paper)">放棄今天，回主選單</button></div></div>
+<div class="ov" id="ovPause"><div class="box card"><h2>暫停服務中</h2><p id="pauseGoal"></p><button class="big" id="btnResume">回到崗位</button><button class="big" id="btnAchPause" style="background:var(--paper)">🏆 查看成就</button><button class="big" id="btnTutAgain" style="background:var(--paper)">🎓 重看新手教學</button><button class="big" id="btnQuit" style="background:var(--paper)">放棄今天，回主選單</button></div></div>
 <div class="ov" id="ovGiveup"><div class="box card"><h2>今天大概過不了了…</h2><p id="giveTxt"></p><p class="note">要直接重來，還是硬撐到下班？硬撐還是能拿經驗值和黑歷史成就。</p><button class="big" id="btnRetry">🔄 再來一次</button><button class="big" id="btnStay" style="background:var(--paper)">💪 硬撐到下班</button></div></div>
 <div class="ov" id="ovEnd"><div class="box card" id="endCard"></div></div>
 <div class="ov" id="ovAch"><div class="box card" id="achCard"></div></div>
@@ -296,7 +304,7 @@ try{THREE=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
 /* ---------- 資料 ---------- */
 const DAY=420;// 標準一天 7 分鐘；前三天較短（見 DAYS 的 len），事件與節奏依比例換算
 const dayLen=()=>S&&S.len||DAY,sc=x=>x*dayLen()/DAY;
-const SVC=['平信','限時信','普通掛號','限時掛號'],SVCBG=['#bfe6c9','#f6c0b8','#c4d6f5','#f3d3a8'];
+const SVC=['平信','限時信','普通掛號','限時掛號'],SVCL=['平信','限時信','普通\u200b掛號','限時\u200b掛號'],SVCBG=['#bfe6c9','#f6c0b8','#c4d6f5','#f3d3a8'];
 const SVC_IC=["<svg class=\"ic\" viewBox=\"0 0 24 24\" style=\"width:22px\" aria-hidden=\"true\"><g transform=\"translate(0 0)\"><rect x=\"5\" y=\"2.5\" width=\"14\" height=\"13\" rx=\"3.5\" fill=\"#1f9a4c\" stroke=\"#2b2233\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><rect x=\"8\" y=\"5.5\" width=\"8\" height=\"2\" fill=\"#2b2233\"/><circle cx=\"12\" cy=\"11\" r=\"2\" fill=\"#fff\" stroke=\"#2b2233\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><rect x=\"10.3\" y=\"15.5\" width=\"3.4\" height=\"5\" fill=\"#1f9a4c\" stroke=\"#2b2233\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><rect x=\"7\" y=\"20.3\" width=\"10\" height=\"2\" rx=\"1\" fill=\"#2b2233\"/></g></svg>", "<svg class=\"ic\" viewBox=\"0 0 24 24\" style=\"width:22px\" aria-hidden=\"true\"><g transform=\"translate(0 0)\"><rect x=\"5\" y=\"2.5\" width=\"14\" height=\"13\" rx=\"3.5\" fill=\"#d6453d\" stroke=\"#2b2233\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><rect x=\"8\" y=\"5.5\" width=\"8\" height=\"2\" fill=\"#2b2233\"/><circle cx=\"12\" cy=\"11\" r=\"2\" fill=\"#fff\" stroke=\"#2b2233\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><rect x=\"10.3\" y=\"15.5\" width=\"3.4\" height=\"5\" fill=\"#d6453d\" stroke=\"#2b2233\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><rect x=\"7\" y=\"20.3\" width=\"10\" height=\"2\" rx=\"1\" fill=\"#2b2233\"/></g></svg>", "<svg class=\"ic\" viewBox=\"0 0 30 24\" style=\"width:27px\" aria-hidden=\"true\"><g transform=\"translate(0 0)\"><rect x=\"5\" y=\"2.5\" width=\"14\" height=\"13\" rx=\"3.5\" fill=\"#1f9a4c\" stroke=\"#2b2233\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><rect x=\"8\" y=\"5.5\" width=\"8\" height=\"2\" fill=\"#2b2233\"/><circle cx=\"12\" cy=\"11\" r=\"2\" fill=\"#fff\" stroke=\"#2b2233\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><rect x=\"10.3\" y=\"15.5\" width=\"3.4\" height=\"5\" fill=\"#1f9a4c\" stroke=\"#2b2233\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><rect x=\"7\" y=\"20.3\" width=\"10\" height=\"2\" rx=\"1\" fill=\"#2b2233\"/></g><g transform=\"translate(16 0)\"><path d=\"M1 21c2-3 3 1 5-2s2 1 4-1\" stroke=\"#2b2233\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M8 5l4 4-6.5 6.5-4.5 1 1-4.5z\" fill=\"#ffcc4d\" stroke=\"#2b2233\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/></g></svg>", "<svg class=\"ic\" viewBox=\"0 0 30 24\" style=\"width:27px\" aria-hidden=\"true\"><g transform=\"translate(0 0)\"><rect x=\"5\" y=\"2.5\" width=\"14\" height=\"13\" rx=\"3.5\" fill=\"#d6453d\" stroke=\"#2b2233\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><rect x=\"8\" y=\"5.5\" width=\"8\" height=\"2\" fill=\"#2b2233\"/><circle cx=\"12\" cy=\"11\" r=\"2\" fill=\"#fff\" stroke=\"#2b2233\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><rect x=\"10.3\" y=\"15.5\" width=\"3.4\" height=\"5\" fill=\"#d6453d\" stroke=\"#2b2233\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><rect x=\"7\" y=\"20.3\" width=\"10\" height=\"2\" rx=\"1\" fill=\"#2b2233\"/></g><g transform=\"translate(16 0)\"><path d=\"M1 21c2-3 3 1 5-2s2 1 4-1\" stroke=\"#2b2233\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M8 5l4 4-6.5 6.5-4.5 1 1-4.5z\" fill=\"#ffcc4d\" stroke=\"#2b2233\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/></g></svg>"];
 const BANDS=[[20,'≤20g'],[50,'21-50g'],[100,'51-100g'],[250,'101-250g'],[500,'251-500g'],[1000,'501-1000g'],[2000,'1001-2000g']];
 const RATE=[[8,16,24,40,72,112,160],[15,23,31,47,79,119,167],[28,36,44,60,92,132,180],[35,43,51,67,99,139,187]];
@@ -309,11 +317,11 @@ const PACKFEE=[0,36,48,60],PACKCOL=[0,'#f0a020','#6cb83a','#2f62d0'];
 const PACK_SAY=['幫我寄這個便利包。','這個便利包幫我寄一下，網購退貨。','退貨用的，賣家說用便利包就好。','便利包，麻煩你了。'];
 const PACK_BAD=[{say:'裡面是冷凍水餃，要寄給我媽。',clue:'摸起來冰冰的，還在滴水',item:'冷凍的東西',back:'原來便利包只能寄常溫的喔…'},{say:'裡面是一封信跟幾張照片。',clue:'摸起來扁扁的，只有紙',item:'信',back:'原來寫信要用信封寄，不能用便利包…'},{say:'這個便利包上次用過，再用一次比較環保。',clue:'封口的破壞膠被撕開過',item:'用過的便利包',back:'原來便利包不能重複使用喔。'}];
 const ENVS=[['平信信封',9],['限時信封',16],['掛號信封',29]];
-const ALL_ERR=['swap','zip','cash','val','bad'],ALL_SHOP=['stamp','env','both'];
+const ALL_ERR=['zip','cash','val','bad'],ALL_SHOP=['stamp','env','both'];
 const DAYS=[
  {n:'第 1 天｜菜鳥報到',cap:4,svc:2,bands:2,err:[],shop:[],cut:false,rate:1.15,len:180,goal:{right:5,cmp:10},tip:'只有平信、限時；郵票 1～15 元；信件 50g 以下；全台每個縣市先開 1 區。'},
- {n:'第 2 天｜郵票人生',cap:4,svc:3,bands:3,err:['swap','zip'],shop:['stamp'],cut:false,rate:1.05,len:240,goal:{right:7,cmp:10},tip:'開放普通掛號與便利包、28 元郵票，每個縣市多開 3 區；有人只來買郵票；小心寫反與區號寫錯。'},
- {n:'第 3 天｜信封也要賣',cap:6,svc:4,bands:4,err:['swap','zip','cash'],shop:['stamp','env','both'],cut:false,rate:1.2,len:300,goal:{right:10,cmp:10},tip:'開放限時掛號、35／43 元郵票、賣信封；信裡夾現金要加計報值。'},
+ {n:'第 2 天｜郵票人生',cap:4,svc:3,bands:3,err:['zip'],shop:['stamp'],cut:false,rate:1.05,len:240,goal:{right:7,cmp:10},tip:'開放普通掛號與便利包、28 元郵票，每個縣市多開 3 區；有人只來買郵票；小心寫反與區號寫錯。'},
+ {n:'第 3 天｜信封也要賣',cap:6,svc:4,bands:4,err:['zip','cash'],shop:['stamp','env','both'],cut:false,rate:1.2,len:300,goal:{right:10,cmp:10},tip:'開放限時掛號、35／43 元郵票、賣信封；信裡夾現金要加計報值。'},
  {n:'第 4 天｜插隊之亂',cap:7,svc:4,bands:5,err:ALL_ERR,shop:ALL_SHOP,cut:true,rate:1.7,goal:{right:18,cmp:9},tip:'開放 50／100 元郵票與 500g 信件；重要文件也要報值；插隊仔與危險物品出現。'},
  {n:'第 5 天｜月底結帳日',cap:8,svc:4,bands:6,err:ALL_ERR,shop:ALL_SHOP,cut:true,rate:1.5,goal:{right:18,cmp:9},tip:'1000g 信件；人更多，月底帳要算清楚（帳差 0 多拿一顆星）。'},
  {n:'第 6 天｜寄信狂歡節',cap:8,svc:4,bands:7,err:ALL_ERR,shop:ALL_SHOP,cut:true,rate:1.15,goal:{right:20,cmp:8},tip:'2000g 大信件，客人源源不絕，插隊更頻繁。'},
@@ -329,6 +337,8 @@ const SAY=[
 // 全台郵遞區號：每縣市第 1 個區第 1 天就開放，之後每一天每縣市多開 3 區；加班日全部開放
 const ZIPSTR="台北市|中正區:100,大安區:106,信義區:110,中山區:104,大同區:103,松山區:105,萬華區:108,士林區:111,北投區:112,內湖區:114,南港區:115,文山區:116;基隆市|仁愛區:200,中正區:202,信義區:201,安樂區:204,中山區:203,暖暖區:205,七堵區:206;新北市|板橋區:220,新店區:231,三重區:241,中和區:235,萬里區:207,金山區:208,汐止區:221,深坑區:222,石碇區:223,瑞芳區:224,平溪區:226,雙溪區:227,貢寮區:228,坪林區:232,烏來區:233,永和區:234,土城區:236,三峽區:237,樹林區:238,鶯歌區:239,新莊區:242,泰山區:243,林口區:244,蘆洲區:247,五股區:248,八里區:249,淡水區:251,三芝區:252,石門區:253;宜蘭縣|宜蘭市:260,羅東鎮:265,礁溪鄉:262,蘇澳鎮:270,頭城鎮:261,壯圍鄉:263,員山鄉:264,三星鄉:266,大同鄉:267,五結鄉:268,冬山鄉:269,南澳鄉:272;新竹市|東區:300,北區:300,香山區:300;新竹縣|竹北市:302,竹東鎮:310,湖口鄉:303,新豐鄉:304,新埔鎮:305,關西鎮:306,芎林鄉:307,寶山鄉:308,五峰鄉:311,橫山鄉:312,尖石鄉:313,北埔鄉:314,峨眉鄉:315;桃園市|桃園區:330,中壢區:320,龜山區:333,八德區:334,平鎮區:324,龍潭區:325,楊梅區:326,新屋區:327,觀音區:328,大溪區:335,復興區:336,大園區:337,蘆竹區:338;苗栗縣|苗栗市:360,頭份市:351,竹南鎮:350,苑裡鎮:358,三灣鄉:352,南庄鄉:353,獅潭鄉:354,後龍鎮:356,通霄鎮:357,造橋鄉:361,頭屋鄉:362,公館鄉:363,大湖鄉:364,泰安鄉:365,銅鑼鄉:366,三義鄉:367,西湖鄉:368,卓蘭鎮:369;台中市|西屯區:407,北屯區:406,中區:400,豐原區:420,東區:401,南區:402,西區:403,北區:404,南屯區:408,太平區:411,大里區:412,霧峰區:413,烏日區:414,后里區:421,石岡區:422,東勢區:423,和平區:424,新社區:426,潭子區:427,大雅區:428,神岡區:429,大肚區:432,沙鹿區:433,龍井區:434,梧棲區:435,清水區:436,大甲區:437,外埔區:438,大安區:439;彰化縣|彰化市:500,員林市:510,鹿港鎮:505,和美鎮:508,芬園鄉:502,花壇鄉:503,秀水鄉:504,福興鄉:506,線西鄉:507,伸港鄉:509,社頭鄉:511,永靖鄉:512,埔心鄉:513,溪湖鎮:514,大村鄉:515,埔鹽鄉:516,田中鎮:520,北斗鎮:521,田尾鄉:522,埤頭鄉:523,溪州鄉:524,竹塘鄉:525,二林鎮:526,大城鄉:527,芳苑鄉:528,二水鄉:530;南投縣|南投市:540,埔里鎮:545,草屯鎮:542,竹山鎮:557,中寮鄉:541,國姓鄉:544,仁愛鄉:546,名間鄉:551,集集鎮:552,水里鄉:553,魚池鄉:555,信義鄉:556,鹿谷鄉:558;嘉義市|東區:600,西區:600;嘉義縣|太保市:612,朴子市:613,民雄鄉:621,大林鎮:622,番路鄉:602,梅山鄉:603,竹崎鄉:604,阿里山鄉:605,中埔鄉:606,大埔鄉:607,水上鄉:608,鹿草鄉:611,東石鄉:614,六腳鄉:615,新港鄉:616,溪口鄉:623,義竹鄉:624,布袋鎮:625;雲林縣|斗六市:640,虎尾鎮:632,斗南鎮:630,北港鎮:651,大埤鄉:631,土庫鎮:633,褒忠鄉:634,東勢鄉:635,台西鄉:636,崙背鄉:637,麥寮鄉:638,林內鄉:643,古坑鄉:646,莿桐鄉:647,西螺鎮:648,二崙鄉:649,水林鄉:652,口湖鄉:653,四湖鄉:654,元長鄉:655;台南市|中西區:700,東區:701,永康區:710,安平區:708,南區:702,北區:704,安南區:709,歸仁區:711,新化區:712,左鎮區:713,玉井區:714,楠西區:715,南化區:716,仁德區:717,關廟區:718,龍崎區:719,官田區:720,麻豆區:721,佳里區:722,西港區:723,七股區:724,將軍區:725,學甲區:726,北門區:727,新營區:730,後壁區:731,白河區:732,東山區:733,六甲區:734,下營區:735,柳營區:736,鹽水區:737,善化區:741,大內區:742,山上區:743,新市區:744,安定區:745;高雄市|新興區:800,苓雅區:802,三民區:807,鳳山區:830,前金區:801,鹽埕區:803,鼓山區:804,旗津區:805,前鎮區:806,楠梓區:811,小港區:812,左營區:813,仁武區:814,大社區:815,岡山區:820,路竹區:821,阿蓮區:822,田寮區:823,燕巢區:824,橋頭區:825,梓官區:826,彌陀區:827,永安區:828,湖內區:829,大寮區:831,林園區:832,鳥松區:833,大樹區:840,旗山區:842,美濃區:843,六龜區:844,內門區:845,杉林區:846,甲仙區:847,桃源區:848,那瑪夏區:849,茂林區:851,茄萣區:852;澎湖縣|馬公市:880,湖西鄉:885,白沙鄉:884,西嶼鄉:881,望安鄉:882,七美鄉:883;屏東縣|屏東市:900,潮州鎮:920,東港鎮:928,恆春鎮:946,三地門鄉:901,霧台鄉:902,瑪家鄉:903,九如鄉:904,里港鄉:905,高樹鄉:906,鹽埔鄉:907,長治鄉:908,麟洛鄉:909,竹田鄉:911,內埔鄉:912,萬丹鄉:913,泰武鄉:921,來義鄉:922,萬巒鄉:923,崁頂鄉:924,新埤鄉:925,南州鄉:926,林邊鄉:927,琉球鄉:929,佳冬鄉:931,新園鄉:932,枋寮鄉:940,枋山鄉:941,春日鄉:942,獅子鄉:943,車城鄉:944,牡丹鄉:945,滿州鄉:947;台東縣|台東市:950,成功鎮:961,關山鎮:956,池上鄉:958,綠島鄉:951,蘭嶼鄉:952,延平鄉:953,卑南鄉:954,鹿野鄉:955,海端鄉:957,東河鄉:959,長濱鄉:962,太麻里鄉:963,金峰鄉:964,大武鄉:965,達仁鄉:966;花蓮縣|花蓮市:970,吉安鄉:973,鳳林鎮:975,玉里鎮:981,新城鄉:971,秀林鄉:972,壽豐鄉:974,光復鄉:976,豐濱鄉:977,瑞穗鄉:978,萬榮鄉:979,卓溪鄉:982,富里鄉:983;金門縣|金城鎮:893,金湖鎮:891,金沙鎮:890,金寧鄉:892,烈嶼鄉:894,烏坵鄉:896;連江縣|南竿鄉:209,北竿鄉:210,莒光鄉:211,東引鄉:212";
 const TWMAP={w:328,h:433,km10:11.26,c:[["連江縣","M22.5 54L23.5 55L21 57L21 58L20 58.5L19.5 58L18 60L17 59.5L18 58L17.5 57.5L19 57L19.5 55L22 55L22.5 54ZM20.5 55L20.5 56L20.5 55ZM18.5 53.5L19.5 54L19 55.5L17 56L16.5 57.5L15.5 57.5L16 57L15 56.5L14 54L18.5 53.5ZM20 35.5L20 36.5L19.5 37L20 35.5ZM12.5 32L15 33L14 35.5L15.5 35.5L16 36.5L16.5 36.5L17 37.5L18.5 36.5L18 34.5L21 34L21 35L22 34L24 34.5L23 36.5L21.5 38L20.5 38L20 39L18.5 40.5L16.5 40L15 41L15.5 41.5L14 42L14 41L11 40.5L11 39L12.5 36.5L11.5 36.5L12.5 34.5L12 33.5L12.5 32ZM23.5 25.5L24.5 25.5L24.5 26.5L26 26.5L25 29L26.5 28L28 28.5L26.5 30L27 31.5L26 29.5L25 29.5L24.5 30.5L24 29.5L23.5 30.5L22.5 30.5L22 31.5L21.5 30.5L18.5 31.5L18 33L17.5 35.5L18.5 37L16.5 37L16 34L17.5 32L16.5 30L19 28.5L20.5 29L23.5 25.5ZM23.5 27L23 28.5L21.5 29L22 27L23.5 27ZM23.5 27L24.5 27L23 27.5L23.5 27ZM22 23L22 24L22.5 24L22.5 25L22 25.5L22.5 26.5L20 27L19.5 26L21 25L20 24L21.5 23L22 23ZM44.5 17.5L42 19.5L42.5 18L44.5 16.5L44.5 17.5ZM65.5 12L66.5 13.5L66 15L68.5 15.5L69 13.5L70.5 13.5L70.5 15L72 15L73 16L73 17L71 16L69.5 18.5L67 18L66.5 19L66 18L67 16L66 15.5L65 16L65 13L63 15L63 13.5L64.5 13L64.5 12L65.5 12Z",42,59],["宜蘭縣","M318.5 60.5L319 61L319 62L316.5 61.5L315.5 60.5L316.5 60.5L317 60L318.5 60.5ZM319.5 43.5L314.5 45L312.5 49L310.5 49L310 51.5L306 55L303.5 61L302.5 70.5L303.5 74.5L305 77L305 84L307 89L310 91L308.5 91.5L309.5 92.5L308.5 93L309.5 94L308 94.5L308.5 100L305.5 101L305 102L305 104L307.5 106L302.5 108.5L302 110.5L300.5 112L297 124L297 127L287.5 124.5L287 123.5L286 124L283 121.5L283 122.5L281 120L280 121L280.5 122.5L281.5 122.5L281 124.5L279.5 123L279.5 124.5L277 125L278 127.5L277 126.5L273.5 126.5L271 124L265.5 123.5L260.5 120.5L259 118.5L254.5 119L252.5 120.5L251.5 120L250.5 117.5L247.5 117.5L246 116.5L246.5 112L245 111L248 106L249.5 105.5L251.5 104L251.5 102.5L252.5 102.5L254.5 100L254 97L256 94.5L255 92.5L256 91L257.5 90.5L261 82.5L265 82L267.5 80.5L268.5 81L270 80L271 78L274 77L274.5 77.5L275 76L276 76L277 75.5L276.5 73L277 72.5L276 72L277 69.5L276.5 68L280.5 67L280.5 65L284.5 65L285.5 64L287.5 64L288.5 62L292.5 59.5L294 59.5L297.5 58L298.5 57L298 55L299.5 54L301.5 53L304 53L306.5 50.5L305 48L305.5 46L310.5 46L312 44.5L317 43L319.5 43.5Z",282,95],["彰化縣","M146.5 140.5L152 142.5L154.5 147L154 149L156.5 151.5L164.5 153.5L166 157.5L166 162.5L168 163L168.5 162L172 164.5L171 165L171.5 165.5L167.5 165.5L167 167L168.5 168.5L168 171.5L167 172L166 171.5L167 174L166 175L167 175.5L166.5 177.5L167 179L165 182.5L166 184L164.5 186L166 186L166 186.5L167 187L165.5 187.5L167 187L167.5 188L167 188L169 189.5L171.5 189L172.5 191L168 193L157.5 191L152.5 191L146 189L144 187.5L129.5 188.5L123.5 187L119.5 183L121 180.5L123.5 179.5L124 176.5L126 174.5L126.5 172L129.5 169.5L130.5 166.5L132.5 164.5L133 159L136 156L138.5 155.5L138.5 154L138 154.5L139.5 151.5L142 144.5L143 143.5L145 142.5L146.5 140.5Z",148,171],["南投縣","M167.5 193L172.5 191L171.5 189L169 189.5L167 188L167.5 188L167 187L165.5 187.5L167 187L166 186.5L166 186L164.5 186L166 184L165 182.5L167 179L166.5 177.5L167 175.5L166 175L167 174L166 171.5L167 172L168 171.5L168.5 168.5L167 167L167.5 165.5L171.5 165.5L171 165L172 164.5L175 165.5L178 165L179.5 166.5L182.5 165L185 162L186.5 158L189 157.5L189.5 153.5L191 150.5L192 150.5L192.5 151.5L194 151.5L195 152.5L195 155.5L196.5 154L196.5 152L199.5 153L203 150.5L204.5 151L207.5 151.5L211 146.5L212 146.5L212.5 147.5L213 146.5L214 146L215 147L218.5 144.5L220.5 142L224.5 141.5L225.5 139.5L227 139.5L228 138L229.5 139.5L234 137.5L236 139L238 136L239 135.5L241 137.5L242.5 137.5L243 136.5L246.5 137.5L248.5 140L248.5 141.5L246 141.5L244 143.5L241.5 144L242 146.5L241 146.5L241 149.5L246.5 152L246 153L245.5 154.5L245.5 155.5L241 159.5L241.5 161.5L238.5 167L239 169L240 169.5L240.5 170.5L240 172.5L240.5 177.5L238.5 178.5L239.5 181L236 186L236 188.5L234.5 190.5L235 192.5L232 194.5L233 196.5L235.5 197.5L235 200L236 200.5L236 208L234.5 213.5L232.5 217L231 216L229 218.5L226.5 218L226 219.5L227 220.5L225.5 222L226 225.5L224.5 227L222.5 226L220 226L219 227L216.5 226.5L216 229L213 232L215.5 233.5L214.5 235L210.5 237L210 236L210.5 235L209.5 233.5L206.5 232.5L202.5 233L198.5 231.5L196 232L195 233L193 232L190.5 232.5L189 231L188 226L187 224L189 218L188 216.5L185.5 216.5L180.5 214.5L178 215L176.5 212.5L176 213.5L173.5 213.5L172.5 215L170 215L169 214L169 212.5L168.5 212.5L167 214L166.5 212L168.5 206L167.5 200L168 199L169.5 199.5L169.5 197L167.5 193Z",207,186],["雲林縣","M103.5 225.5L105.5 227.5L104 227L103 228.5L102.5 228.5L102 228.5L103 229L102 229L102.5 229.5L102 230L102 229.5L100.5 229.5L101.5 230.5L101.5 231L100.5 231.5L101 231L100.5 230.5L100 231.5L99 231.5L100 229.5L99.5 229.5L99 231L97.5 231.5L97 234L96 234L96.5 232.5L95 233.5L96.5 237L94 233L94.5 232L103.5 225.5ZM105.5 223.5L106.5 224.5L106 225L107 225L105.5 225L105.5 226L104.5 225L105.5 223.5ZM109.5 223L110 223.5L109 225L108.5 223L109.5 223ZM109.5 221L109 222.5L108.5 221.5L107 223L106.5 224L106 223.5L107 222L109.5 221ZM109 220L109.5 219L109 220ZM119.5 183L123.5 187L129.5 188.5L144 187.5L146 189L152.5 191L157.5 191L167.5 193L169.5 197L169.5 199.5L168 199L167.5 200L168.5 206L166.5 212L166.5 213.5L169 212.5L169 214L171 215L172.5 215L173.5 213.5L175.5 214L176.5 212.5L178 214L177 216L178 216.5L178.5 220L173.5 219L171.5 220L171 219L169 219.5L168 219.5L168.5 218.5L168 217L165.5 217.5L165 218L161 218.5L157 217L155 216.5L152 212L146.5 213L145 212.5L143 214L142.5 213L141 213L140.5 212L138 215L136 215.5L135.5 217L132.5 217L131.5 219.5L129.5 219.5L130 220.5L127.5 221L127.5 222.5L126 223.5L125.5 225L123.5 223L122 223.5L122.5 226.5L121.5 228L115 227.5L111 226L111.5 225L110 221L111 216.5L110.5 216.5L110.5 214.5L109.5 214.5L110 212L108.5 213.5L107.5 212L108.5 210.5L113.5 198.5L113.5 196.5L112 193L114.5 191L114 190.5L118 187L117.5 185.5L119 185L119.5 183Z",138,205],["基隆市","M300.5 24L301 25.5L299.5 25.5L299.5 27L297 26L296.5 27L294.5 27.5L295.5 28.5L296 31.5L297.5 32.5L296 34L294 34.5L292.5 34.5L290.5 32.5L287.5 32.5L286.5 31.5L286.5 30L286 31L284 29.5L282.5 27L282.5 25.5L280.5 24L286.5 22L290 19L290 20.5L291.5 20.5L294.5 21.5L296.5 21L298 21.5L297 22L298 22.5L301 22.5L300.5 24ZM299 17L298 17.5L299 17Z",291,27],["台北市","M274 16.5L275.5 17L275 20.5L276.5 21L276 22L278.5 25L277 27.5L280.5 29L280.5 31L279.5 33.5L280 34.5L279.5 35L279.5 36L283 38L285 37.5L284.5 38.5L281 38L280 39L278.5 38.5L277 39.5L277.5 44L279.5 45.5L277 46L273 45.5L272 43L271 43.5L270 42L269.5 42.5L269.5 40L268 39L267 38.5L265 40L264 36.5L266.5 35L266.5 32L264.5 29L261 28L261.5 26L266.5 19.5L268.5 20L268.5 19L270.5 18L272.5 15L274 16.5Z",272,31],["新北市","M319.5 43.5L317 43L312 44.5L310.5 46L305.5 46L305 48L306.5 50.5L304.5 53L299.5 54L298 55L298.5 57L297.5 58L294 59.5L292.5 59.5L288.5 62L287.5 64L285.5 64L284.5 65L280.5 65L280.5 67L276.5 68L277 69.5L276 72L277 72.5L276.5 73L277 75.5L276 76L275 76L274.5 77.5L274 77L271 78L270 80L263.5 82L263 79L260.5 78L258.5 75L257 71L260 68L260.5 67.5L259 67L258.5 64.5L255 61L251.5 62L249.5 61L247 60.5L249.5 59.5L248 58L249.5 57L248 54.5L245.5 53.5L246 52.5L245 51.5L247.5 50L245.5 50L245 49L246.5 48L246.5 45L246 44.5L248 43.5L251 44L253 43L252.5 42L254 42L255 41.5L253.5 39.5L256 39L254.5 37.5L254.5 36.5L253.5 36L254.5 36L254 35L254.5 35L253 34.5L253.5 33.5L249.5 33L248.5 32.5L249 32L247.5 32L248.5 31L242 28.5L241 27.5L241 26.5L242.5 25.5L248 25L253.5 23L253.5 20L255 21.5L256.5 19L255 18.5L255 17.5L256.5 17.5L260.5 9.5L262.5 9.5L264 7.5L267 6L267 4.5L268 5.5L270 5L270 3.5L271.5 5L275 4L280 7L281.5 8.5L281.5 11.5L282.5 12.5L283.5 12L283 13.5L284.5 15.5L286.5 16L289 14L287 17.5L288 18.5L290 19.5L286.5 22L280.5 24L282.5 25.5L284 29.5L286 31L286.5 30L286.5 31.5L287.5 32.5L290.5 32.5L292.5 34.5L294 34.5L296 34L297.5 32.5L296 31.5L295.5 28.5L294.5 27.5L296.5 27L297 26L299.5 27L299.5 25.5L301 25.5L300.5 24L303.5 24.5L302.5 25L303 26L305 25L311.5 26.5L314.5 25L313.5 27L315 27.5L313.5 30.5L313.5 31.5L315.5 33.5L315.5 37L317 38.5L320.5 38L322 38.5L322 39.5L323 39L324 40L324 41L319.5 43.5Z",276,41],["台中市","M245 111L246.5 112L246 116.5L247.5 117.5L250.5 117.5L251.5 120L252.5 120.5L254.5 119L258.5 118.5L260.5 120.5L259 122L258.5 126L257 127.5L255 127.5L254 130L252.5 131.5L253 134.5L249 136L248 138.5L243 136.5L242.5 137.5L241 137.5L239 135.5L238 136L236 139L234 137.5L229.5 139.5L228 138L227 139.5L225.5 139.5L224.5 141.5L220.5 142L218.5 144.5L215 147L214 146L213 146.5L212.5 147.5L212 146.5L211 146.5L207.5 151.5L204.5 151L203 150.5L199.5 153L196.5 152L196.5 154L195 155.5L195 152.5L194 151.5L192.5 151.5L192 150.5L191 150.5L189.5 153.5L189 157.5L186.5 158L185 162L182.5 165L179.5 166.5L178 165L174 165.5L168.5 162L168 163L166 162.5L166 157.5L164.5 153.5L156.5 151.5L154 149L154.5 147L152 142.5L146.5 140.5L149 138L150.5 134.5L150 134L150.5 133L151.5 133.5L154 127L158.5 122.5L165.5 111L173.5 120.5L178 122.5L181.5 125.5L186.5 127L189.5 130L191.5 130L194.5 129.5L198.5 129.5L200 128.5L199 124.5L201.5 123.5L205 124.5L209.5 125L211 127.5L213 129L214.5 129L215 127.5L217 126L219.5 126.5L221 125L222.5 125L225 121.5L228 121L231.5 116.5L233 117L233.5 119L235 118.5L236.5 115.5L236.5 113.5L238 113L238.5 111.5L238.5 112.5L239.5 113L243.5 112L245 111Z",196,136],["台南市","M169 263L169.5 264L167 267.5L167.5 268.5L163 273L159 281L149.5 289.5L149 291L147 291L147 292.5L146.5 292.5L146 294L145 294L142 301.5L141 302L140 301L138 301L134.5 305.5L132.5 305L131.5 303.5L131 304.5L127 303L126 303L126.5 304L124 303.5L123.5 304.5L121 303L120.5 301.5L119.5 302.5L116.5 301L114.5 302.5L114 297.5L113 295.5L112 295.5L112.5 294.5L110.5 292L105 287.5L101 286L99 282.5L97.5 283L98.5 277.5L100.5 275.5L102.5 268L103.5 265L103.5 261.5L105 259L105 254.5L107 252.5L107 250L108 248.5L111.5 252L113.5 253L114.5 255L116 255L116 253.5L118.5 255L120 254L121.5 250.5L125 248.5L124 248L124.5 247L127 247.5L127 246L128 244.5L130 244.5L130.5 242.5L132.5 243L134 241L138 241L141 239.5L142.5 241L145 239.5L148.5 241.5L149 243L151 242L151.5 243L149.5 244L149.5 245L152 245L153 246.5L152 247L152 248L155.5 249.5L156 250.5L154 252.5L154.5 254.5L154 257.5L155 259.5L153.5 261.5L154.5 262.5L158 264L159 263.5L160.5 264.5L162 261.5L164 263.5L166 262.5L169 263Z",131,272],["桃園市","M263.5 82L261.5 82L260 83.5L260.5 85L257.5 91L256 91L253.5 93L251.5 92L250 89.5L250.5 87.5L249 86L249 83L247.5 83L247.5 81.5L245 79L243 79.5L244 76.5L243 74.5L244 72L243.5 71L238.5 68.5L238.5 67L237 66.5L236.5 65L234 66.5L234 65L232 65.5L232 64L228.5 63L229 62.5L226 60.5L227 59L226.5 56L222 56L221 55.5L221 54L219 54.5L215.5 53L215.5 49L214 48.5L211 48.5L209.5 48L208 49.5L206.5 49L210 44.5L210 42.5L211 40L214.5 36L221.5 32.5L236 27L236 26L241 26.5L241 27.5L242 28.5L248.5 31L247.5 32L249 31.5L249 32L248.5 32.5L249.5 33L253 33.5L253 34.5L254.5 35L254 35L254.5 36L253.5 36L254.5 36.5L254.5 37.5L256 39L253.5 39.5L255 41.5L254 42L252.5 42L253 43L251 44L248 43.5L246 44.5L246.5 45L246.5 48L245 49L245.5 50L247.5 50L245 51.5L246 52.5L245.5 53.5L247 54L247 55L248 54.5L248.5 56L249 56.5L248 58L249.5 59.5L247 61L249.5 61L251.5 62L255 61L258.5 64.5L259 67L260.5 67.5L260 68L257 71L258.5 75L260.5 78L263 79L263.5 82Z",238,53],["苗栗縣","M238.5 111.5L238 113L236.5 113.5L236.5 115.5L235 118.5L233.5 119L233 117L231.5 116.5L228 121L225 121.5L222.5 125L221 125L219.5 126.5L217 126L215 127.5L214.5 129L213 129L211 127.5L209.5 125L205 124.5L201.5 123.5L199 124.5L200 128.5L198.5 129.5L189.5 130L186.5 127L181.5 125.5L178 122.5L173.5 120.5L165.5 111L170.5 106L176 91L180.5 88L182.5 85L184.5 83L188.5 82L192.5 78.5L194.5 74L196.5 75L198 73.5L199 76.5L201 76.5L202 78L203 77.5L203.5 78L206 77.5L205.5 79L204.5 81L206 80.5L207 83.5L208.5 84.5L210 84L209.5 85.5L211.5 86L214.5 89.5L216 88.5L217.5 90L218.5 92.5L217 96L215.5 96.5L218 98.5L217.5 100L216.5 101L217 104L220 104L222 102.5L224.5 103L225.5 102.5L228 103.5L233.5 102L234.5 103L234 104L239 109.5L238.5 111.5Z",200,106],["嘉義市","M145.5 226.5L146.5 227L147.5 229L148.5 228L149.5 228L149.5 229.5L151.5 230L152.5 232L151 234.5L148 233.5L144.5 236.5L143.5 233.5L139.5 233.5L140 231.5L139 229L141 228L141.5 229L144 227.5L144 226.5L144.5 227.5L144.5 226.5L145.5 226.5Z",146,231],["嘉義縣","M111.5 242L111 241L111.5 242ZM178 215L180.5 214.5L185.5 216.5L188 216.5L189 218L187 224L188 226L189 231L190 232L195 233L196 232L198.5 231.5L204 232.5L200.5 234.5L199 234L197.5 234.5L196 237L191.5 238.5L188.5 245L186.5 245L184 248.5L181 248L180.5 250.5L178 252L178 253L175 253L174.5 255.5L168 254L167.5 257.5L169 263L166 262.5L164 263.5L162 261.5L160.5 264.5L159 263.5L158 264L154.5 262.5L153.5 261.5L155 259.5L154 257.5L154.5 254.5L154 252.5L156 250.5L155.5 249L152 248L152 247L153 246.5L152 245L149.5 245L149.5 244L151.5 243L151 242L149 243L147 241L144.5 239.5L142.5 241L141 239.5L138 241L134 241L132.5 243L130.5 242.5L130 244.5L128 244.5L127 245.5L127 247.5L125 247L124 248L125 248.5L124 250L121.5 250.5L119.5 254.5L118 255L116 253.5L116 255L115 255L113.5 253L111.5 252L108 248.5L109.5 243L111.5 242.5L112 244L112 242.5L112.5 243L112 242.5L113 242L112.5 240.5L111.5 241.5L111.5 240.5L111.5 238.5L112 237.5L111 237.5L112 235L111.5 234.5L110 235.5L109.5 235L111 234L112 230L113.5 229.5L108.5 230L108 229.5L108 226.5L111 226L115 227.5L117 227L120 228L121.5 228L122.5 226.5L122 223.5L123.5 223L125.5 225L126 223.5L127.5 222.5L127.5 221L130 220.5L129.5 219.5L131.5 219.5L132.5 217L135.5 217L136 215.5L138 215L140.5 212L141 213L142.5 213L143 214L145 212.5L146.5 213L152 212L152.5 214L155.5 217L161 218.5L164 218.5L168.5 217L168 219.5L169 219.5L171 219L171.5 220L173.5 219L178.5 220L178 216.5L177 216L178 215Z",154,235],["金門縣","M14 140.5L13 141L12 139.5L14.5 140L14 140.5ZM14 137L14.5 138L16.5 139L15.5 139.5L14 139L13 137L14 137ZM30 124L32 124.5L34.5 126.5L35 128L33.5 132L31.5 131.5L29.5 134L28.5 134.5L28 133.5L26.5 134.5L25 136L22 134.5L23 134L23 130.5L26 125L30 124ZM35.5 125.5L33.5 125.5L34 124.5L35.5 125.5ZM60.5 106.5L61 107.5L62 107L64.5 107.5L65.5 108L65 109L66 110.5L69 111.5L69 114L71 117.5L73 118L72 120L72.5 123L75 126L74.5 126.5L74 128L72 128.5L71.5 129L72.5 130.5L71.5 132L70.5 132L70 134.5L64.5 136.5L63.5 136.5L65 136L64.5 135.5L65.5 134.5L64 132.5L60 131.5L60.5 130.5L58.5 130L56 129.5L52 130.5L47 133L44.5 137L43.5 140.5L40.5 141.5L38 140.5L37 139L35 139L33.5 137L31 135L32 134L34 133.5L36.5 129L35 123L33 119.5L34.5 116L38.5 115L40 116L44.5 120L50 121L55 115.5L54.5 112L56 111.5L58 109L57.5 107.5L59 107.5L59.5 106L60.5 106.5Z",42,143],["高雄市","M204 232.5L209.5 233.5L210.5 234.5L210 236L210.5 237.5L212 238.5L212 241L209 242L209.5 243L207.5 245L207.5 246.5L209 247L210 248L211 247.5L212 249L214.5 250.5L214.5 252L211.5 254.5L207 256L205.5 256L201.5 260.5L199 261.5L198 266.5L198.5 268.5L197 269L196.5 271L194.5 272.5L195.5 273L196 277.5L194 284L195 285.5L195 286.5L193 287.5L193 290L191.5 290.5L191.5 291.5L188 296L188.5 299.5L189.5 302L189 303.5L190.5 306L193.5 307L192.5 308.5L194 309L193 311L192 309L191.5 310L190 308L188.5 308L186 310L185 309.5L185 311L183.5 312L180.5 308L177.5 306L175 306L173.5 308L171 309L170 309L169.5 306.5L168.5 306.5L168 305.5L163.5 307L157.5 312.5L155 312L152.5 312.5L150.5 311.5L148.5 311.5L146.5 320L146 328L144 333.5L144 339L145.5 343L142.5 351.5L143 357.5L140 357L135.5 353.5L132.5 351L132.5 350L131.5 351L132 349.5L130 352L127.5 348.5L130.5 350.5L131 350.5L128.5 348L129 346.5L124.5 341L124.5 340L123.5 339L124.5 337.5L123 335L123 333.5L124.5 332L123.5 326.5L121 321L119 315.5L117 315.5L116 314.5L118 313.5L116 309L116.5 308L114.5 302.5L116.5 301L119.5 302.5L120.5 301.5L121 303L123.5 304.5L124 303.5L126.5 304L126 303L127 303L131 304.5L131.5 303.5L132.5 305L134.5 305.5L138 301L140 301L141 302L142 301.5L145 294L146 294L146.5 292.5L147 292.5L147 291L149 291L150 289L158 282.5L160 280L163 273L167.5 268.5L167 267.5L169.5 264L167.5 257.5L168 254L174.5 255.5L175 253L178 253L178 252L180.5 250.5L181 248L184 248.5L186.5 245L188.5 245L191.5 238.5L196 237L197.5 234.5L199 234L200.5 234.5L204 232.5Z",165,292],["台東縣","M193 311L194 309L192.5 308.5L193.5 307L190.5 306L189 303.5L189.5 302L188.5 299.5L188 296L191.5 291.5L191.5 290.5L193 290L193 287.5L195 286.5L195 285.5L194 284L196 277.5L195.5 273L194.5 272.5L196.5 271L197 269L198.5 268.5L198 266.5L199 261.5L201.5 260.5L205.5 256L207 256L213 253.5L215.5 255.5L218 262L223.5 263.5L225.5 266.5L229 265L230.5 266L233 273L235 274L236 275L237.5 275L238.5 275.5L239.5 277L239 278.5L240 279L242 277.5L245 277.5L246 272L245 270L246 269L247 269L248.5 264L249.5 263.5L249 262.5L250 259.5L252 257.5L252 253.5L257 247L255 245.5L254.5 243L257 239L260 236L263 236L264 237.5L265.5 237L263 243L261.5 252L260 252.5L258.5 255L256 262L257 263L254 265.5L255.5 270.5L254.5 274.5L256 275.5L257.5 275.5L254 277L252.5 279.5L251 279L250 280L247.5 288.5L245.5 291L246 292L242.5 297L241.5 297.5L240 302L235.5 308L232.5 308.5L230.5 310.5L230 312L231.5 317L229.5 318.5L229 321.5L223 326.5L218 329L211.5 334.5L210 342.5L206 347L202.5 359L196.5 374.5L197 385.5L195 387L193 387.5L192.5 386L190 385.5L187.5 383.5L185.5 384L185.5 381.5L186.5 381.5L186.5 381L185 380.5L183 378.5L185.5 376.5L185 374.5L184 373L182 373L181.5 371.5L179.5 370.5L181 367.5L180.5 365.5L183 365.5L184.5 364L183 360L180.5 359L180 356.5L182 354.5L179 347L179 345L180 344.5L179.5 342.5L180.5 341L180.5 339.5L184 333.5L185 331.5L184.5 329.5L187 330L190 329L191.5 326.5L195.5 326.5L196.5 324L196.5 321L197.5 319.5L197.5 316.5L196.5 315L193.5 314L193 313L193 311Z",213,307],["花蓮縣","M260.5 120.5L266 124L268.5 123.5L271 124L273.5 126.5L277 126.5L278 127.5L277 125L279.5 124.5L279.5 123L281 124.5L281.5 122.5L280.5 122.5L280 121L281 120L283 122.5L283 121.5L286 124L287 123.5L287.5 124.5L297.5 127L294.5 130.5L294 133.5L284.5 142L284 145L284.5 149.5L279.5 155L279.5 159.5L283 165L280.5 170L280 169L278.5 171L279 174.5L277 184L274.5 191L274.5 196.5L271.5 201.5L272 204L269.5 213L269 219L267.5 222.5L266.5 226L267 230L267.5 230.5L265.5 237L264 237.5L263 236L260 236L257 239L254.5 243L255 245.5L257 247L252 253.5L252 257.5L250 259.5L249 262.5L249.5 263.5L248.5 264L247 269L246 269L245 270L246 272L245.5 277L242 277.5L240 279L239 278.5L239.5 277L238.5 275.5L237 275L233 273L230.5 266L229 265L225.5 266.5L223.5 263.5L218 262L215 255L213 253.5L212 254L214 252.5L214.5 250.5L212 249L211 247.5L210 248L209 247L207.5 246.5L207 245.5L209.5 243L209 242L212 241L212 238.5L210 237L214.5 235L215.5 233.5L213 232L216 229L216.5 226.5L219 227L220 226L222.5 226L224.5 227L226 225.5L225.5 222L227 220.5L226 219.5L226.5 218L229 218.5L231 216L232.5 217L233 216L235.5 208.5L235.5 206.5L236.5 202.5L236 200.5L235 199.5L235.5 197.5L233 196.5L232 194.5L235 192.5L234.5 190.5L236 188.5L236 186L239.5 181L238.5 178.5L240.5 177.5L240 172.5L240.5 170.5L240 169.5L239 169L238.5 167L241.5 161.5L241 159.5L245.5 155.5L245.5 154.5L246.5 152.5L241 149.5L241 146.5L242 146.5L241.5 144L244 143.5L246 141.5L248.5 141.5L248 138.5L249 136L253 134.5L252.5 131.5L254 130L255 127.5L257 127.5L258.5 126L259 122L260.5 120.5Z",252,197],["澎湖縣","M34 279L36 279L35 281L35 284.5L33.5 284L31.5 285.5L32 288L29.5 286L29.5 285.5L28.5 286L29.5 283.5L26.5 280L27.5 280.5L28 280L34 279ZM58 275L59 275L59 277.5L58.5 277.5L56 276.5L56 275.5L58 275ZM67 273L68 274L66 276.5L66.5 277.5L65.5 277.5L64.5 277L65 275L64.5 274.5L64.5 273.5L67 273ZM64.5 273.5L64 274.5L64.5 273.5ZM44.5 273.5L45 274L43.5 276L42.5 275.5L43 274L44.5 273.5ZM42.5 272.5L43 272.5L43.5 274L42 273.5L41.5 272.5L42.5 272.5ZM18 264.5L18.5 265.5L17.5 266L18 264.5ZM47.5 255.5L49 258.5L46 258L44.5 260L43.5 259.5L43 258L44.5 258L45 256.5L47.5 255.5ZM39.5 250.5L41 252.5L42.5 251.5L43 252L43 256L44.5 256L43.5 258L45 257L45 258.5L43 259.5L44.5 262.5L42 261.5L39 262.5L38 261.5L40 259L39 255.5L40 253L38.5 251.5L39.5 250.5ZM15.5 250L18 252L15.5 254L14.5 253.5L14 252.5L15.5 250ZM49 237L49.5 237.5L46 239.5L41.5 240.5L41.5 238.5L42 238.5L43 239.5L44 238L46 237L48 236.5L49 237ZM44.5 234.5L45 236L43 236L43.5 235L43.5 234.5L44.5 235L44.5 234.5ZM51.5 219L51 219L51 218.5L51.5 217.5L51.5 219ZM60.5 213L61 213.5L60.5 215L60 213.5L60.5 213ZM65 210L65.5 210L65.5 212L64.5 213L62.5 212.5L64.5 211.5L65 210ZM49.5 209.5L49 210L49.5 209.5ZM54 199.5L55.5 201L57.5 200.5L59 202L58.5 203L60 203.5L59.5 204.5L60.5 206.5L58.5 207L58 208.5L57 209.5L58 211L60.5 210.5L58.5 212.5L59 214.5L61 215L61 216L60 217L61 219.5L63 219.5L62.5 218.5L63.5 218L65.5 218L64 220L64.5 221L63.5 222L63.5 225L65.5 224.5L66 222.5L65.5 221.5L67 220.5L68 221L67 222.5L67.5 223.5L68.5 223L68 222.5L70 218L69 218L70 217.5L71 218L71.5 219L71 220.5L73.5 221.5L72.5 221.5L72.5 222.5L74.5 222.5L74.5 220L75.5 219.5L78 224.5L77 227L78 229L80.5 230.5L80.5 232L76.5 233L76 232L76 230.5L75 230.5L74 230L74.5 231.5L74 230.5L69 230.5L66.5 233L66.5 234L64.5 234L63 235.5L63 236.5L61.5 236L59 239L59.5 240.5L60.5 241L59 242.5L59.5 244.5L57 243.5L57 243L56.5 243.5L55 243L51.5 244.5L50.5 244L51.5 242L51 240.5L49 239.5L47.5 240.5L46.5 238L45.5 237.5L45.5 236L43.5 236L43.5 234L44.5 234L45.5 232L45 233L46 233.5L45.5 236L47 236.5L46.5 239L48 239.5L49.5 237.5L50 238.5L51 238L51.5 241.5L53 240.5L53.5 238L56.5 239.5L57.5 238.5L56.5 236.5L58.5 236L58 234.5L58.5 234L57.5 233L56.5 234L56 232.5L55.5 233.5L55.5 232.5L54.5 233L54 233.5L51 234.5L51 233.5L50 233.5L50.5 233L48.5 233.5L49.5 233L48.5 232L48.5 231L50 232.5L52 232L51 231L52 231L51 230L52 230.5L52 229.5L53 229.5L51.5 228.5L50 230L50 229.5L47.5 230.5L47 229.5L48 229.5L48 228L50 226.5L48.5 224L51.5 224L54 221.5L53.5 222.5L54.5 223.5L53.5 225.5L55 225L54 227L55 227.5L56.5 226.5L56.5 228L57 228.5L57 226.5L58 226L57.5 226L57.5 224.5L59.5 223.5L59.5 221.5L58.5 220L59 218.5L60.5 218.5L60 217.5L59 217.5L57 215.5L59 214.5L59 213.5L57.5 214.5L56.5 213.5L55 214L56.5 211L56.5 209.5L55 208.5L53 205L53.5 204L52.5 203.5L50 204L49 206.5L46.5 205L43.5 209L44 209L43 211L38 212.5L39 219.5L38 221.5L36.5 222L37.5 224L36.5 225L37 227L36.5 228L38 229L37.5 229.5L32.5 228.5L31 230L29 229.5L26.5 231L25.5 230.5L28 228L29 226.5L31.5 228L34 225.5L34.5 223L31 221.5L32 221L31.5 220L32 219.5L33 220L33 221L34.5 221L34 218L35.5 217L35 215.5L33 214.5L34.5 213.5L34 212L36 207.5L37 207L38 207.5L37 205.5L39.5 205L39.5 206.5L38 207.5L38.5 208.5L42.5 209.5L46.5 204.5L45.5 204.5L47 202L54 199.5ZM57 204L56.5 203.5L57 204ZM48.5 202L49.5 202L50 203L50 204.5L49.5 205.5L49 204.5L49.5 203L48.5 202.5L48.5 202ZM57.5 195.5L57.5 196.5L60 198L60.5 199L59.5 200L57.5 199.5L58 200.5L57 200L56 201L55.5 204L54.5 201.5L53.5 200.5L56.5 196.5L56 196.5L57.5 195L57.5 195.5ZM57 193L57.5 194.5L56 195.5L55.5 197.5L54.5 197L55 195L57 193Z",42,287],["新竹市","M201.5 77L199 76.5L198 73.5L196.5 75L194.5 74L197 70.5L196.5 67.5L199 61L199 59.5L201.5 59.5L203.5 62L207 62.5L211 65.5L211.5 66.5L211 67L212.5 71L211 71.5L210.5 70L208 68.5L207 69.5L207.5 70L205.5 70.5L204 73L202.5 73L201.5 77Z",203,68],["新竹縣","M255 92.5L256 94.5L254 97L254.5 100L252.5 102.5L251.5 102.5L251.5 104L249.5 105.5L248 106L245 111L243.5 112L238.5 112.5L239 109.5L234 104L234.5 103L233.5 102L228 103.5L225.5 102.5L224.5 103L222 102.5L220 104L217 104L216.5 101L217.5 100L218 98.5L215.5 96.5L217 96L218.5 92.5L217.5 90L216 88.5L214.5 89.5L211.5 86L209.5 85.5L210 84L208.5 84.5L207 83.5L206 80.5L204.5 81L205.5 79L206 77.5L203.5 78L203 77.5L202 78L201.5 77L202.5 73L204 73L205.5 70.5L207 70L207 69.5L208.5 69L210.5 70L211 71.5L212 71.5L212.5 70.5L211 67L211.5 66.5L209 63.5L204 62L202 60L200 59.5L202 57L205.5 50L206.5 49L208 49.5L209.5 48L211 48.5L214 48.5L215.5 49L215.5 53L219 54.5L221 54L221 55.5L222 56L226.5 56L227 59L226 60.5L229 62.5L228.5 63L232 64L232 65.5L234 65L234 66.5L236.5 65L237 66.5L238.5 67L238.5 68.5L243.5 71L244 72L243 74.5L244 76.5L243 79.5L245 79L247.5 81.5L247.5 83L249 83L249 86L250.5 87.5L250 89L251 91.5L253 93L255 92.5Z",227,81],["屏東縣","M143 357.5L142.5 351.5L145.5 343L144 339L144 333.5L146 328L146.5 320L148.5 311.5L150.5 311.5L152.5 312.5L155 312L157.5 312.5L163.5 307L168 305.5L168.5 306.5L169.5 306.5L170 309L171 309L173.5 308L175 306L177.5 306L180.5 308L183.5 312L185 311L185 309.5L189.5 308L191 309.5L192 309L192.5 310L193.5 314L197.5 315.5L197.5 319.5L196.5 321L197 323.5L195.5 326.5L191.5 326.5L190 329L187 330L184.5 329.5L185 331.5L184 333.5L181.5 337.5L179.5 342.5L180 344.5L179 345L179 347.5L182 354.5L180 356.5L180.5 359L183 360L184.5 364L183 365.5L180.5 365.5L181 367.5L179.5 370.5L181.5 371.5L182 373L184 373L185 375.5L185.5 376.5L183 378.5L185 380.5L186.5 381L186.5 381.5L185.5 381.5L185.5 384L187.5 383.5L190 385.5L192.5 386L193.5 387.5L197 385.5L197 391L196 392L197 398L196 400L196.5 402.5L197.5 403L196.5 408L197.5 412L196 413L194.5 416.5L191 418L191 418.5L190.5 422.5L193 426.5L193.5 429L191.5 429L191 427L190 426.5L188.5 424.5L184 423.5L182 421.5L180 422.5L179 426.5L177.5 426.5L176.5 424.5L175.5 424.5L176 418.5L173.5 416L172.5 413L174 411L174 409.5L175 409L174.5 405.5L176.5 404.5L176 403L174 399L172.5 390L171 387L168.5 385L168 378.5L161.5 370L147 361.5L144 357.5L143 357.5Z",172,356]],box:[["連江縣",4,6,76,70,9.11],["金門縣",4,100,76,60,18.06],["澎湖縣",4,186,76,118,14.07]]};
+// 被包在別的縣市裡面的市要最後畫，才不會被蓋住
+TWMAP.c.sort((a,b)=>['台北市','嘉義市','新竹市','基隆市'].includes(a[0])-['台北市','嘉義市','新竹市','基隆市'].includes(b[0]));
 TWMAP.sub=[["屏東縣","琉球鄉","M40.5 325L46.5 329L46 334.5L38.5 339.5L32.5 346L27.5 349L24.5 348.5L23.5 347L23.5 344L28 340L30 336.5L29.5 333.5L28.5 332L29 331.5L32.5 328L40.5 325Z",4,318,62,50,6.41],["台東縣","綠島鄉","M293 299.5L293.5 301L295 300L298 300.5L300 299L301.5 300L301 302L302 303.5L300 310L301 312L299.5 313L297.5 312.5L296.5 316L297.5 317L299 321L300.5 321.5L299.5 322.5L299.5 322L297.5 322L296.5 321.5L296 322L296 322.5L294.5 322.5L293.5 319.5L291.5 317.5L284.5 315.5L285 309.5L280 303L280.5 300.5L287.5 301.5L289.5 300L292 300L293 299L293 299.5Z",262,292,58,50,4.59],["台東縣","蘭嶼鄉","M301.5 399L300.5 399L300 397L301 396.5L302.5 397L302 398.5L301.5 399ZM280.5 369L282 370L285.5 370L293.5 369.5L293 371.5L294.5 374L292 375.5L292.5 378L299.5 382.5L298 386L296.5 387L295 386L293.5 386.5L293 385L291 382.5L289.5 381.5L287 381.5L283 377L281.5 377L282 372.5L279.5 370L280.5 369Z",262,362,58,56,1.9]];
 const zipTier=()=>S?(S.day>=6?99:S.day):0;
 const ZIPS_ALL=ZIPSTR.split(';').flatMap(x=>{const [city,r]=x.split('|');return r.split(',').map((y,i)=>{const [dist,z]=y.split(':');return {city,dist,zip:+z,t:i?Math.ceil(i/3):0}})});
@@ -371,7 +381,6 @@ const fullName=g=>pick(SUR)+pick(g==='F'?FN:MN);
 const NAMES={pick(){return fullName(Math.random()<.5?'F':'M')}};
 TYPES.push(
  {id:'market',n:'菜市場阿姨',g:'F',look:'（拉著茄芷袋）',tol:70,buy:.5,base:1,from:1,rate:.9,w:.7,mod:{2:-20,3:20},noLine:'什麼規定？我買菜都嘛可以殺價！'},
- {id:'pack',n:'網購退貨族',look:'（抱著幾個便利包）',tol:75,buy:0,base:1,from:1,w:.6,mod:{4:-10,1:12},noLine:'我只是要退個貨而已啦！'},
  {id:'seller',n:'網拍老闆娘',g:'F',look:'（抱著一疊包裹）',tol:55,buy:.3,base:2,from:2,rate:1.1,w:.7,mod:{4:-15,7:15},noLine:'笑什麼笑，我客人在等出貨！'},
  {id:'mom',n:'新手媽媽',g:'F',look:'（前面揹著小嬰兒）',tol:65,buy:.45,base:0,from:1,w:.5,prio:true,mod:{0:-12,1:-12,6:20},noLine:'我抱著小孩站很久了耶！'},
  {id:'fan',n:'追星少女',g:'F',look:'（舉著應援板）',tol:60,buy:.55,base:2,from:2,w:.7,mod:{2:-20,3:15},noLine:'歐巴才不會這樣對粉絲！'},
@@ -476,7 +485,6 @@ const ACH=[
  ['short','郵資不足本人','一天收了 3 封郵資不足的信',S=>S.st.short>=3,'neg'],
  ['over','好心多收','一天郵票貼太多 5 次',S=>S.st.over>=5,'neg'],
  ['lostzip','迷路的信','一天有 3 封區號寫錯的信沒退回',S=>S.st.zipMiss>=3,'neg'],
- ['selfmail','自己寄給自己','一天有 3 封寫反的信沒退回',S=>S.st.swapMiss>=3,'neg'],
  ['sorry','道歉機器','一天按「對不起」超過 30 下',S=>S.st.sorry>30,'neg'],
  ['pushy','推銷狂魔','一天對 15 位以上客人推銷',S=>S.st.pitch>=15,'neg'],
  ['fling','無差別甩信','一天把 3 封沒問題的信甩飛',S=>S.st.wrongNo>=3,'neg'],
@@ -1451,7 +1459,7 @@ return {build,pose,idle,stampArt3,stampArt4,ART4L:ART4};
 
 function person(type,gender){
   if(!R)return null;
-  const b=CH.build(type.id==='pack'?'norm':type.id,gender);scene.add(b.g);return b;
+  const b=CH.build(type.id,gender);scene.add(b.g);return b;
 }
 function drop(c){if(R&&c.body){scene.remove(c.body.g);c.body.g.traverse(o=>o.geometry&&o.geometry.dispose());c.body.face.dispose()}c.body=null;if(c.bub){c.bub.remove();c.bub=null}}
 function throwLetter(c,power){
@@ -1653,7 +1661,7 @@ function makeCustomer(cut){
   const d=D(),n=cut?S.made:S.made++,type=cut?CUTTER:pickType(n);
   const c={type,anger:0,level:0,seed:Math.random()*9,tx:0,tz:-8,bubT:0,name:'',g:type.g||(Math.random()<.5?'F':'M'),add:0,added:[],sel:null,weighed:false,pitched:false,mode:'mail',kind:'ok'};
   c.name=type.id==='ama'?pick(SUR)+'阿嬤':type.id==='agong'?pick(SUR)+'阿公':type.id==='kid'?pick(KN):fullName(c.g);
-  const shopP=cut||!d.shop.length||n<1||type.id==='pack'?0:type.id==='collector'?.85:.3;
+  const shopP=cut||!d.shop.length||n<1?0:type.id==='collector'?.85:.3;
   if(Math.random()<shopP){
     c.mode=type.id==='collector'&&d.shop.includes('stamp')?'stamp':pick(d.shop);
     const o={s:{},e:{}};
@@ -1664,7 +1672,6 @@ function makeCustomer(cut){
     c.extra='';return c;
   }
   if(type.id==='seller')c.multi=1+rnd(2);
-  if(type.id==='pack'&&c.mode==='mail')c.multi=rnd(3);
   genMail(c,type,n,d,cut);
   return c;
 }
@@ -1673,7 +1680,7 @@ function genMail(c,type,n,d,cut){
   const mb=S.t<sc(60)?Math.min(2,d.bands):d.bands,wb=Math.random()<.45?0:1+rnd(Math.max(1,mb-1)),lo=wb?BANDS[wb-1][0]+1:5;
   Object.assign(c,{svc,wb,weight:lo+rnd(BANDS[wb][0]-lo+1),fee:RATE[svc][wb]});
   if(n>=2&&!cut){const x=Math.random();
-    if(x<.12&&d.err.includes('swap'))c.kind='swap';else if(x>=.12&&x<.22&&d.err.includes('zip'))c.kind='zip';else if(x>=.22&&x<.3&&d.err.includes('cash'))c.kind='cash';else if(x>=.3&&x<.38&&d.err.includes('bad'))c.kind='bad';else if(x>=.38&&x<.45&&d.err.includes('val'))c.kind='val'}
+    if(x<.16&&d.err.includes('zip'))c.kind='zip';else if(x>=.22&&x<.3&&d.err.includes('cash'))c.kind='cash';else if(x>=.3&&x<.38&&d.err.includes('bad'))c.kind='bad';else if(x>=.38&&x<.45&&d.err.includes('val'))c.kind='val'}
   if((type.id==='kid'&&['cash','val','bad'].includes(c.kind))||(type.id==='police'&&c.kind==='bad'))delete c.kind;
   if(c.kind==='cash'||c.kind==='val'){svc=d.svc>=4?2+rnd(2):2;c.svc=svc;c.fee=RATE[svc][wb];c.amt=c.kind==='cash'?500*(1+rnd(20)):1000*(1+rnd(10))+(Math.random()<.5?500:0);c.amt=Math.min(10000,c.amt);c.vTier=Math.ceil(c.amt/1000)}
   const x=Math.random();c.paid=x<.4?0:x<.85?(wb>0?RATE[svc][0]:pick([8,15,28].filter(v=>v<c.fee).concat(0))):c.fee;
@@ -1683,7 +1690,7 @@ function genMail(c,type,n,d,cut){
   c.say=pickFor(SAY[svc],type);
   c.extra=c.kind==='cash'?fillT(pickFor(CASH_T,type),{金額:c.amt.toLocaleString()}):c.kind==='val'?fillT(pickFor(VAL_T,type),{文件:pickFor(DOCS,type),金額:c.amt.toLocaleString()}):c.kind==='bad'?(c.badI=(()=>{const ix=CONTENT.bad.say.map((_,i)=>i).filter(i=>okFor(CONTENT.bad.who&&CONTENT.bad.who[i],type));return ix.length?pick(ix):rnd(CONTENT.bad.say.length)})(),CONTENT.bad.say[c.badI]):CONTENT[c.kind]?pick(CONTENT[c.kind].say):'';
   c.vN=0;
-  if(type.id==='pack'){const sz=1+rnd(3);c.pack=sz;c.svc=2;c.fee=PACKFEE[sz];c.weight=60+rnd(900);c.wb=BANDS.findIndex(b=>c.weight<=b[0]);c.vTier=0;c.amt=0;c.paid=0;delete c.packBad;
+  if(!cut&&d.svc>=3&&type.id!=='kid'&&Math.random()<(type.id==='seller'?.75:.07)){const sz=1+rnd(3);c.pack=sz;c.svc=2;c.fee=PACKFEE[sz];c.weight=60+rnd(900);c.wb=BANDS.findIndex(b=>c.weight<=b[0]);c.vTier=0;c.amt=0;c.paid=0;delete c.packBad;
     if(['cash','val','bad'].includes(c.kind))c.kind='ok';
     if(n>=2&&!cut&&d.err.includes('bad')&&Math.random()<.22){c.kind='bad';c.packBad=rnd(PACK_BAD.length)}
     c.say=PACK_SAY[rnd(PACK_SAY.length)].replace('便利包',sz+' 號便利包');c.extra=c.packBad!=null?PACK_BAD[c.packBad].say:''}
@@ -1710,7 +1717,7 @@ function presentCur(c){
   $('mark').style.display='none';
   if(c.mode==='mail'){
     const me=c.name,to=c.kind==='swap'?me:c.other,from=c.kind==='swap'?c.other:me;
-    $('from').innerHTML=`寄件人：${from}<br>高雄市`;$('to').innerHTML=`<span id="zipArea" class="pickA">${zipBoxes(c.zipShown)}</span><br>${c.city}　<span id="toName" class="pickA">${to} 收</span>`;
+    $('from').innerHTML=`寄件人：${from}<br>高雄市`;$('to').innerHTML=`${zipBoxes(c.zipShown)}<br>${c.city}　${to} 收`;
     $('clue').textContent=c.kind==='bad'?(c.packBad!=null?PACK_BAD[c.packBad].clue:CONTENT.bad.clues[c.badI]):CONTENT[c.kind]?CONTENT[c.kind].clue:'';$('env').className=c.pack?'pack p'+c.pack:(c.kind==='cash'||c.kind==='val')?'bulge':'';$('env').dataset.pk=c.pack?'便利包 '+c.pack+' 號':'';S.pickBack=false;
   }else{$('clue').textContent='';$('env').className='shop'}
   clearCart3D();letterSig='';S.letterOwner=c;if(scaleLetter){tw=tw.filter(t=>t.o!==scaleLetter);scaleLetter.scale.setScalar(1);scaleLetter.position.set(-.15,1.04,.15);scaleLetter.visible=c.mode==='mail'}
@@ -1728,7 +1735,7 @@ function fail(c,why,line,diff,ret=true){
   if(S.learn){S.oops=(S.oops||0)+1;learnMsg('❌ 這位做錯了：'+why);return}
   if(ret)S.returns.push({at:S.t+25+rnd(20),line:`${c.name}：「${line}」`});
 }
-const REFUSE={ama:'原來{物品}不能寄喔？阿嬤以前都這樣寄欸…',agong:'原來{物品}不能寄，我年輕的時候都可以啊！',student:'原來{物品}不能寄…這個考試會考嗎？',boss:'原來{物品}不能寄，算你有種。',thug:'好啦，{物品}不能寄，我記住了啦。',rich:'原來{物品}不能寄？那我叫司機送好了。',live:'家人們！原來{物品}不能寄，大家筆記一下！',fan:'原來{物品}不能寄…那應援物要怎麼寄給歐巴啦！',teacher:'原來{物品}不能寄，老師回去跟學生宣導一下。',seller:'原來{物品}不能寄，那我的訂單怎麼辦啦！',hipster:'原來{物品}不能寄…好吧，也是一種體驗。',coach:'原來{物品}不能寄，好，當作來做有氧。',exec:'原來{物品}不能寄。（對耳機）我晚點再回你。',mom:'原來{物品}不能寄，還好你有提醒我。',office:'原來{物品}不能寄，我回去跟公司說一下。',deliver:'原來{物品}不能寄，那我自己送比較快。',hostess:'原來{物品}不能寄喔～謝謝你提醒♡',fire:'什麼？{物品}不能寄？好啦好啦！',market:'原來{物品}不能寄喔，早說嘛，害我白跑一趟。',pack:'原來{物品}不能用便利包寄…那我再想想辦法。'};
+const REFUSE={ama:'原來{物品}不能寄喔？阿嬤以前都這樣寄欸…',agong:'原來{物品}不能寄，我年輕的時候都可以啊！',student:'原來{物品}不能寄…這個考試會考嗎？',boss:'原來{物品}不能寄，算你有種。',thug:'好啦，{物品}不能寄，我記住了啦。',rich:'原來{物品}不能寄？那我叫司機送好了。',live:'家人們！原來{物品}不能寄，大家筆記一下！',fan:'原來{物品}不能寄…那應援物要怎麼寄給歐巴啦！',teacher:'原來{物品}不能寄，老師回去跟學生宣導一下。',seller:'原來{物品}不能寄，那我的訂單怎麼辦啦！',hipster:'原來{物品}不能寄…好吧，也是一種體驗。',coach:'原來{物品}不能寄，好，當作來做有氧。',exec:'原來{物品}不能寄。（對耳機）我晚點再回你。',mom:'原來{物品}不能寄，還好你有提醒我。',office:'原來{物品}不能寄，我回去跟公司說一下。',deliver:'原來{物品}不能寄，那我自己送比較快。',hostess:'原來{物品}不能寄喔～謝謝你提醒♡',fire:'什麼？{物品}不能寄？好啦好啦！',market:'原來{物品}不能寄喔，早說嘛，害我白跑一趟。'};
 const REFUSE_G=['原來{物品}不能寄喔…','蛤，{物品}不能寄？好啦，我拿回去。','原來{物品}不能寄，長知識了。'];
 function refuseLine(c){if(c.packBad!=null)return PACK_BAD[c.packBad].back;const it=(CONTENT.bad.item&&CONTENT.bad.item[c.badI])||'這個';const own=REFUSE_C[c.type.id];
   return fillT(own&&own.length?pick(own):REFUSE[c.type.id]&&Math.random()<.75?REFUSE[c.type.id]:pick(REFUSE_G),{物品:it})}
@@ -1747,14 +1754,12 @@ function finish(action,opt){
       else fail(c,why,got<want?bk('少給東西'):bk('給錯東西'),want-got)}
   }else{
     if(action==='go'&&c.sel===null){$('note').textContent='（還沒選寄法啦！）';beep(120,.15);return}
-    const need=c.kind==='bad'?'no':(c.kind==='swap'||c.kind==='zip')?'back':'go';
+    const need=c.kind==='bad'?'no':c.kind==='zip'?'back':'go';
     const label={go:'蓋章收件',back:'退回重寫',no:'禁寄拒收'};
     ok=action===need;
-    if(ok&&action==='back'&&opt){const tgt=c.kind==='zip'?'zip':'name';if(opt!==tgt){ok=false;fail(c,`寫錯的是${tgt==='zip'?'郵遞區號':'收件人'}，你點了${opt==='zip'?'郵遞區號':'收件人'}`,bk('亂處理'),0)}}
     if(!ok&&!(action==='back'&&action===need)){
       if(action==='no')S.st.wrongNo++;
       if(action!=='go')fail(c,`應該「${label[need]}」，你按了「${label[action]}」`,bk('亂處理'),0);
-      else if(c.kind==='swap'){S.st.swapMiss++;fail(c,'寄收件人寫反還收件',bk('寫反還收'),0)}
       else if(c.kind==='zip'){S.st.zipMiss++;fail(c,`郵遞區號寫錯還收件（寫 ${c.zipShown}，${c.city}應為 ${c.addr.zip}）`,bk('區號錯還收'),0)}
       else{S.st.bad++;fail(c,'收了禁寄物品',bk('收了禁寄品'),0)}
     }else if(action==='go'){
@@ -1791,9 +1796,8 @@ function finish(action,opt){
   if(scaleLetter&&action!=='go'){tw=tw.filter(t=>t.o!==scaleLetter);scaleLetter.visible=false}
   if(ok&&c.mode==='mail'&&action==='go'&&c.multi>0){c.multi--;S.reLetter={c,t:S.t+1.6};setTimeout(()=>{if(S&&S.cur===c)bubble(c,c.pack?pick(['還有一個便利包！','這個也是退貨的','還有喔～']):pick(['還有一封！','等等，這封也要寄','還沒完喔～']),'',1.8)},600);
     $('note').textContent=c.pack?`${c.type.n}：還有下一個便利包！`:'網拍老闆娘：還有下一封！';closeSheet();render();checkAch();return}
-  S.pickBack=false;$('env').classList.remove('picking');
-  if(action==='back'&&ok&&c.mode==='mail'){ // 客人改好後回到隊伍最後面
-    const me=c.name;if(c.kind==='swap'){}c.kind='ok';c.zipShown=c.addr.zip;Object.assign(c,{add:0,added:[],sel:null,weighed:false,weighing:false,vN:0,fixed:1});c.anger=Math.max(0,c.anger*.6);
+    if(action==='back'&&ok&&c.mode==='mail'){ // 客人改好後回到隊伍最後面
+    c.kind='ok';c.zipShown=c.addr.zip;Object.assign(c,{add:0,added:[],sel:null,weighed:false,weighing:false,vN:0,fixed:1});c.anger=Math.max(0,c.anger*.6);
     S.cur=null;S.q.push(c);place();drawNum();$('say').textContent='（窗口空著）';closeSheet();$('who').textContent=OFFICE+'郵局 3 號窗口';render();checkAch();return}
   leave(c);S.cur=null;$('say').textContent='（窗口空著）';
   closeSheet();$('who').textContent=OFFICE+'郵局 3 號窗口';render();checkAch();
@@ -1873,16 +1877,19 @@ function render(){
   if(c&&shop)$('envInfo').innerHTML=`應收<b>$${total(c.cart)}</b><span>已拿 ${cartItems(c.cart).reduce((a,i)=>a+i.n,0)} 件</span>`;
   else if(c)$('envInfo').innerHTML=`郵票合計<b>${c.paid+c.add} 元</b>${c.vN?`<span class="v">報值 ${c.vN} 級<br>另收 ${VFEE(c.kind==='val'?'val':'cash',c.vN)} 元</span>`:'<span class="v">報值：未加計</span>'}`;
   else $('envInfo').innerHTML='<span style="opacity:.5">（窗口空著）</span>';
-  $('vLbl').textContent=c&&c.vN?`加計報值 ×${c.vN}`:'加計報值';$('btnValue').classList.toggle('on',!!(c&&c.vN));
+  $('vLbl').textContent=c&&c.vN?`加計\u200b報值 ×${c.vN}`:'加計\u200b報值';$('btnValue').classList.toggle('on',!!(c&&c.vN));
   drawCart3D(shop?c:null);
   $('lcd').textContent=c&&c.weighed?c.weight+' g':c&&c.weighing?'· · ·':'--- g';
   if(scaleLetter&&c&&!shop)scaleLetter.visible=true;
   [...$('svc').children].forEach((b,i)=>{
-    if(shop){b.classList.add('act');b.innerHTML=i<3?`<span class="ib" style="background:${SVCBG[i]}">${SVC_IC[i]}</span><span class="tx">${ENVS[i][0]}<small style="display:block;opacity:.75">$${ENVS[i][1]}</small></span>`:'—';b.disabled=i>=3||!d.shop.some(x=>x!=='stamp');b.classList.remove('on')}
-    else{b.classList.add('act');b.innerHTML=`<span class="ib" style="background:${SVCBG[i]}">${SVC_IC[i]}</span><span class="tx">${SVC[i]}</span>`;b.disabled=!c||i>=d.svc||!!(c&&c.pack&&i!==2);b.classList.toggle('on',!!c&&c.sel===i)}
+    if(shop){b.classList.add('act');b.innerHTML=i<3?`<span class="ib" style="background:${SVCBG[i]}">${SVC_IC[i]}</span><span class="tx">${ENVS[i][0]}<small style="display:block;opacity:.75">$${ENVS[i][1]}</small></span>`:'—';b.disabled=i>=3||!d.shop.some(x=>x!=='stamp');b.style.display=i<3&&d.shop.some(x=>x!=='stamp')?'':'none';b.classList.remove('on')}
+    else{b.classList.add('act');b.innerHTML=`<span class="ib" style="background:${SVCBG[i]}">${SVC_IC[i]}</span><span class="tx">${SVCL[i]}</span>`;b.style.display=i<d.svc?'':'none';b.disabled=!c||i>=d.svc||!!(c&&c.pack&&i!==2);b.classList.toggle('on',!!c&&c.sel===i)}
   });
   $('coins').lastChild.firstChild.textContent=shop?'✋ 重拿':'✋ 撕掉';
   ['btnWeigh','btnBack','btnValue','btnNo','btnCalm','btnSell'].forEach(id=>$(id).disabled=!c);
+  // 這一天沒有的功能直接不顯示（不是只變暗）
+  const E=S?d.err:[];$('btnBack').style.display=E.includes('zip')?'':'none';$('btnValue').style.display=(E.includes('cash')||E.includes('val'))?'':'none';$('btnNo').style.display=E.includes('bad')?'':'none';
+  $('btnBack').parentNode.style.display=['btnBack','btnValue','btnNo'].some(id=>$(id).style.display!=='none')?'':'none';
   [...$('coins').children].forEach(b=>b.disabled=!c);
   if(shop)['btnWeigh','btnBack','btnValue','btnNo'].forEach(id=>$(id).disabled=true);
   if(c&&c.pitched)$('btnSell').disabled=true;
@@ -1904,6 +1911,7 @@ const live=()=>S&&S.run&&!overlay();
 const EVENTS=[[120,'12:00 午休人潮湧入！'],[247,'13:30 回籠客上門'],[346,'15:30 截止時間潮！']];
 function interval(){const t=S.t*DAY/dayLen();return (t<60?15:t<120?13:t<190?9:t<345?12:8.5)*D().rate}
 function step(dt){
+  if(S.tut)return; // 教學中時間不走
   S.t+=dt;
   if(S.t>=dayLen()){S.t=dayLen();return end()}
   {const g=S.learn?null:D().goal;if(g&&!S.giveAsk&&S.complaints>g.cmp){S.giveAsk=true;$('giveTxt').textContent=`客訴已經 ${S.complaints} 件，超過今天的上限 ${g.cmp} 件。`;$('ovGiveup').classList.add('show');BGM.pause();return}}
@@ -1936,6 +1944,7 @@ let last=performance.now();
 function sceneCust(){const c=S&&S.run&&S.cur&&S.cur.mode==='mail'&&!overlay()?S.cur:null;return c&&S.t-c.calledAt<5?c:null}
 function frame(now){requestAnimationFrame(frame);const dt=Math.min(.1,(now-last)/1000);last=now;tick(dt,now/1000);try{SCENE.tick(sceneCust(),now)}catch(e){}}
 function tick(dt,t){
+  tutTick();
   if(toastT>0){toastT-=dt;if(toastT<=0)$('toast').style.display='none'}
   if(toastT<=0&&toastQ.length){$('toast').textContent=toastQ.shift();$('toast').style.display='block';toastT=2.4;beep(1319,.12,'sine',.08)}
   if(live()){step(dt);if(S.run){if(flashT>0&&(flashT-=dt)<=0)$('banner').style.display='none';hud();
@@ -1994,11 +2003,9 @@ function hintTarget(){
     if(!sameCart(c.order,c.cart))return [tear,'櫃台上的東西拿多了或拿錯了，按「重拿」清空再拿'];
     return [$('go'),'東西都拿齊了，按「結帳」'];
   }
-  if(S.pickBack&&(c.kind==='swap'||c.kind==='zip'))return [$(c.kind==='zip'?'zipArea':'toName'),c.kind==='zip'?'點紅框的郵遞區號':'點收件人的名字'];
   if(c.kind==='bad')return [$('btnNo'),c.packBad!=null?'便利包線索（'+$('clue').textContent+'），這個不能用便利包寄，要拒收':'信封有怪線索（'+$('clue').textContent+'），是危險物品要拒收'];
-  if(c.kind==='swap')return [$('btnBack'),'收件人是客人自己的名字：寄收件人寫反了，退回重寫'];
   if(c.kind==='zip')return [$('btnBack'),`郵遞區號寫 ${c.zipShown}，但${c.city}是 ${c.addr.zip}，退回重寫`];
-  if(!c.weighed&&!c.pack)return c.weighing?null:[$('btnWeigh'),'先把信放上秤看重量'];
+  if(!c.weighed&&!c.pack)return c.weighing?null:[$('btnWeigh'),'按「上秤」看信的重量'];
   if(c.sel!==c.svc)return [$('svc').children[c.svc],c.pack?'便利包一律寄普通掛號':`聽客人說的話：這封要寄${SVC[c.svc]}`];
   const paid=c.paid+c.add;
   if(paid>c.fee)return [tear,`郵票貼太多了（${paid}／${c.fee} 元），撕掉重貼`];
@@ -2035,20 +2042,19 @@ function menv(o){return `<div class="menv${o.bulge?' bulge':''}"><span class="mf
  ${o.clue?`<span class="mc ${o.hl==='clue'?'hl':''}">${o.clue}</span>`:''}</div>`}
 function introData(day){
   const S0=SVC_IC,arrow='<b class="arw">→</b>';
-  const flow=[mb('','叫號'),mb(icOf('btnWeigh'),'放上秤'),mb(S0[0],'選寄法'),mst([5,1]),mb('','蓋章')].join(arrow);
+  const flow=[mb('','叫號'),mb(icOf('btnWeigh'),'上秤'),mb(S0[0],'選寄法'),mst([5,1]),mb('','蓋章')].join(arrow);
   const D_=[
    {n:[
-     ['收信五步驟',flow,'叫號、把信放上秤看重量、照客人的話選寄法、補郵票到剛好，最後蓋章收件。'],
+     ['收信五步驟',flow,'叫號、按「上秤」看重量、照客人的話選寄法、補郵票到剛好，最後蓋章收件。'],
      ['兩種寄法',mb(S0[0],'平信')+mb(S0[1],'限時信'),'客人說「不急、省一點」是平信；「越快越好、不用簽收」是限時信。客人不會直接說寄法名稱。'],
      ['郵票 1～15 元',mst([1,5,8,10,15]),'信上可能已經貼了郵票，只補差額。例：20g 平信 8 元，信上已有 5 元，就補 3 元（1 元郵票 3 張）。'],
      ['怒氣條','<span class="madbar"><i style="width:55%"></i><b style="left:70%"></b></span>','客人等越久越生氣，超過黑線就客訴；排隊越長大家氣得越快。']],
     ch:['12:00 午休、15:30 截止前會一次湧進好幾位客人','做錯當下不會提示（挑戰模式），客人約半分鐘後回來算帳']},
    {n:[
      ['新寄法：普通掛號',mb(S0[2],'普通掛號'),'「不急，但要有紀錄、要對方簽收」就是普通掛號。'],
-     ['便利包',mb('<span class="big-emo">🟧🟩🟦</span>','1／2／3 號'),'便利包 1、2、3 號固定 36、48、60 元，一律寄普通掛號，不用看重量。限 1 公斤、只收常溫物品；冷凍品、信件、用過的便利包都要拒收。'],
+     ['便利包',mb('<span class="big-emo">🟧🟩🟦</span>','1／2／3 號'),'便利包 1、2、3 號固定 36、48、60 元，一律寄普通掛號，不用看重量。網拍老闆娘最常寄，其他客人偶爾也會。限 1 公斤、只收常溫物品；冷凍品、信件、用過的便利包都要拒收。'],
      ['新郵票：28 元',mst([28]),'剛好是 20g 普通掛號的郵資。'],
-     ['寄收件人寫反',menv({from:'林美玲',to:'王小明',hl:'to'})+mb(icOf('btnBack'),'退回重寫'),'收件人寫的是窗口這位客人自己的名字，代表寫反了，要退回。'],
-     ['郵遞區號寫錯',menv({zip:'400',city:'高雄市三民區',hl:'zip'})+mb(icOf('btnZip'),'區號'),'紅框 3 碼要跟地址對得起來：第 1 碼就看得出區域，4 開頭是台中、8 開頭是高雄。不確定就按「區號」看地圖，對不上就退回重寫。'],
+     ['郵遞區號寫錯',menv({zip:'400',city:'高雄市三民區',hl:'zip'})+mb(icOf('btnZip'),'郵遞區號'),'紅框 3 碼要跟地址對得起來：第 1 碼就看得出區域，4 開頭是台中、8 開頭是高雄。不確定就按「郵遞區號」看地圖，對不上就退回重寫。'],
      ['只買郵票的客人',mst([8,8,15])+mb('','結帳'),'按郵票就是放一張到櫃台，張數拿對了再按結帳。']],
     ch:['每個縣市多開 3 個區號','寄法變三種，要仔細聽客人的話']},
    {n:[
@@ -2056,7 +2062,7 @@ function introData(day){
      ['新郵票：35、43 元',mst([35,43]),'35 元剛好是 20g 限時掛號，43 元是 21～50g 限時掛號。'],
      ['賣信封',mb(S0[0],'平信信封 9')+mb(S0[1],'限時 16')+mb(S0[2],'掛號 29'),'買信封的客人上門時，寄法按鈕會變成信封，按一下拿一個。'],
      ['夾現金要報值',menv({bulge:1,clue:'信封鼓鼓的，隱約透出藍色大鈔',hl:'clue'})+mb(icOf('btnValue'),'加計報值'),'每 1,000 元按一下，不足 1,000 也算一下：3,500 元按 4 下。報值信只能寄掛號或限時掛號，報值費另收，不用貼郵票。']],
-    ch:['信件重到 250g，資費表要看清楚','報值按錯也會被客人回來算帳']},
+    ch:['信件重到 250g，「資費」表要看清楚','報值按錯也會被客人回來算帳']},
    {n:[
      ['大面額郵票、500g',mst([50,100]),'重信郵資高，用 50、100 元郵票比較快湊。'],
      ['插隊仔','<span class="big-emo">🕶️💨</span>','有人直接衝到窗口，10 秒內要選一句話回應，回應前不能做別的事。請他抽號碼牌排隊最好。'],
@@ -2065,7 +2071,7 @@ function introData(day){
     ch:['客人更多，先把手上這位辦完再說','插隊時窗口客人會更火，快點回應']},
    {n:[
      ['1000g 大信件','<span class="big-emo">📦⚖️</span>','重量級距多一格，郵資更高。'],
-     ['更多區號','<span class="big-emo">🗺️</span>','每個縣市每天都會多開 3 區，不熟就按「區號」看地圖。'],
+     ['更多區號','<span class="big-emo">🗺️</span>','每個縣市每天都會多開 3 區，不熟就按「郵遞區號」看地圖。'],
      ['月底對帳','<span class="big-emo">🧾</span>','多收、少收都算帳差；帳差 0 元可以多拿一顆星。']],
     ch:['郵票不要貼太多，報值不要多按','人潮比前幾天更多']},
    {n:[
@@ -2076,7 +2082,7 @@ function introData(day){
   return D_[day];
 }
 const NEWC={
- 1:[['新客人','<span class="big-emo">🧺👶📷👮📦</span>','菜市場阿姨、新手媽媽、文青店長、警察，還有抱著便利包來退貨的網購退貨族。新手媽媽會優先辦理；排太久寶寶會哭，整排客人跟著不耐煩。']],
+ 1:[['新客人','<span class="big-emo">🧺👶📷👮</span>','菜市場阿姨、新手媽媽、文青店長、警察。新手媽媽會優先辦理；排太久寶寶會哭，整排客人跟著不耐煩。']],
  2:[['新客人','<span class="big-emo">📦💖💪💄</span>','網拍老闆娘、追星少女、健身教練、酒店小姐。網拍老闆娘一次會寄 2～3 封，蓋完一封還有下一封。']],
  3:[['新客人＋小幫手','<span class="big-emo">💼👓</span>','女主管來了，她很急。另外，退休女老師在排隊時，插隊仔一出現就會被她罵回去排隊。']]};
 function intro(day){
@@ -2092,6 +2098,40 @@ function intro(day){
   $('ovIntro').classList.add('show');$('introCard').scrollTop=0;
 }
 
+// ===== 新手教學：第一次玩時，帶玩家服務第一位客人、走過所有功能 =====
+const TUT={on:false,i:0,el:null};
+function tutSteps(){const c=S&&S.cur,svcN=c?SVC[c.svc]:'',need=c?c.fee-c.paid-c.add:0;
+  return [
+  {el:()=>$('go'),t:'歡迎來到胡鬧郵局 3 號窗口！教學期間時間不會走，慢慢來。先按「叫下一號」請客人過來。',done:()=>!!S.cur},
+  {el:()=>$('talk'),t:()=>`這裡是客人說的話。要從他的話聽出想怎麼寄：「${c.say}」`,next:1},
+  {el:()=>$('env'),t:'這是客人的信封：紅框是郵遞區號，下面是地址和收件人，右上角是已經貼的郵票。',next:1},
+  {el:()=>$('btnWeigh'),t:'按「上秤」量信的重量。',done:()=>c.weighed},
+  {el:()=>$('btnTable'),t:'按「資費」打開價目表。',done:()=>$('ovTable').classList.contains('show')},
+  {el:()=>$('ovTable').querySelector('.box'),t:()=>`找「${svcN}」和 ${c.weight}g 對應的那一格，就是要收的郵資：${c.fee} 元。看完按右上角 ✕ 關掉。`,done:()=>!$('ovTable').classList.contains('show'),bot:1},
+  {el:()=>$('btnZip'),t:'按「郵遞區號」打開台灣地圖。',done:()=>$('ovZip').classList.contains('show')},
+  {el:()=>$('zipMap'),t:'地圖上的數字是區號開頭，例如 8 開頭在高雄、4 開頭在台中。信封紅框的區號要跟地址對得起來，對不上就要退回重寫。看完按 ✕ 關掉。',done:()=>!$('ovZip').classList.contains('show'),bot:1},
+  {el:()=>$('svc').children[c.svc],t:()=>`客人的意思是要寄「${svcN}」，按這個寄法。`,done:()=>c.sel===c.svc},
+  {el:()=>$('coins'),t:()=>need>0?`點郵票貼上去，要湊到 ${c.fee} 元（信上原本 ${c.paid} 元，還差 ${need} 元）。`:need<0?'貼太多了！按橘色的「✋ 撕掉」把剛貼的郵票撕掉，再重新貼。':'剛好！',done:()=>need===0},
+  {el:()=>$('coins').lastChild,t:'貼錯的時候，按「✋ 撕掉」就能把剛貼的郵票全部撕下來重貼。',next:1},
+  {el:()=>$('btnCalm'),t:'客人等太久會生氣（看對話框下面的怒氣條）。按「安撫」選一句話讓他消氣，但說錯話會更火大。',next:1},
+  {el:()=>$('btnSell'),t:'按「推銷」可以賣郵局商品，增加業績。每位客人只能推一次，推錯東西客人會不高興。',next:1},
+  {el:()=>$('go'),t:'寄法、郵資都對了，按「蓋章收件！」完成！',done:()=>S.served>0},
+  {el:()=>null,t:'做得好！之後客人會一直來，時間也開始走了。看不懂可以點右上角 ⏸ 再看說明。祝你準時下班！',next:'開始上班',last:1},
+  ]}
+function tutStart(){TUT.on=true;TUT.i=0;S.tut=true;
+  // 第一位客人固定成簡單的平信：寄信、沒有陷阱
+  const c=S.q[0];if(c){c.mode='mail';delete c.pack;c.multi=0;c.cart=null;genMail(c,c.type,1,{...D(),err:[],svc:2},false);delete c.pack;c.kind='ok';c.vTier=0;c.amt=0;c.extra='';c.zipShown=c.addr.zip}
+  tutShow()}
+function tutEnd(skip){TUT.on=false;if(S)S.tut=false;P.tutDone=1;save();$('tut').style.display='none';if(TUT.el)TUT.el.classList.remove('tutHL');TUT.el=null;if(skip)flash('已跳過教學，開始上班！',2)}
+function tutShow(){const st=tutSteps()[TUT.i];if(!st)return tutEnd();
+  if(TUT.el)TUT.el.classList.remove('tutHL');const el=st.el();TUT.el=el;if(el)el.classList.add('tutHL');
+  const box=$('tut');box.style.display='block';box.classList.toggle('top',!st.bot&&(!el||el.getBoundingClientRect().top>innerHeight*.55));
+  $('tutT').textContent=typeof st.t==='function'?st.t():st.t;$('tutStep').textContent=`教學 ${Math.min(TUT.i+1,14)}／14`;
+  $('tutNext').style.display=st.next?'':'none';$('tutNext').textContent=typeof st.next==='string'?st.next:'下一步 ▶';$('tutSkip').style.display=st.last?'none':''}
+function tutTick(){if(!TUT.on||!S)return;const st=tutSteps()[TUT.i];if(!st)return tutEnd();
+  if(st.done&&st.done()){TUT.i++;beep(880,.06,'triangle');tutShow();return}
+  if(st.done){const tx=typeof st.t==='function'?st.t():st.t;if($('tutT').textContent!==tx)$('tutT').textContent=tx;const el=st.el();if(el!==TUT.el)tutShow()}}
+
 function start(day){
   if(typeof clearCart3D==='function'&&R)clearCart3D();
   if(S)everyone().forEach(drop);
@@ -2100,7 +2140,7 @@ function start(day){
   ['ovTitle','ovLog','ovStart','ovIntro','ovEnd','ovBack','ovTable','ovZip','ovPause','ovShare','ovAch','ovGiveup'].forEach(i=>$(i).classList.remove('show'));closeSheet();clearHint();
   if(scaleLetter)scaleLetter.visible=false;$('mark').style.display='none';$('env').className='empty';$('say').textContent='（窗口空著）';$('note').textContent='鐵門拉開了，按「叫下一號」。';$('who').textContent=OFFICE+'郵局 3 號窗口';
   const g=S.learn?null:D().goal;flash(D().n+(S.learn?'｜📖 學習模式：慢慢來，做錯會馬上告訴你':g?`｜目標：正確 ${g.right} 件、客訴 ≤ ${g.cmp}${g.diff===0?'、帳差 0':''}`:'｜衝高分！'),4);
-  refreshDay();for(let i=0;i<3;i++)arrive();render();hud();BGM.start();
+  refreshDay();for(let i=0;i<3;i++)arrive();if(TUT.on)tutEnd();if(!P.tutDone&&day===0&&(!(P.unlocked>0)||P.tutAgain)){P.tutAgain=0;tutStart()}render();hud();BGM.start();
 }
 const OUTCOMES=[
  [S=>S.complaints>=20,'全局最紅（客訴的那種）','主管明天約你喝咖啡。'],
@@ -2242,7 +2282,7 @@ function menu(){
   <div class="r" style="margin-top:10px"><button id="btnAch">🏆 成就 ${Object.keys(P.ach).filter(k=>ACH.some(a=>a[0]===k)).length}/${ACH.length}</button><button id="btnHow">玩法</button></div>
   <div id="how" hidden><ul>
     <li><b>叫下一號</b>，聽需求選寄法、秤重查表，郵票<b>補貼到剛好</b>（1、5、8、10、15、28、35、43 元）</li>
-    <li>寫反、<b>郵遞區號寫錯</b>就<b>退回</b>（按「區號」查前 3 碼）；危險物品<b>拒收</b></li>
+    <li><b>郵遞區號寫錯</b>就<b>退回重寫</b>（按「郵遞區號」查前 3 碼）；危險物品<b>拒收</b></li>
     <li>信裡有現金或重要文件：照金額按<b>加計報值</b>，每 1,000 元按一下（資費表有報值表）</li>
     <li>只買郵票、信封的客人：點按鈕把東西拿給他，再<b>結帳</b></li>
     <li>怒氣超過客人的耐心線就客訴；<b>安撫</b>有用也可能踩雷；隊伍越長火氣越大</li>
@@ -2312,7 +2352,7 @@ const btn=(parent,html,fn)=>{const b=document.createElement('button');b.innerHTM
 const act=fn=>()=>{if(live()&&S.cur){fn(S.cur);render()}};
 // 功能按鈕：左邊有底色的大圖示，右邊才是文字（不認得字也能用顏色、圖案分辨）
 [['btnWeigh','#d9dde1'],['btnTable','#f2e19a'],['btnZip','#e4d4f5'],['btnBack','#f8d2a8'],['btnValue','#f6e08a'],['btnNo','#f4b8b8'],['btnCalm','#f9cfe0'],['btnSell','#bfe3f2']].forEach(([id,col])=>{const b=$(id),ic=b.querySelector('svg'),tx=document.createElement('span');tx.className='tx';
-  [...b.childNodes].forEach(n=>{if(n!==ic&&!(n.classList&&n.classList.contains('k')))tx.appendChild(n)});const ib=document.createElement('span');ib.className='ib';ib.style.background=col;if(ic)ib.appendChild(ic);b.innerHTML='';b.append(ib,tx);b.classList.add('act')});
+  [...b.childNodes].forEach(n=>{if(n!==ic&&!(n.classList&&n.classList.contains('k'))){if(n.nodeType===3&&n.textContent.trim().length===4)n.textContent=n.textContent.trim().replace(/^(..)(..)$/,'$1\u200b$2');tx.appendChild(n)}});const ib=document.createElement('span');ib.className='ib';ib.style.background=col;if(ic)ib.appendChild(ic);b.innerHTML='';b.append(ib,tx);b.classList.add('act')});
 SVC.forEach((s,i)=>btn('svc','',act(c=>{
   if(c.mode!=='mail'){c.cart.e[i]=(c.cart.e[i]||0)+1;beep(600,.05)}else{c.sel=i;beep(500+i*80,.05)}})));
 STAMPS.forEach((v,i)=>{const b=btn('coins',`<img src="${stampURL(v,3,true)}" alt=""><b>${v}</b><span class="k">${SKEYS[i]}</span>`,act(c=>{
@@ -2334,8 +2374,7 @@ $('envRates').innerHTML='<tr>'+ENVS.map(e=>`<th>${e[0]}</th>`).join('')+'</tr><t
 $('btnWeigh').onclick=act(c=>{if(c.mode!=='mail'||c.weighing)return;c.weighing=true;c.weighed=false;paper();
   if(scaleLetter){scaleLetter.visible=true;tween(scaleLetter,scaleLetter.position,V3(-1.35,1.17,0),.25)}
   setTimeout(()=>{if(S&&S.cur===c){c.weighing=false;c.weighed=true;render();beep(2350,.12,'square',.07)}},420)});
-$('btnBack').onclick=()=>{if(!live()||!S.cur)return;if(S.cur.mode!=='mail')return finish('back');S.pickBack=!S.pickBack;$('env').classList.toggle('picking',S.pickBack);$('note').textContent=S.pickBack?'👆 點信封上寫錯的地方：郵遞區號或收件人（電腦：1＝區號、2＝收件人）':'（等你回應）';beep(S.pickBack?700:400,.05)};
-$('env').addEventListener('click',e=>{if(!S||!S.pickBack)return;const z=e.target.closest('#zipArea'),n=e.target.closest('#toName');if(z||n)finish('back',z?'zip':'name')});$('btnValue').onclick=act(c=>{if(c.mode!=='mail')return;c.vN=(c.vN+1)%11;beep(c.vN?700+c.vN*60:300,.06,'triangle',.06);if(c.vN)puff({x:0,y:1.3,z:.15},'#ffcc4d',3,1.5)});$('btnNo').onclick=()=>finish('no');
+$('btnBack').onclick=()=>finish('back');
 $('go').onclick=()=>{if(live())S.cur?finish('go'):callNext()};
 $('btnCalm').onclick=calm;$('btnSell').onclick=sell;
 $('btnTable').onclick=()=>$('ovTable').classList.toggle('show');
@@ -2343,19 +2382,22 @@ $('btnCloseTable').onclick=()=>$('ovTable').classList.remove('show');
 let zipSel=null;
 const zchip=(d,sz=20)=>`<b class="zd" style="width:${sz}px;height:${sz}px;background:${ZCOL[d]}">${d}</b>`;
 // 每縣市的區號開頭：該第 1 碼只有一個縣市就顯示 1 碼，否則顯示 2 碼範圍
-const ZPRE=(()=>{const by={};ZIPS_ALL.forEach(a=>(by[a.city]=by[a.city]||new Set()).add(Math.floor(a.zip/10)));const cnt={};Object.keys(by).forEach(c=>cnt[ZDIG[c]]=(cnt[ZDIG[c]]||0)+1);const o={};
-  for(const [c,set] of Object.entries(by)){if(cnt[ZDIG[c]]===1){o[c]=String(ZDIG[c]);continue}const a=[...set].sort((x,y)=>x-y),seg=[];let st=a[0],pv=a[0];for(const v of a.slice(1)){if(v===pv+1){pv=v;continue}seg.push(st===pv?st:st+'–'+pv);st=pv=v}seg.push(st===pv?st:st+'–'+pv);o[c]=seg.join('、')}return o})();
-const ZOFF={'基隆市':[20,-8],'台北市':[-2,2],'新竹市':[-24,2],'新竹縣':[6,4],'嘉義市':[-24,-4],'新北市':[10,30],'桃園市':[-8,-2]};
-function zipList(){const pool=zipPool(),M=$('zipMap'),L=$('zipList');
+// 每縣市的區號開頭：只看「這一關有開放」的區；該第 1 碼只有一個縣市就顯示 1 碼，否則顯示 2 碼
+const ZGRPN=(()=>{const n={};Object.keys(ZDIG).forEach(c=>n[ZDIG[c]]=(n[ZDIG[c]]||0)+1);return n})();
+function zpre(city,pool){if(ZGRPN[ZDIG[city]]===1)return String(ZDIG[city]);const a=[...new Set(pool.filter(z=>z.city===city).map(z=>Math.floor(z.zip/10)))].sort((x,y)=>x-y);if(!a.length)return '';
+  const seg=[];let st=a[0],pv=a[0];for(const v of a.slice(1)){if(v===pv+1){pv=v;continue}seg.push(st===pv?st:st+'–'+pv);st=pv=v}seg.push(st===pv?st:st+'–'+pv);return seg.join('、')}
+const ZCEN={'新北市':[258,60],'台北市':[272,31],'基隆市':[293,25]};// 放大後標籤改放在縣市裡面
+const ZOFF={'基隆市':[20,-8],'台北市':[-36,-18],'新竹市':[-24,2],'新竹縣':[6,4],'嘉義市':[-24,-4],'新北市':[10,22],'桃園市':[-8,-2]};
+function zipList(){const pool=zipPool(),M=$('zipMap'),L=$('zipList');$('zipHint').textContent='北北基比較小，點一下會自動放大；也可用滾輪或雙指縮放。';
   $('zipNote').innerHTML=`看紅框區號的<b>開頭數字</b>，在地圖上找對應的區域；點縣市可以看各區的區號。　收錄 <b>${pool.length}</b> / ${ZIPS_ALL.length} 區`;
   $('btnCloseZip').style.display=zipSel?'':'none';$('btnCloseZip').textContent='← 回上一頁';
   if(!zipSel){L.style.display='none';M.style.display='';
-    const lab=TWMAP.c.map(([n,,x,y])=>{const o=ZOFF[n]||[0,0],t=ZPRE[n],w=t.length*6.6+8,X=x+o[0],Y=y+o[1];
-      return `${o[0]||o[1]?`<line x1="${x}" y1="${y}" x2="${X}" y2="${Y}" stroke="#2b2233" stroke-width="1"/>`:''}<g class="zl1" data-c="${n}"><rect x="${X-w/2}" y="${Y-8}" width="${w}" height="16" rx="4"/><text x="${X}" y="${Y+4}">${t}</text></g>`}).join('');
+    const lab=TWMAP.c.map(([n,,x,y])=>{const o=ZOFF[n]||[0,0],t=zpre(n,pool),w=t.length*6.6+8,X=x+o[0],Y=y+o[1];
+      const Z=ZCEN[n]||[x,y];return `${o[0]||o[1]?`<line class="zlink" x1="${x}" y1="${y}" x2="${X}" y2="${Y}" stroke="#2b2233" stroke-width="1"/>`:''}<g class="zl1" data-c="${n}" data-x="${X}" data-y="${Y}" data-cx="${Z[0]}" data-cy="${Z[1]}"><rect x="${X-w/2}" y="${Y-8}" width="${w}" height="16" rx="4"/><text x="${X}" y="${Y+4}">${t}</text></g>`}).join('');
     const box=TWMAP.box.map(([n,x,y,w,h,k10])=>`<rect class="zbox" data-c="${n}" x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="${ZCOL[ZDIG[n]]}"/><g class="zbar"><line x1="${x+4}" y1="${y+h+6}" x2="${x+4+k10}" y2="${y+h+6}"/><text x="${x+8+k10}" y="${y+h+9}">10km</text></g>`).join('');
     const kbar=(x,y,pk)=>{const km=[1,2,5,10,20].find(k=>k*pk>=10)||20;return `<g class="zbar"><line x1="${x+4}" y1="${y}" x2="${x+4+km*pk}" y2="${y}"/><text x="${x+8+km*pk}" y="${y+3}">${km}km</text></g>`};
     const sub=TWMAP.sub.filter(([c,d])=>pool.some(a=>a.city===c&&a.dist===d)).map(([c,d,p,x,y,w,h,pk])=>{const z=ZIPS_ALL.find(a=>a.city===c&&a.dist===d),t=String(Math.floor(z.zip/10)),lw=t.length*6.6+8;
-      return `<rect class="zbox" data-c="${c}" x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="${ZCOL[ZDIG[c]]}"/><path d="${p}" fill="${ZCOL[ZDIG[c]]}" class="zi" data-c="${c}"/><g class="zl1" data-c="${c}"><rect x="${x+w/2-lw/2}" y="${y+h-19}" width="${lw}" height="16" rx="4"/><text x="${x+w/2}" y="${y+h-7}">${t}</text></g>${kbar(x,y+h+6,pk)}`}).join('');
+      return `<rect class="zbox" data-c="${c}" x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="${ZCOL[ZDIG[c]]}"/><path d="${p}" fill="${ZCOL[ZDIG[c]]}" class="zi" data-c="${c}"/><g class="zl1" data-c="${c}" data-x="${x+w/2}" data-y="${y+h-11}"><rect x="${x+w/2-lw/2}" y="${y+h-19}" width="${lw}" height="16" rx="4"/><text x="${x+w/2}" y="${y+h-7}">${t}</text></g>${kbar(x,y+h+6,pk)}`}).join('');
     M.innerHTML=`<svg class="zmap" viewBox="0 0 ${TWMAP.w} ${TWMAP.h+14}">${box}${sub}${TWMAP.c.map(([n,d])=>`<path d="${d}" fill="${ZCOL[ZDIG[n]]}" data-c="${n}"${TWMAP.box.some(b=>b[0]===n)?' class="zi"':''}><title>${n}</title></path>`).join('')}${lab}
       <g class="zbar"><line x1="${TWMAP.w-90}" y1="${TWMAP.h+6}" x2="${TWMAP.w-90+TWMAP.km10*5}" y2="${TWMAP.h+6}"/><text x="${TWMAP.w-86+TWMAP.km10*5}" y="${TWMAP.h+9}">50km</text></g></svg>`;
     zoomable(M.querySelector('svg'));
@@ -2363,11 +2405,14 @@ function zipList(){const pool=zipPool(),M=$('zipMap'),L=$('zipList');
   M.style.display='none';L.style.display='';
   const rs=pool.filter(a=>a.city===zipSel).sort((a,b)=>a.zip-b.zip);
   L.innerHTML=`<h2>${zchip(ZDIG[zipSel])}${zipSel}</h2><div class="zl">${rs.map(a=>`<span><b>${a.zip}</b>${a.dist}</span>`).join('')}</div>`}
-$('zipMap').onclick=e=>{if(ZM.moved)return;const el=e.target.closest('[data-c]');if(el){zipSel=el.dataset.c;zipList()}};
+$('zipMap').onclick=e=>{if(ZM.moved)return;const el=e.target.closest('[data-c]');if(!el)return;const svg=$('zipMap').querySelector('svg');
+  if(['台北市','新北市','基隆市'].includes(el.dataset.c)&&el.tagName==='path'&&svg&&svg.zoomNorth&&svg.zoomNorth()){$('zipHint').textContent='北部放大了，再點一次縣市看各區；雙擊或雙指可以縮回。';return}
+  zipSel=el.dataset.c;zipList()};
 // 地圖縮放：滑鼠滾輪以游標為中心放大；手機雙指縮放、單指拖曳
 const ZM={moved:false};
 function zoomable(svg){if(!svg)return;const b=svg.viewBox.baseVal,B={x:b.x,y:b.y,w:b.width,h:b.height};let v={...B};const pts=new Map();let st=null;
-  const apply=()=>{v.w=Math.min(B.w,Math.max(B.w/5,v.w));v.h=v.w*B.h/B.w;v.x=Math.min(B.x+B.w-v.w,Math.max(B.x,v.x));v.y=Math.min(B.y+B.h-v.h,Math.max(B.y,v.y));svg.setAttribute('viewBox',`${v.x} ${v.y} ${v.w} ${v.h}`)};
+  const apply=()=>{v.w=Math.min(B.w,Math.max(B.w/5,v.w));v.h=v.w*B.h/B.w;v.x=Math.min(B.x+B.w-v.w,Math.max(B.x,v.x));v.y=Math.min(B.y+B.h-v.h,Math.max(B.y,v.y));svg.setAttribute('viewBox',`${v.x} ${v.y} ${v.w} ${v.h}`);
+    const k=B.w/v.w;const near=k>2;svg.querySelectorAll('.zlink').forEach(l=>l.style.display=near?'none':'');svg.querySelectorAll('.zl1').forEach(g=>{const x=+g.dataset.x,y=+g.dataset.y,cx=near&&g.dataset.cx?+g.dataset.cx:x,cy=near&&g.dataset.cy?+g.dataset.cy:y;g.setAttribute('transform',k>1.05?`translate(${cx} ${cy}) scale(${(1/Math.pow(k,.8)).toFixed(3)}) translate(${-x} ${-y})`:'')})};
   const toSvg=(cx,cy)=>{const r=svg.getBoundingClientRect();return [v.x+(cx-r.left)/r.width*v.w,v.y+(cy-r.top)/r.height*v.h,(cx-r.left)/r.width,(cy-r.top)/r.height]};
   const zoomAt=(cx,cy,f)=>{const [px,py,fx,fy]=toSvg(cx,cy);v.w=v.w/f;v.w=Math.min(B.w,Math.max(B.w/5,v.w));v.h=v.w*B.h/B.w;v.x=px-fx*v.w;v.y=py-fy*v.h;apply()};
   svg.addEventListener('wheel',e=>{e.preventDefault();zoomAt(e.clientX,e.clientY,e.deltaY<0?1.2:1/1.2)},{passive:false});
@@ -2378,9 +2423,13 @@ function zoomable(svg){if(!svg)return;const b=svg.viewBox.baseVal,B={x:b.x,y:b.y
     else if(pts.size===1){const p0=st.pts.get(e.pointerId);if(!p0)return;const dx=e.clientX-p0[0],dy=e.clientY-p0[1];if(Math.hypot(dx,dy)>6)ZM.moved=true;if(ZM.moved&&st.v.w<B.w){v.x=st.v.x-dx/r.width*v.w;v.y=st.v.y-dy/r.height*v.h;apply()}}});
   const up=e=>{pts.delete(e.pointerId);st={v:{...v},pts:new Map(pts)};if(!pts.size)setTimeout(()=>ZM.moved=false,30)};
   svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);
+  // 北北基太小：沒放大時點到，先自動放大到北部
+  svg.zoomNorth=()=>{if(v.w<B.w*.9)return false;let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;['台北市','新北市','基隆市'].forEach(n=>{const p=svg.querySelector(`path[data-c="${n}"]`);if(!p)return;const b=p.getBBox();x0=Math.min(x0,b.x);y0=Math.min(y0,b.y);x1=Math.max(x1,b.x+b.width);y1=Math.max(y1,b.y+b.height)});
+    const cx=(x0+x1)/2,cy=(y0+y1)/2;v.w=Math.max((x1-x0)*1.25,(y1-y0)*1.25*B.w/B.h);v.h=v.w*B.h/B.w;v.x=cx-v.w/2;v.y=cy-v.h/2;apply();return true};
   svg.addEventListener('dblclick',e=>{e.preventDefault();zoomAt(e.clientX,e.clientY,v.w<B.w*.6?1/5:2)})}
 
-$('btnZip').onclick=()=>{zipSel=null;zipList();$('ovZip').classList.toggle('show')};$('btnCloseZip').onclick=()=>{if(zipSel){zipSel=null;zipList()}else $('ovZip').classList.remove('show')};
+$('btnZip').onclick=()=>{zipSel=null;zipList();$('ovZip').classList.toggle('show')};$('tutNext').onclick=()=>{const st=tutSteps()[TUT.i];if(st&&st.last)return tutEnd();TUT.i++;tutShow()};$('tutSkip').onclick=()=>tutEnd(1);
+$('btnCloseZip').onclick=()=>{if(zipSel){zipSel=null;zipList()}else $('ovZip').classList.remove('show')};
 $('btnSorry').onclick=()=>{S.st.sorry++;$('sorryN').textContent=--S.sorry;beep(300,.05);if(S.sorry<=0)$('ovBack').classList.remove('show')};
 $('btnPause').onclick=()=>{if(S&&S.run){const g=S.learn?null:D().goal;$('pauseGoal').textContent=D().n+(g?`｜目標：正確 ${g.right}、客訴 ≤ ${g.cmp}`:'');$('ovPause').classList.add('show');BGM.pause()}};
 const SND=['🔊','🎵✕','🔇'],SNDT=['音樂＋音效','只有音效','全部靜音'];
@@ -2393,6 +2442,7 @@ $('btnQuit').onclick=menu;
 document.addEventListener('click',e=>{const b=e.target.closest('.xbtn');if(b)$(b.dataset.x).classList.remove('show')});
 document.querySelectorAll('.ov').forEach(o=>o.addEventListener('click',e=>{if(e.target===o&&['ovTable','ovZip','ovAch','ovShare'].includes(o.id))o.classList.remove('show')}));
 $('btnAchPause').onclick=showAch;
+$('btnTutAgain').onclick=()=>{$('ovPause').classList.remove('show');P.tutDone=0;P.tutAgain=1;start(0)};
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&S&&S.run&&!overlay())$('btnPause').click()});
 addEventListener('pointerdown',()=>{if(S&&S.run)clearHint()},true);
 addEventListener('keydown',e=>{
@@ -2408,7 +2458,6 @@ addEventListener('keydown',e=>{
   if(k==='ESCAPE'){for(const id of ['ovTable','ovZip','ovAch','ovShare'])if($(id).classList.contains('show')){$(id).classList.remove('show');return}}
   if(k==='T')return $('btnTable').click();
   if(k==='Z')return $('btnZip').click();
-  if(S&&S.pickBack&&(k==='1'||k==='2'))return finish('back',k==='1'?'zip':'name');
   if('1234'.includes(k))return $('svc').children[k-1].click();
   const i=SKEYS.indexOf(k);if(i>=0){const b=$('coins').children[i];if(b.style.display!=='none')b.click();return}
   if(k==='C')return $('coins').lastChild.click();
